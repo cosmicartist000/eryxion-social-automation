@@ -1,0 +1,39 @@
+name: Generate weekly content
+
+on:
+  schedule:
+    - cron: "30 3 * * 0" # Sunday 09:00 Asia/Kolkata
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eryxion-content-generation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate creatives and queue
+        run: python generator/create_weekly.py
+      - name: Commit generated content
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/queue.json docs/media/
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate weekly Eryxion social content"
+            git push
+          else
+            echo "No new content to commit."
+          fi

@@ -1,0 +1,18 @@
+{
+  "company_name": "Eryxion Business Solutions",
+  "website": "https://eryxion.in",
+  "primary_color": "#D4AF37",
+  "secondary_color": "#000000",
+  "background_color": "#080808",
+  "text_color": "#FFFFFF",
+  "post_width": 1080,
+  "post_height": 1350,
+  "timezone": "Asia/Kolkata",
+  "posting_days": [
+    0,
+    2,
+    4
+  ],
+  "posting_hour": 18,
+  "posting_minute": 30
+}
