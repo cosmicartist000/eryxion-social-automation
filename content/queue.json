@@ -1,3 +1,70 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "post_id": "ERY2611271",
+      "category": "Business Education",
+      "headline": "YOUR BUSINESS NEEDS MORE THAN SOCIAL MEDIA",
+      "caption": "Social media helps people discover your business. A professional website helps them understand your services, build confidence and take the next step. Make every digital touchpoint work together.\n\nWant to strengthen your online presence? Let's talk to Eryxion.\n\n#Eryxion #BusinessGrowth #WebsiteDesign #DigitalPresence #SmallBusiness\n\nhttps://eryxion.in",
+      "hashtags": [
+        "#Eryxion",
+        "#BusinessGrowth",
+        "#WebsiteDesign",
+        "#DigitalPresence",
+        "#SmallBusiness"
+      ],
+      "scheduled_at": "2026-11-27T18:30:00+05:30",
+      "image_file": "docs/media/ERY2611271.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2611271.jpg",
+      "approval_status": "pending_review",
+      "instagram_status": "pending",
+      "instagram_media_id": "",
+      "facebook_status": "pending",
+      "facebook_post_id": "",
+      "last_error": ""
+    },
+    {
+      "post_id": "ERY2611302",
+      "category": "Digital Marketing",
+      "headline": "VISIBILITY IS ONLY THE FIRST STEP",
+      "caption": "Reach matters, but results matter more. Effective digital marketing connects the right audience with a clear message, a useful offer and a simple next step. Measure enquiries and conversions—not just likes.\n\nBuild a smarter growth plan with Eryxion.\n\n#Eryxion #DigitalMarketing #BusinessMarketing #LeadGeneration #BusinessGrowth\n\nhttps://eryxion.in",
+      "hashtags": [
+        "#Eryxion",
+        "#DigitalMarketing",
+        "#BusinessMarketing",
+        "#LeadGeneration",
+        "#BusinessGrowth"
+      ],
+      "scheduled_at": "2026-11-30T18:30:00+05:30",
+      "image_file": "docs/media/ERY2611302.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2611302.jpg",
+      "approval_status": "pending_review",
+      "instagram_status": "pending",
+      "instagram_media_id": "",
+      "facebook_status": "pending",
+      "facebook_post_id": "",
+      "last_error": ""
+    },
+    {
+      "post_id": "ERY2612023",
+      "category": "AI & Automation",
+      "headline": "LET YOUR WORKFLOWS DO THE REPEATING",
+      "caption": "Repeated manual tasks consume time that could be spent serving customers and improving your business. The right automation can connect tools, reduce repetitive steps and make everyday operations more consistent.\n\nExplore practical business automation with Eryxion.\n\n#Eryxion #BusinessAutomation #AIForBusiness #WorkflowAutomation #Productivity\n\nhttps://eryxion.in",
+      "hashtags": [
+        "#Eryxion",
+        "#BusinessAutomation",
+        "#AIForBusiness",
+        "#WorkflowAutomation",
+        "#Productivity"
+      ],
+      "scheduled_at": "2026-12-02T18:30:00+05:30",
+      "image_file": "docs/media/ERY2612023.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612023.jpg",
+      "approval_status": "pending_review",
+      "instagram_status": "pending",
+      "instagram_media_id": "",
+      "facebook_status": "pending",
+      "facebook_post_id": "",
+      "last_error": ""
+    }
+  ]
 }
