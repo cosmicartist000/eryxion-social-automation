@@ -16,11 +16,14 @@
       "image_file": "docs/media/ERY2611271.jpg",
       "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2611271.jpg",
       "approval_status": "approved",
-      "instagram_status": "pending",
-      "instagram_media_id": "",
-      "facebook_status": "pending",
+      "instagram_status": "published",
+      "instagram_media_id": "18140216479653118",
+      "facebook_status": "failed",
       "facebook_post_id": "",
-      "last_error": ""
+      "last_error": "",
+      "instagram_error": "",
+      "facebook_error": "Meta API error HTTP 403: {'error': {'message': '(#200) The permission(s) publish_actions are not available. It has been deprecated. If you want to provide a way for your app users to share content to Facebook, we encourage you to use our Sharing products instead.', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AgIz-GljiAC7-Q-JkMNsAs-'}}",
+      "publishing_status": "partial_or_failed"
     },
     {
       "post_id": "ERY2611302",
