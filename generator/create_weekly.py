@@ -186,8 +186,53 @@ def draw_category(draw, category, xy):
     draw.line((x, y + 34, x + min(width, 190), y + 34), fill=(212, 175, 55, 190), width=3)
 
 
+
+def draw_website_mockup(size=(916, 575)):
+    """Create a clean, legible website/laptop visual using deterministic Python shapes."""
+    w, h = size
+    art = Image.new("RGBA", size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(art, "RGBA")
+    screen = (68, 25, w - 68, h - 135)
+    d.rounded_rectangle(screen, radius=22, fill=(18, 18, 18, 255), outline=(143, 128, 98, 255), width=4)
+    x1, y1, x2, y2 = screen
+    inner = (x1 + 12, y1 + 12, x2 - 12, y2 - 12)
+    d.rounded_rectangle(inner, radius=12, fill=(247, 245, 239, 255))
+    d.rectangle((inner[0], inner[1], inner[2], inner[1] + 34), fill=(34, 34, 34, 255))
+    for i, c in enumerate(((211, 105, 91, 255), (221, 178, 76, 255), (107, 163, 124, 255))):
+        d.ellipse((inner[0] + 15 + i * 20, inner[1] + 12, inner[0] + 25 + i * 20, inner[1] + 22), fill=c)
+    d.rounded_rectangle((inner[0] + 105, inner[1] + 9, inner[2] - 18, inner[1] + 25), radius=7, fill=(76, 76, 76, 255))
+    top = inner[1] + 34
+    d.rectangle((inner[0], top, inner[2], top + 52), fill=(255, 255, 255, 255))
+    d.rounded_rectangle((inner[0] + 24, top + 18, inner[0] + 120, top + 29), radius=5, fill=(33, 37, 42, 255))
+    for j, width in enumerate((34, 43, 30, 36)):
+        xx = inner[2] - 220 + j * 49
+        d.rounded_rectangle((xx, top + 20, xx + width, top + 27), radius=3, fill=(119, 119, 119, 255))
+    hero_y = top + 52
+    d.rectangle((inner[0], hero_y, inner[2], hero_y + 145), fill=(231, 226, 215, 255))
+    d.rounded_rectangle((inner[0] + 28, hero_y + 28, inner[0] + 250, hero_y + 42), radius=6, fill=(42, 43, 40, 255))
+    d.rounded_rectangle((inner[0] + 28, hero_y + 54, inner[0] + 205, hero_y + 63), radius=4, fill=(113, 111, 104, 255))
+    d.rounded_rectangle((inner[0] + 28, hero_y + 72, inner[0] + 185, hero_y + 81), radius=4, fill=(153, 149, 139, 255))
+    d.rounded_rectangle((inner[0] + 28, hero_y + 100, inner[0] + 125, hero_y + 126), radius=8, fill=(178, 139, 59, 255))
+    block_x = inner[0] + 285
+    block_w = max(80, (inner[2] - block_x - 25) // 2)
+    d.rounded_rectangle((block_x, hero_y + 20, block_x + block_w, hero_y + 125), radius=10, fill=(181, 169, 151, 255))
+    d.rounded_rectangle((block_x + block_w + 12, hero_y + 20, inner[2] - 22, hero_y + 125), radius=10, fill=(108, 119, 112, 255))
+    cards_y = hero_y + 162
+    card_gap = 14
+    card_w = (inner[2] - inner[0] - 52 - 2 * card_gap) // 3
+    for i, c in enumerate(((205, 197, 182, 255), (167, 174, 165, 255), (194, 168, 140, 255))):
+        xx = inner[0] + 26 + i * (card_w + card_gap)
+        d.rounded_rectangle((xx, cards_y, xx + card_w, min(cards_y + 82, inner[3] - 18)), radius=8, fill=c)
+        d.rounded_rectangle((xx + 10, cards_y + 90, xx + card_w - 12, cards_y + 98), radius=4, fill=(104, 103, 97, 255))
+    base_y = h - 112
+    d.polygon([(22, base_y), (w - 22, base_y), (w - 2, h - 66), (2, h - 66)], fill=(95, 96, 98, 255))
+    d.line((28, base_y + 5, w - 28, base_y + 5), fill=(190, 190, 190, 180), width=3)
+    d.rounded_rectangle((w // 2 - 80, h - 91, w // 2 + 80, h - 75), radius=5, fill=(53, 54, 56, 255), outline=(160, 160, 160, 170), width=1)
+    return art
+
 def make_image(post_id, topic):
-    visual = generate_ai_visual(topic)
+    category = topic["category"].strip().lower()
+    visual = draw_website_mockup() if category == "web design" else generate_ai_visual(topic)
     im = Image.new("RGBA", (W, H), (8, 8, 8, 255))
     d = ImageDraw.Draw(im, "RGBA")
 
