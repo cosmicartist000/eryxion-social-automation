@@ -45,7 +45,9 @@
       "instagram_media_id": "",
       "facebook_status": "pending",
       "facebook_post_id": "",
-      "last_error": ""
+      "last_error": "",
+      "image_width": 1080,
+      "image_height": 1350
     },
     {
       "post_id": "ERY2612023",
@@ -62,6 +64,32 @@
       "scheduled_at": "2026-12-02T18:30:00+05:30",
       "image_file": "docs/media/ERY2612023.jpg",
       "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612023.jpg",
+      "approval_status": "pending_review",
+      "instagram_status": "pending",
+      "instagram_media_id": "",
+      "facebook_status": "pending",
+      "facebook_post_id": "",
+      "last_error": "",
+      "image_width": 1080,
+      "image_height": 1350
+    },
+    {
+      "post_id": "ERY2612041",
+      "category": "Web Design",
+      "headline": "YOUR WEBSITE WORKS BEFORE YOU DO",
+      "caption": "A strong website explains what you do, who you help and how customers can contact you. Clear structure, mobile-friendly design and useful information make it easier for visitors to take action.\n\nCreate a better digital first impression with Eryxion.\n\n#Eryxion #WebDesign #WebsiteDevelopment #UserExperience #BusinessOnline\n\nhttps://eryxion.in",
+      "hashtags": [
+        "#Eryxion",
+        "#WebDesign",
+        "#WebsiteDevelopment",
+        "#UserExperience",
+        "#BusinessOnline"
+      ],
+      "scheduled_at": "2026-12-04T18:30:00+05:30",
+      "image_file": "docs/media/ERY2612041.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612041.jpg",
+      "image_width": 1080,
+      "image_height": 1350,
       "approval_status": "pending_review",
       "instagram_status": "pending",
       "instagram_media_id": "",
