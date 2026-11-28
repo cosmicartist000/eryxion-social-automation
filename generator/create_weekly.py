@@ -213,7 +213,25 @@ def main():
     now = datetime.now(TZ)
     queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
     existing_ids = {p["post_id"] for p in queue.get("posts", [])}
-    slots = next_slots(now)
+    existing_dates = {datetime.fromisoformat(p["scheduled_at"]).date() for p in queue.get("posts", []) if p.get("scheduled_at")}
+    # Refresh only unapproved, not-yet-published queue items with the new visual system.
+    # Preserve their IDs, schedule, captions, approvals and platform statuses.
+    topic_by_headline = {t["headline"]: t for t in TOPICS}
+    refreshed = 0
+    for post in queue.get("posts", []):
+        if post.get("approval_status") != "pending_review":
+            continue
+        if post.get("instagram_status", "pending") != "pending" or post.get("facebook_status", "pending") != "pending":
+            continue
+        topic = topic_by_headline.get(post.get("headline"))
+        if topic:
+            filename = make_image(post["post_id"], topic)
+            post["image_file"] = f"docs/media/{filename}"
+            post["image_url"] = f"https://{os.environ.get('GITHUB_REPOSITORY', '').split('/')[0]}.github.io/{os.environ.get('GITHUB_REPOSITORY', '').split('/')[1]}/media/{filename}"
+            post["image_width"] = W
+            post["image_height"] = H
+            refreshed += 1
+    slots = [slot for slot in next_slots(now) if slot.date() not in existing_dates]
     owner_repo = os.environ.get("GITHUB_REPOSITORY", "")
     if not owner_repo:
         raise SystemExit("GITHUB_REPOSITORY is missing. Run this inside GitHub Actions or set it manually.")
@@ -249,7 +267,7 @@ def main():
         })
         created += 1
     QUEUE_PATH.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Generated {created} new branded creatives at {W}x{H}. Review content/queue.json and approve posts manually.")
+    print(f"Refreshed {refreshed} pending creatives and generated {created} new branded creatives at {W}x{H}. Review content/queue.json and approve posts manually.")
 
 if __name__ == "__main__":
     main()
