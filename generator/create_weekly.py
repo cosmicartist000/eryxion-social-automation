@@ -85,86 +85,33 @@ def pill(draw, xy, text, fnt, fill=(212, 175, 55, 25), outline=(212, 175, 55, 15
     tw, th = box[2]-box[0], box[3]-box[1]
     draw.text(((x1+x2-tw)//2, (y1+y2-th)//2-2), text, font=fnt, fill=color)
 
-def draw_visual(draw, category):
-    # Purpose-built vector artwork gives every service a recognisable visual.
-    x0, y0, x1, y1 = 600, 390, 1000, 865
-    draw.rounded_rectangle((x0, y0, x1, y1), radius=34, fill=(255,255,255,10), outline=(212,175,55,95), width=2)
-    cx, cy = 800, 625
-    key = category.lower()
-    if "web" in key or "social" in key or "education" in key:
-        draw.rounded_rectangle((665, 465, 940, 760), radius=20, fill=(14,14,14,255), outline=(212,175,55,220), width=3)
-        draw.rounded_rectangle((682, 482, 923, 525), radius=9, fill=(212,175,55,35))
-        for i, col in enumerate((GOLD, "#8E7A43", "#5B5137")):
-            draw.ellipse((697+i*19, 498, 707+i*19, 508), fill=col)
-        draw.rounded_rectangle((700, 555, 820, 570), radius=6, fill=GOLD)
-        draw.rounded_rectangle((700, 588, 890, 598), radius=5, fill=(255,255,255,145))
-        draw.rounded_rectangle((700, 610, 865, 620), radius=5, fill=(255,255,255,90))
-        draw.rounded_rectangle((700, 655, 790, 710), radius=10, fill=(212,175,55,45), outline=(212,175,55,180), width=2)
-        draw.rounded_rectangle((810, 655, 900, 710), radius=10, fill=(255,255,255,18), outline=(255,255,255,80), width=2)
-        draw.line((745, 740, 860, 740), fill=GOLD, width=4)
-    elif "marketing" in key or "meta ads" in key:
-        # Campaign analytics / rising performance chart.
-        draw.rounded_rectangle((655, 485, 945, 755), radius=22, fill=(14,14,14,255), outline=(212,175,55,200), width=3)
-        draw.text((690, 515), "CAMPAIGN", font=font(19, True), fill=MUTED)
-        for i, height in enumerate((72, 112, 155, 205)):
-            bx = 700 + i*55
-            draw.rounded_rectangle((bx, 720-height, bx+28, 720), radius=8, fill=(212,175,55,150+i*25))
-        draw.line([(690, 685), (770, 640), (825, 660), (915, 560)], fill=WHITE, width=5)
-        draw.ellipse((902, 547, 928, 573), fill=GOLD)
-        pill(draw, (700, 760, 900, 810), "REACH  •  ENGAGE  •  GROW", font(13, True))
-    elif "automation" in key or "ai" in key:
-        # Connected workflow nodes.
-        nodes = [(700, 520), (890, 520), (795, 700)]
-        draw.line((nodes[0], nodes[1]), fill=GOLD, width=5)
-        draw.line((nodes[0], nodes[2]), fill=GOLD, width=5)
-        draw.line((nodes[1], nodes[2]), fill=GOLD, width=5)
-        for i, (x, y) in enumerate(nodes):
-            draw.ellipse((x-58, y-58, x+58, y+58), fill=(212,175,55,32), outline=GOLD, width=4)
-            label = ("AI", "FLOW", "AUTO")[i]
-            f = font(19, True)
-            b = draw.textbbox((0,0), label, font=f)
-            draw.text((x-(b[2]-b[0])/2, y-12), label, font=f, fill=WHITE)
-        draw.ellipse((775, 500, 815, 540), fill=GOLD)
-    elif "brand" in key:
-        # Abstract brand identity monogram and orbit.
-        draw.ellipse((665, 475, 935, 745), outline=(212,175,55,180), width=4)
-        draw.arc((690, 500, 910, 720), 25, 315, fill=WHITE, width=3)
-        draw.arc((715, 525, 885, 695), 190, 520, fill=GOLD, width=8)
-        f = font(126, True)
-        b = draw.textbbox((0,0), "E", font=f)
-        draw.text((800-(b[2]-b[0])/2, 540), "E", font=f, fill=GOLD)
-        draw.ellipse((875, 470, 915, 510), fill=GOLD)
-    else:
-        # Consulting / strategy dashboard.
-        draw.rounded_rectangle((660, 480, 940, 755), radius=20, fill=(14,14,14,255), outline=(212,175,55,190), width=3)
-        draw.text((690, 510), "GROWTH PLAN", font=font(20, True), fill=GOLD)
-        for i, label in enumerate(("INSIGHT", "STRATEGY", "ACTION")):
-            yy = 565 + i*57
-            draw.ellipse((692, yy, 720, yy+28), outline=GOLD, width=3)
-            draw.line((700, yy+14, 708, yy+22, 716, yy+8), fill=WHITE, width=3)
-            draw.rounded_rectangle((740, yy+3, 900, yy+12), radius=4, fill=(255,255,255,135))
-            draw.text((740, yy+18), label, font=font(12, True), fill=MUTED)
-    # Small floating highlight chip.
-    draw.rounded_rectangle((625, 415, 795, 460), radius=18, fill=(212,175,55,245))
-    draw.text((649, 427), "ERYXION STUDIO", font=font(14, True), fill=BLACK)
-
-
 def generate_ai_visual(topic):
-    """Generate a text-free campaign visual with Cloudflare Workers AI FLUX.1 Schnell."""
+    """Generate a clean, text-free commercial photograph for the selected service."""
     account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
     api_token = os.environ.get("CLOUDFLARE_API_TOKEN")
     if not account_id or not api_token:
         raise RuntimeError("Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN GitHub Actions secret.")
 
-    category = topic["category"]
-    headline = topic["headline"]
+    category = topic["category"].lower()
+    visual_briefs = {
+        "web design": "an elegant modern laptop displaying a beautiful abstract website layout with clean blocks and imagery, no readable interface text",
+        "digital marketing": "a refined creative studio desk with a large monitor showing abstract campaign performance charts and visual analytics, no readable text",
+        "meta ads": "a premium workstation with a monitor showing abstract social campaign analytics, charts and audience visualisations, no readable text or platform logos",
+        "ai & automation": "a sophisticated abstract physical representation of connected intelligent systems, luminous data pathways and precise glass components",
+        "branding": "premium brand identity stationery, embossed unbranded packaging, tactile paper samples and carefully arranged design materials, no readable text",
+        "business consulting": "a refined executive strategy meeting in a modern boardroom, hands arranging blank strategy cards and architectural plans, no visible faces required",
+        "business education": "a minimal modern workspace with an open laptop, notebook and thoughtfully arranged learning materials, no readable text"
+    }
+    subject = visual_briefs.get(category, "a premium modern business workspace with elegant technology and refined materials")
     prompt = (
-        f"Create a premium, photorealistic advertising campaign visual for a business service: {category}. "
-        f"Concept: {headline}. Show one clear, visually compelling subject or scene that communicates this service. "
-        "Luxury black and warm metallic gold visual identity, cinematic studio lighting, sophisticated editorial art direction, "
-        "rich realistic materials, refined contrast, premium commercial photography, strong focal point, elegant depth. "
-        "Portrait-friendly composition with the main subject centered and safely inside the frame. "
-        "No text, no letters, no numbers, no logos, no watermark, no borders, no UI mockups."
+        "Create a high-end commercial editorial photograph, not a poster or advertisement. "
+        f"Subject: {subject}. "
+        "Minimal premium art direction, quiet luxury, restrained warm gold highlights, deep charcoal and natural black tones, "
+        "soft directional studio lighting, realistic materials, excellent photographic detail, sophisticated composition, "
+        "subtle depth of field, uncluttered scene, visually calm and credible. "
+        "No typography, no letters, no numbers, no logos, no watermark, no graphic overlays, no frames, no grids, "
+        "no badges, no captions, no poster layout, no mockup text. "
+        "Compose the main subject clearly within the central safe area."
     )
     endpoint = (
         f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/"
@@ -191,75 +138,103 @@ def generate_ai_visual(topic):
     except Exception as exc:
         raise RuntimeError(f"Could not decode Cloudflare-generated image: {exc}") from exc
 
-def draw_ai_visual(draw, visual):
-    # Keep AI artwork inside the existing visual panel; all typography/logo remain deterministic.
-    panel = (615, 405, 985, 850)
-    pw, ph = panel[2] - panel[0], panel[3] - panel[1]
-    scale = max(pw / visual.width, ph / visual.height)
-    resized = visual.resize((int(visual.width * scale), int(visual.height * scale)), Image.Resampling.LANCZOS)
-    left = (resized.width - pw) // 2
-    top = (resized.height - ph) // 2
-    cropped = resized.crop((left, top, left + pw, top + ph)).convert("RGBA")
-    mask = Image.new("L", (pw, ph), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, pw - 1, ph - 1), radius=25, fill=255)
-    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    canvas.paste(cropped, (panel[0], panel[1]), mask)
-    # Subtle dark overlay keeps the visual consistent with Eryxion's gold/black identity.
-    shade = Image.new("RGBA", (pw, ph), (0, 0, 0, 28))
-    canvas.alpha_composite(shade, (panel[0], panel[1]))
-    draw._image.alpha_composite(canvas)
-    draw.rounded_rectangle(panel, radius=25, outline=(212, 175, 55, 210), width=3)
-    draw.rounded_rectangle((625, 415, 795, 460), radius=18, fill=(212, 175, 55, 245))
-    draw.text((649, 427), "ERYXION STUDIO", font=font(14, True), fill=BLACK)
+
+def crop_cover(image, size):
+    tw, th = size
+    scale = max(tw / image.width, th / image.height)
+    resized = image.resize((int(image.width * scale), int(image.height * scale)), Image.Resampling.LANCZOS)
+    left = (resized.width - tw) // 2
+    top = (resized.height - th) // 2
+    return resized.crop((left, top, left + tw, top + th)).convert("RGBA")
+
+
+def paste_rounded(base, image, box, radius=24):
+    x1, y1, x2, y2 = box
+    fitted = crop_cover(image, (x2 - x1, y2 - y1))
+    mask = Image.new("L", fitted.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, fitted.width - 1, fitted.height - 1), radius=radius, fill=255)
+    base.paste(fitted, (x1, y1), mask)
+
+
+def draw_logo(base):
+    if not LOGO_PATH.exists():
+        raise RuntimeError("Missing original brand/logo.png")
+    logo = Image.open(LOGO_PATH).convert("RGBA")
+    logo.thumbnail((154, 112), Image.Resampling.LANCZOS)
+    # Preserve the supplied logo artwork exactly; only scale it proportionally.
+    base.alpha_composite(logo, ((W - logo.width) // 2, 42))
+
+
+def draw_footer(draw, y=1190):
+    website = SETTINGS["website"].replace("https://", "").replace("http://", "").rstrip("/")
+    draw.line((82, y - 28, 998, y - 28), fill=(212, 175, 55, 90), width=2)
+    wf = font(25, True)
+    wb = draw.textbbox((0, 0), website, font=wf)
+    draw.text(((W - (wb[2] - wb[0])) // 2, y), website, font=wf, fill=GOLD)
+    signature = "ERYXION  |  A DIGITAL EMPIRE"
+    sf = font(14, True)
+    sb = draw.textbbox((0, 0), signature, font=sf)
+    draw.text(((W - (sb[2] - sb[0])) // 2, y + 48), signature, font=sf, fill=(170, 164, 148, 255))
+
+
+def draw_category(draw, category, xy):
+    x, y = xy
+    label = category.upper()
+    f = font(17, True)
+    draw.text((x, y), label, font=f, fill=GOLD)
+    width = draw.textbbox((x, y), label, font=f)[2] - x
+    draw.line((x, y + 34, x + min(width, 190), y + 34), fill=(212, 175, 55, 190), width=3)
+
 
 def make_image(post_id, topic):
-    ai_visual = generate_ai_visual(topic)
-    im = background()
+    visual = generate_ai_visual(topic)
+    im = Image.new("RGBA", (W, H), (8, 8, 8, 255))
     d = ImageDraw.Draw(im, "RGBA")
-    # Fine frame, corner details and a quiet technical grid.
-    d.rounded_rectangle((30, 30, W-30, H-30), radius=34, outline=(212,175,55,125), width=2)
-    for x in range(80, W-50, 80):
-        d.line((x, 330, x, 900), fill=(255,255,255,8), width=1)
-    for y in range(350, 900, 80):
-        d.line((70, y, W-70, y), fill=(255,255,255,8), width=1)
 
-    if LOGO_PATH.exists():
-        logo = Image.open(LOGO_PATH).convert("RGBA")
-        # Use the original supplied logo, never redraw or approximate it.
-        logo.thumbnail((270, 125), Image.Resampling.LANCZOS)
-        im.alpha_composite(logo, ((W-logo.width)//2, 68))
+    # Three restrained editorial compositions rotate across posts.
+    layout = int(post_id[-1]) % 3
+    draw_logo(im)
+    d = ImageDraw.Draw(im, "RGBA")
+
+    if layout == 0:
+        # Layout 1: full-width photographic hero with quiet editorial text block.
+        paste_rounded(im, visual, (56, 190, 1024, 765), radius=20)
+        d = ImageDraw.Draw(im, "RGBA")
+        draw_category(d, topic["category"], (82, 815))
+        headline_y = 875
+        headline_font = font(49, True)
+        end_y = draw_wrapped(d, topic["headline"].strip().upper(), (82, headline_y), headline_font, WHITE, 900, spacing=7, max_lines=3)
+        draw_wrapped(d, topic["subheadline"].strip(), (82, min(end_y + 12, 1065)), font(23), MUTED, 880, spacing=8, max_lines=2)
+        draw_footer(d, 1205)
+
+    elif layout == 1:
+        # Layout 2: editorial split; text and image occupy separate, non-overlapping columns.
+        draw_category(d, topic["category"], (76, 210))
+        headline_font = font(48, True)
+        end_y = draw_wrapped(d, topic["headline"].strip().upper(), (76, 275), headline_font, WHITE, 430, spacing=10, max_lines=6)
+        draw_wrapped(d, topic["subheadline"].strip(), (76, min(end_y + 24, 875)), font(22), MUTED, 420, spacing=9, max_lines=4)
+        paste_rounded(im, visual, (560, 230, 1004, 965), radius=22)
+        d = ImageDraw.Draw(im, "RGBA")
+        d.rounded_rectangle((76, 1000, 1004, 1120), radius=16, fill=(212, 175, 55, 255))
+        d.text((112, 1030), "LET'S GROW YOUR BUSINESS", font=font(28, True), fill=BLACK)
+        d.text((112, 1074), "Digital solutions built for ambitious businesses.", font=font(17), fill=BLACK)
+        draw_footer(d, 1205)
+
+    else:
+        # Layout 3: large headline first, then a wide cinematic image.
+        draw_category(d, topic["category"], (82, 205))
+        end_y = draw_wrapped(d, topic["headline"].strip().upper(), (82, 270), font(51, True), WHITE, 900, spacing=8, max_lines=3)
+        draw_wrapped(d, topic["subheadline"].strip(), (82, min(end_y + 10, 535)), font(23), MUTED, 900, spacing=8, max_lines=2)
+        paste_rounded(im, visual, (82, 600, 998, 1055), radius=22)
+        d = ImageDraw.Draw(im, "RGBA")
+        draw_footer(d, 1205)
 
     d = ImageDraw.Draw(im, "RGBA")
-    d.line((82, 235, W-82, 235), fill=(212,175,55,100), width=2)
-    pill(d, (82, 270, 370, 322), topic["category"].upper(), font(18, True))
-    # AI-generated visual replaces the previous vector illustration.
-    d._image = im
-    draw_ai_visual(d, ai_visual)
-
-    # Large, left-aligned editorial headline.
-    headline = topic["headline"].strip().upper()
-    hf = font(57, True)
-    y = draw_wrapped(d, headline, (84, 410), hf, WHITE, 470, spacing=12, max_lines=5)
-    d.rounded_rectangle((84, y+20, 205, y+28), radius=4, fill=GOLD)
-    draw_wrapped(d, topic["subheadline"].strip(), (84, y+62), font(25), MUTED, 460, spacing=12, max_lines=4)
-
-    # Footer CTA, website and brand signature.
-    d.rounded_rectangle((82, 1010, 998, 1160), radius=24, fill=(212,175,55,245))
-    d.text((118, 1036), "LET'S GROW YOUR BUSINESS", font=font(31, True), fill=BLACK)
-    d.text((118, 1090), "Digital solutions built for ambitious businesses.", font=font(19), fill=(35,30,17,255))
-    website = SETTINGS["website"].replace("https://", "").replace("http://", "").rstrip("/")
-    wf = font(28, True)
-    wb = d.textbbox((0,0), website, font=wf)
-    d.text(((W-(wb[2]-wb[0]))//2, 1200), website, font=wf, fill=GOLD)
-    signature = "ERYXION  |  A DIGITAL EMPIRE"
-    sf = font(15, True)
-    sb = d.textbbox((0,0), signature, font=sf)
-    d.text(((W-(sb[2]-sb[0]))//2, 1260), signature, font=sf, fill=(180,170,140,255))
+    d.line((82, 1308, 998, 1308), fill=(212, 175, 55, 65), width=1)
 
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
     filename = f"{post_id}.jpg"
-    im.convert("RGB").save(MEDIA_DIR / filename, "JPEG", quality=94, optimize=True, dpi=(300,300))
-    # Hard validation: never queue a creative with the wrong dimensions.
+    im.convert("RGB").save(MEDIA_DIR / filename, "JPEG", quality=95, optimize=True, dpi=(300, 300))
     with Image.open(MEDIA_DIR / filename) as check:
         if check.size != (1080, 1350):
             raise RuntimeError(f"Creative dimensions invalid: {check.size}; expected 1080x1350")
