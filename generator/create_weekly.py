@@ -1,10 +1,10 @@
 import json
 import os
-import textwrap
+import math
 from datetime import datetime, timedelta, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = json.loads((ROOT / "brand/settings.json").read_text(encoding="utf-8"))
@@ -13,6 +13,13 @@ QUEUE_PATH = ROOT / "content/queue.json"
 MEDIA_DIR = ROOT / "docs/media"
 LOGO_PATH = ROOT / "brand/logo.png"
 TZ = ZoneInfo(SETTINGS["timezone"])
+
+# Instagram/Facebook portrait feed standard. Deliberately fixed, not settings-dependent.
+W, H = 1080, 1350
+GOLD = SETTINGS.get("primary_color", "#D4AF37")
+BLACK = "#070707"
+WHITE = "#F7F4EC"
+MUTED = "#B9B4A6"
 
 def font(size, bold=False):
     candidates = [
@@ -24,75 +31,175 @@ def font(size, bold=False):
             return ImageFont.truetype(path, size)
     return ImageFont.load_default()
 
-def wrap_lines(draw, text, fnt, max_width):
-    words = text.split()
-    lines, current = [], ""
+def mix(a, b, t):
+    aa = tuple(int(a[i:i+2], 16) for i in (1, 3, 5))
+    bb = tuple(int(b[i:i+2], 16) for i in (1, 3, 5))
+    return tuple(round(aa[k] + (bb[k] - aa[k]) * t) for k in range(3))
+
+def background():
+    im = Image.new("RGB", (W, H))
+    px = im.load()
+    for y in range(H):
+        t = y / max(1, H - 1)
+        c = mix("#15130E", BLACK, t)
+        for x in range(W):
+            px[x, y] = c
+    # Soft gold atmospheric glow, composited subtly into the base.
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse((570, 100, 1260, 790), fill=(212, 175, 55, 38))
+    gd.ellipse((-360, 800, 470, 1640), fill=(153, 112, 24, 20))
+    glow = glow.filter(ImageFilter.GaussianBlur(115))
+    return Image.alpha_composite(im.convert("RGBA"), glow)
+
+def fit_lines(draw, text, fnt, max_width):
+    words, lines, line = text.split(), [], ""
     for word in words:
-        trial = f"{current} {word}".strip()
+        trial = (line + " " + word).strip()
         if draw.textbbox((0, 0), trial, font=fnt)[2] <= max_width:
-            current = trial
+            line = trial
         else:
-            if current:
-                lines.append(current)
-            current = word
-    if current:
-        lines.append(current)
+            if line:
+                lines.append(line)
+            line = word
+    if line:
+        lines.append(line)
     return lines
 
-def draw_centered_wrapped(draw, text, y, fnt, fill, max_width, line_gap=18):
-    lines = wrap_lines(draw, text, fnt, max_width)
+def draw_wrapped(draw, text, xy, fnt, fill, max_width, spacing=14, max_lines=4):
+    x, y = xy
+    lines = fit_lines(draw, text, fnt, max_width)[:max_lines]
     for line in lines:
-        box = draw.textbbox((0, 0), line, font=fnt)
-        x = (1080 - (box[2] - box[0])) // 2
         draw.text((x, y), line, font=fnt, fill=fill)
-        y += (box[3] - box[1]) + line_gap
+        box = draw.textbbox((x, y), line, font=fnt)
+        y += box[3] - box[1] + spacing
     return y
 
+def pill(draw, xy, text, fnt, fill=(212, 175, 55, 25), outline=(212, 175, 55, 150), color=GOLD):
+    x1, y1, x2, y2 = xy
+    draw.rounded_rectangle(xy, radius=(y2-y1)//2, fill=fill, outline=outline, width=2)
+    box = draw.textbbox((0, 0), text, font=fnt)
+    tw, th = box[2]-box[0], box[3]-box[1]
+    draw.text(((x1+x2-tw)//2, (y1+y2-th)//2-2), text, font=fnt, fill=color)
+
+def draw_visual(draw, category):
+    # Purpose-built vector artwork gives every service a recognisable visual.
+    x0, y0, x1, y1 = 600, 390, 1000, 865
+    draw.rounded_rectangle((x0, y0, x1, y1), radius=34, fill=(255,255,255,10), outline=(212,175,55,95), width=2)
+    cx, cy = 800, 625
+    key = category.lower()
+    if "web" in key or "social" in key or "education" in key:
+        draw.rounded_rectangle((665, 465, 940, 760), radius=20, fill=(14,14,14,255), outline=(212,175,55,220), width=3)
+        draw.rounded_rectangle((682, 482, 923, 525), radius=9, fill=(212,175,55,35))
+        for i, col in enumerate((GOLD, "#8E7A43", "#5B5137")):
+            draw.ellipse((697+i*19, 498, 707+i*19, 508), fill=col)
+        draw.rounded_rectangle((700, 555, 820, 570), radius=6, fill=GOLD)
+        draw.rounded_rectangle((700, 588, 890, 598), radius=5, fill=(255,255,255,145))
+        draw.rounded_rectangle((700, 610, 865, 620), radius=5, fill=(255,255,255,90))
+        draw.rounded_rectangle((700, 655, 790, 710), radius=10, fill=(212,175,55,45), outline=(212,175,55,180), width=2)
+        draw.rounded_rectangle((810, 655, 900, 710), radius=10, fill=(255,255,255,18), outline=(255,255,255,80), width=2)
+        draw.line((745, 740, 860, 740), fill=GOLD, width=4)
+    elif "marketing" in key or "meta ads" in key:
+        # Campaign analytics / rising performance chart.
+        draw.rounded_rectangle((655, 485, 945, 755), radius=22, fill=(14,14,14,255), outline=(212,175,55,200), width=3)
+        draw.text((690, 515), "CAMPAIGN", font=font(19, True), fill=MUTED)
+        for i, height in enumerate((72, 112, 155, 205)):
+            bx = 700 + i*55
+            draw.rounded_rectangle((bx, 720-height, bx+28, 720), radius=8, fill=(212,175,55,150+i*25))
+        draw.line([(690, 685), (770, 640), (825, 660), (915, 560)], fill=WHITE, width=5)
+        draw.ellipse((902, 547, 928, 573), fill=GOLD)
+        pill(draw, (700, 760, 900, 810), "REACH  •  ENGAGE  •  GROW", font(13, True))
+    elif "automation" in key or "ai" in key:
+        # Connected workflow nodes.
+        nodes = [(700, 520), (890, 520), (795, 700)]
+        draw.line((nodes[0], nodes[1]), fill=GOLD, width=5)
+        draw.line((nodes[0], nodes[2]), fill=GOLD, width=5)
+        draw.line((nodes[1], nodes[2]), fill=GOLD, width=5)
+        for i, (x, y) in enumerate(nodes):
+            draw.ellipse((x-58, y-58, x+58, y+58), fill=(212,175,55,32), outline=GOLD, width=4)
+            label = ("AI", "FLOW", "AUTO")[i]
+            f = font(19, True)
+            b = draw.textbbox((0,0), label, font=f)
+            draw.text((x-(b[2]-b[0])/2, y-12), label, font=f, fill=WHITE)
+        draw.ellipse((775, 500, 815, 540), fill=GOLD)
+    elif "brand" in key:
+        # Abstract brand identity monogram and orbit.
+        draw.ellipse((665, 475, 935, 745), outline=(212,175,55,180), width=4)
+        draw.arc((690, 500, 910, 720), 25, 315, fill=WHITE, width=3)
+        draw.arc((715, 525, 885, 695), 190, 520, fill=GOLD, width=8)
+        f = font(126, True)
+        b = draw.textbbox((0,0), "E", font=f)
+        draw.text((800-(b[2]-b[0])/2, 540), "E", font=f, fill=GOLD)
+        draw.ellipse((875, 470, 915, 510), fill=GOLD)
+    else:
+        # Consulting / strategy dashboard.
+        draw.rounded_rectangle((660, 480, 940, 755), radius=20, fill=(14,14,14,255), outline=(212,175,55,190), width=3)
+        draw.text((690, 510), "GROWTH PLAN", font=font(20, True), fill=GOLD)
+        for i, label in enumerate(("INSIGHT", "STRATEGY", "ACTION")):
+            yy = 565 + i*57
+            draw.ellipse((692, yy, 720, yy+28), outline=GOLD, width=3)
+            draw.line((700, yy+14, 708, yy+22, 716, yy+8), fill=WHITE, width=3)
+            draw.rounded_rectangle((740, yy+3, 900, yy+12), radius=4, fill=(255,255,255,135))
+            draw.text((740, yy+18), label, font=font(12, True), fill=MUTED)
+    # Small floating highlight chip.
+    draw.rounded_rectangle((625, 415, 795, 460), radius=18, fill=(212,175,55,245))
+    draw.text((649, 427), "ERYXION STUDIO", font=font(14, True), fill=BLACK)
+
 def make_image(post_id, topic):
-    w, h = SETTINGS["post_width"], SETTINGS["post_height"]
-    im = Image.new("RGB", (w, h), SETTINGS["background_color"])
-    draw = ImageDraw.Draw(im)
-    gold = SETTINGS["primary_color"]
-    # Minimal premium black/gold frame and subtle geometric accents.
-    draw.rounded_rectangle((38, 38, w-38, h-38), radius=30, outline=gold, width=3)
-    draw.line((90, 260, 990, 260), fill="#5D4A16", width=2)
-    draw.ellipse((810, 80, 1040, 310), outline="#33280D", width=4)
-    draw.ellipse((855, 125, 995, 265), outline="#4A3910", width=2)
+    im = background()
+    d = ImageDraw.Draw(im, "RGBA")
+    # Fine frame, corner details and a quiet technical grid.
+    d.rounded_rectangle((30, 30, W-30, H-30), radius=34, outline=(212,175,55,125), width=2)
+    for x in range(80, W-50, 80):
+        d.line((x, 330, x, 900), fill=(255,255,255,8), width=1)
+    for y in range(350, 900, 80):
+        d.line((70, y, W-70, y), fill=(255,255,255,8), width=1)
 
     if LOGO_PATH.exists():
         logo = Image.open(LOGO_PATH).convert("RGBA")
-        logo.thumbnail((300, 150), Image.Resampling.LANCZOS)
-        im.paste(logo, ((w-logo.width)//2, 75), logo if logo.mode == "RGBA" else None)
+        # Use the original supplied logo, never redraw or approximate it.
+        logo.thumbnail((270, 125), Image.Resampling.LANCZOS)
+        im.alpha_composite(logo, ((W-logo.width)//2, 68))
 
-    draw.text((92, 300), topic["category"].upper(), font=font(25, True), fill=gold)
-    y = 410
-    y = draw_centered_wrapped(draw, topic["headline"], y, font(64, True), "#FFFFFF", 850, 22)
-    y += 55
-    draw_centered_wrapped(draw, topic["subheadline"], y, font(31), "#D7D0BE", 820, 15)
+    d = ImageDraw.Draw(im, "RGBA")
+    d.line((82, 235, W-82, 235), fill=(212,175,55,100), width=2)
+    pill(d, (82, 270, 370, 322), topic["category"].upper(), font(18, True))
+    draw_visual(d, topic["category"])
 
-    # Gold CTA strip
-    draw.rounded_rectangle((150, 1040, 930, 1135), radius=18, fill=gold)
-    cta = "LET'S GROW YOUR BUSINESS"
-    cfont = font(28, True)
-    bbox = draw.textbbox((0, 0), cta, font=cfont)
-    draw.text(((w-(bbox[2]-bbox[0]))//2, 1070), cta, font=cfont, fill="#080808")
+    # Large, left-aligned editorial headline.
+    headline = topic["headline"].strip().upper()
+    hf = font(57, True)
+    y = draw_wrapped(d, headline, (84, 410), hf, WHITE, 470, spacing=12, max_lines=5)
+    d.rounded_rectangle((84, y+20, 205, y+28), radius=4, fill=GOLD)
+    draw_wrapped(d, topic["subheadline"].strip(), (84, y+62), font(25), MUTED, 460, spacing=12, max_lines=4)
 
-    website = SETTINGS["website"].replace("https://", "").replace("http://", "")
-    wf = font(27, True)
-    wb = draw.textbbox((0, 0), website, font=wf)
-    draw.text(((w-(wb[2]-wb[0]))//2, 1195), website, font=wf, fill=gold)
-    draw.text((92, 1270), "ERYXION  |  A DIGITAL EMPIRE", font=font(17, True), fill="#A79B78")
+    # Footer CTA, website and brand signature.
+    d.rounded_rectangle((82, 1010, 998, 1160), radius=24, fill=(212,175,55,245))
+    d.text((118, 1036), "LET'S GROW YOUR BUSINESS", font=font(31, True), fill=BLACK)
+    d.text((118, 1090), "Digital solutions built for ambitious businesses.", font=font(19), fill=(35,30,17,255))
+    website = SETTINGS["website"].replace("https://", "").replace("http://", "").rstrip("/")
+    wf = font(28, True)
+    wb = d.textbbox((0,0), website, font=wf)
+    d.text(((W-(wb[2]-wb[0]))//2, 1200), website, font=wf, fill=GOLD)
+    signature = "ERYXION  |  A DIGITAL EMPIRE"
+    sf = font(15, True)
+    sb = d.textbbox((0,0), signature, font=sf)
+    d.text(((W-(sb[2]-sb[0]))//2, 1260), signature, font=sf, fill=(180,170,140,255))
+
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
     filename = f"{post_id}.jpg"
-    im.save(MEDIA_DIR / filename, "JPEG", quality=92, optimize=True)
+    im.convert("RGB").save(MEDIA_DIR / filename, "JPEG", quality=94, optimize=True, dpi=(300,300))
+    # Hard validation: never queue a creative with the wrong dimensions.
+    with Image.open(MEDIA_DIR / filename) as check:
+        if check.size != (1080, 1350):
+            raise RuntimeError(f"Creative dimensions invalid: {check.size}; expected 1080x1350")
     return filename
 
 def next_slots(now):
     slots = []
-    days = SETTINGS["posting_days"]
     for offset in range(0, 10):
         d = (now + timedelta(days=offset)).date()
-        if d.weekday() in days:
+        if d.weekday() in SETTINGS["posting_days"]:
             dt = datetime.combine(d, time(SETTINGS["posting_hour"], SETTINGS["posting_minute"]), TZ)
             if dt > now:
                 slots.append(dt)
@@ -113,8 +220,8 @@ def main():
     owner, repo = owner_repo.split("/", 1)
     base_url = f"https://{owner}.github.io/{repo}/media"
 
-    # Rotate topics based on how many records already exist.
     start = len(queue.get("posts", [])) % len(TOPICS)
+    created = 0
     for i, scheduled in enumerate(slots):
         topic = TOPICS[(start + i) % len(TOPICS)]
         post_id = f"ERY{scheduled.strftime('%y%m%d')}{i+1}"
@@ -131,6 +238,8 @@ def main():
             "scheduled_at": scheduled.isoformat(),
             "image_file": f"docs/media/{filename}",
             "image_url": f"{base_url}/{filename}",
+            "image_width": W,
+            "image_height": H,
             "approval_status": "pending_review",
             "instagram_status": "pending",
             "instagram_media_id": "",
@@ -138,8 +247,9 @@ def main():
             "facebook_post_id": "",
             "last_error": ""
         })
+        created += 1
     QUEUE_PATH.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Prepared {len(slots)} scheduled slots. Review content/queue.json and approve posts manually.")
+    print(f"Generated {created} new branded creatives at {W}x{H}. Review content/queue.json and approve posts manually.")
 
 if __name__ == "__main__":
     main()
