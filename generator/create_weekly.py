@@ -1,6 +1,9 @@
 import json
 import os
 import math
+import base64
+import io
+import requests
 from datetime import datetime, timedelta, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -145,7 +148,72 @@ def draw_visual(draw, category):
     draw.rounded_rectangle((625, 415, 795, 460), radius=18, fill=(212,175,55,245))
     draw.text((649, 427), "ERYXION STUDIO", font=font(14, True), fill=BLACK)
 
+
+def generate_ai_visual(topic):
+    """Generate a text-free campaign visual with Cloudflare Workers AI FLUX.1 Schnell."""
+    account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    api_token = os.environ.get("CLOUDFLARE_API_TOKEN")
+    if not account_id or not api_token:
+        raise RuntimeError("Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN GitHub Actions secret.")
+
+    category = topic["category"]
+    headline = topic["headline"]
+    prompt = (
+        f"Create a premium, photorealistic advertising campaign visual for a business service: {category}. "
+        f"Concept: {headline}. Show one clear, visually compelling subject or scene that communicates this service. "
+        "Luxury black and warm metallic gold visual identity, cinematic studio lighting, sophisticated editorial art direction, "
+        "rich realistic materials, refined contrast, premium commercial photography, strong focal point, elegant depth. "
+        "Portrait-friendly composition with the main subject centered and safely inside the frame. "
+        "No text, no letters, no numbers, no logos, no watermark, no borders, no UI mockups."
+    )
+    endpoint = (
+        f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/"
+        "@cf/black-forest-labs/flux-1-schnell"
+    )
+    response = requests.post(
+        endpoint,
+        headers={"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"},
+        json={"prompt": prompt, "steps": 4},
+        timeout=180,
+    )
+    if not response.ok:
+        raise RuntimeError(f"Cloudflare image generation failed ({response.status_code}): {response.text[:600]}")
+    payload = response.json()
+    result = payload.get("result") or {}
+    image_data = result.get("image") if isinstance(result, dict) else None
+    if not image_data:
+        raise RuntimeError(f"Cloudflare response did not contain result.image: {str(payload)[:600]}")
+    try:
+        raw = base64.b64decode(image_data)
+        visual = Image.open(io.BytesIO(raw)).convert("RGB")
+        visual.load()
+        return visual
+    except Exception as exc:
+        raise RuntimeError(f"Could not decode Cloudflare-generated image: {exc}") from exc
+
+def draw_ai_visual(draw, visual):
+    # Keep AI artwork inside the existing visual panel; all typography/logo remain deterministic.
+    panel = (615, 405, 985, 850)
+    pw, ph = panel[2] - panel[0], panel[3] - panel[1]
+    scale = max(pw / visual.width, ph / visual.height)
+    resized = visual.resize((int(visual.width * scale), int(visual.height * scale)), Image.Resampling.LANCZOS)
+    left = (resized.width - pw) // 2
+    top = (resized.height - ph) // 2
+    cropped = resized.crop((left, top, left + pw, top + ph)).convert("RGBA")
+    mask = Image.new("L", (pw, ph), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, pw - 1, ph - 1), radius=25, fill=255)
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    canvas.paste(cropped, (panel[0], panel[1]), mask)
+    # Subtle dark overlay keeps the visual consistent with Eryxion's gold/black identity.
+    shade = Image.new("RGBA", (pw, ph), (0, 0, 0, 28))
+    canvas.alpha_composite(shade, (panel[0], panel[1]))
+    draw._image.alpha_composite(canvas)
+    draw.rounded_rectangle(panel, radius=25, outline=(212, 175, 55, 210), width=3)
+    draw.rounded_rectangle((625, 415, 795, 460), radius=18, fill=(212, 175, 55, 245))
+    draw.text((649, 427), "ERYXION STUDIO", font=font(14, True), fill=BLACK)
+
 def make_image(post_id, topic):
+    ai_visual = generate_ai_visual(topic)
     im = background()
     d = ImageDraw.Draw(im, "RGBA")
     # Fine frame, corner details and a quiet technical grid.
@@ -164,7 +232,9 @@ def make_image(post_id, topic):
     d = ImageDraw.Draw(im, "RGBA")
     d.line((82, 235, W-82, 235), fill=(212,175,55,100), width=2)
     pill(d, (82, 270, 370, 322), topic["category"].upper(), font(18, True))
-    draw_visual(d, topic["category"])
+    # AI-generated visual replaces the previous vector illustration.
+    d._image = im
+    draw_ai_visual(d, ai_visual)
 
     # Large, left-aligned editorial headline.
     headline = topic["headline"].strip().upper()
