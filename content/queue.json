@@ -18,12 +18,12 @@
       "approval_status": "approved",
       "instagram_status": "published",
       "instagram_media_id": "18140216479653118",
-      "facebook_status": "pending",
-      "facebook_post_id": "",
+      "facebook_status": "published",
+      "facebook_post_id": "1185496004640756_122169765501351099",
       "last_error": "",
       "instagram_error": "",
-      "facebook_error": "Meta API error HTTP 403: {'error': {'message': '(#200) The permission(s) publish_actions are not available. It has been deprecated. If you want to provide a way for your app users to share content to Facebook, we encourage you to use our Sharing products instead.', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'A6x8gT2QcyT54VuwKUUVPKb'}}",
-      "publishing_status": "partial_or_failed"
+      "facebook_error": "",
+      "publishing_status": "published"
     },
     {
       "post_id": "ERY2611302",
