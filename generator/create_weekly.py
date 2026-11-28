@@ -279,7 +279,9 @@ def make_image(post_id, topic):
     d.line((82, 1308, 998, 1308), fill=(212, 175, 55, 65), width=1)
 
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
-    filename = f"{post_id}.jpg"
+    # Give every regeneration a new URL so GitHub Pages, browsers and Meta do not reuse a cached older creative.
+    generation_id = datetime.now(TZ).strftime("%Y%m%d%H%M%S%f")
+    filename = f"{post_id}-{generation_id}.jpg"
     im.convert("RGB").save(MEDIA_DIR / filename, "JPEG", quality=95, optimize=True, dpi=(300, 300))
     with Image.open(MEDIA_DIR / filename) as check:
         if check.size != (1080, 1350):
