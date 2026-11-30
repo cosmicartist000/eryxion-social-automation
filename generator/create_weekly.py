@@ -134,7 +134,7 @@ def generate_ai_visual(topic, post_id, layout):
     response = requests.post(
         endpoint,
         headers={"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"},
-        json={"prompt": prompt, "steps": 4, "seed": variation_seed},
+        json={"prompt": prompt, "steps": 4},
         timeout=180,
     )
     if not response.ok:
