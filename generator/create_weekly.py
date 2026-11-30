@@ -2,6 +2,8 @@ import json
 import os
 import math
 import base64
+import hashlib
+import random
 import io
 import requests
 from datetime import datetime, timedelta, time
@@ -85,8 +87,8 @@ def pill(draw, xy, text, fnt, fill=(212, 175, 55, 25), outline=(212, 175, 55, 15
     tw, th = box[2]-box[0], box[3]-box[1]
     draw.text(((x1+x2-tw)//2, (y1+y2-th)//2-2), text, font=fnt, fill=color)
 
-def generate_ai_visual(topic):
-    """Generate a clean, text-free commercial photograph for the selected service."""
+def generate_ai_visual(topic, post_id, layout):
+    """Generate a topic-specific, reproducible-but-distinct commercial photograph."""
     account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
     api_token = os.environ.get("CLOUDFLARE_API_TOKEN")
     if not account_id or not api_token:
@@ -103,9 +105,22 @@ def generate_ai_visual(topic):
         "business education": "a minimal modern workspace with an open laptop, notebook and thoughtfully arranged learning materials, no readable text"
     }
     subject = visual_briefs.get(category, "a premium modern business workspace with elegant technology and refined materials")
+    # Make the visual brief depend on the actual post, not only its broad service category.
+    variation_seed = int(hashlib.sha256(f"{post_id}|{topic['headline']}|{layout}".encode("utf-8")).hexdigest()[:8], 16)
+    visual_directions = [
+        "Use a close-up composition with strong foreground detail and generous negative space.",
+        "Use a wide environmental composition with layered depth and an off-centre subject.",
+        "Use a refined three-quarter angle with a distinct architectural or geometric background.",
+        "Use a tactile detail-led composition with natural reflections and a restrained highlight.",
+        "Use a balanced editorial composition with a clearly different camera angle and visual hierarchy.",
+        "Use a cinematic side-lit composition with a darker background and a single clear focal point."
+    ]
+    direction = visual_directions[variation_seed % len(visual_directions)]
     prompt = (
-        "Create a high-end commercial editorial photograph, not a poster or advertisement. "
-        f"Subject: {subject}. "
+        "Create a high-end, photorealistic commercial editorial photograph, not a poster or advertisement. "
+        f"Business category: {topic['category']}. Post message: {topic['headline']}. Supporting idea: {topic['subheadline']}. "
+        f"Visual subject: {subject}. {direction} "
+        "Interpret the specific post message visually; do not reuse a generic stock-photo composition. "
         "Minimal premium art direction, quiet luxury, restrained warm gold highlights, deep charcoal and natural black tones, "
         "soft directional studio lighting, realistic materials, excellent photographic detail, sophisticated composition, "
         "subtle depth of field, uncluttered scene, visually calm and credible. "
@@ -120,7 +135,7 @@ def generate_ai_visual(topic):
     response = requests.post(
         endpoint,
         headers={"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"},
-        json={"prompt": prompt, "steps": 4},
+        json={"prompt": prompt, "steps": 4, "seed": variation_seed},
         timeout=180,
     )
     if not response.ok:
@@ -187,9 +202,18 @@ def draw_category(draw, category, xy):
 
 
 
-def draw_website_mockup(size=(916, 575)):
-    """Create a clean, legible website/laptop visual using deterministic Python shapes."""
+def draw_website_mockup(size=(916, 575), variation=0):
+    """Create a legible website/laptop visual with post-specific layout and palette variation."""
     w, h = size
+    rng = random.Random(variation)
+    palettes = [
+        ((231, 226, 215, 255), (178, 139, 59, 255), (108, 119, 112, 255)),
+        ((222, 230, 229, 255), (63, 105, 100, 255), (183, 157, 117, 255)),
+        ((232, 222, 214, 255), (126, 83, 65, 255), (171, 151, 128, 255)),
+        ((224, 226, 234, 255), (74, 87, 125, 255), (174, 159, 119, 255)),
+        ((232, 229, 216, 255), (117, 105, 74, 255), (120, 133, 119, 255))
+    ]
+    hero_color, accent_color, secondary_color = palettes[variation % len(palettes)]
     art = Image.new("RGBA", size, (0, 0, 0, 0))
     d = ImageDraw.Draw(art, "RGBA")
     screen = (68, 25, w - 68, h - 135)
@@ -208,19 +232,21 @@ def draw_website_mockup(size=(916, 575)):
         xx = inner[2] - 220 + j * 49
         d.rounded_rectangle((xx, top + 20, xx + width, top + 27), radius=3, fill=(119, 119, 119, 255))
     hero_y = top + 52
-    d.rectangle((inner[0], hero_y, inner[2], hero_y + 145), fill=(231, 226, 215, 255))
+    d.rectangle((inner[0], hero_y, inner[2], hero_y + 145), fill=hero_color)
     d.rounded_rectangle((inner[0] + 28, hero_y + 28, inner[0] + 250, hero_y + 42), radius=6, fill=(42, 43, 40, 255))
     d.rounded_rectangle((inner[0] + 28, hero_y + 54, inner[0] + 205, hero_y + 63), radius=4, fill=(113, 111, 104, 255))
     d.rounded_rectangle((inner[0] + 28, hero_y + 72, inner[0] + 185, hero_y + 81), radius=4, fill=(153, 149, 139, 255))
-    d.rounded_rectangle((inner[0] + 28, hero_y + 100, inner[0] + 125, hero_y + 126), radius=8, fill=(178, 139, 59, 255))
+    d.rounded_rectangle((inner[0] + 28, hero_y + 100, inner[0] + 125, hero_y + 126), radius=8, fill=accent_color)
     block_x = inner[0] + 285
     block_w = max(80, (inner[2] - block_x - 25) // 2)
-    d.rounded_rectangle((block_x, hero_y + 20, block_x + block_w, hero_y + 125), radius=10, fill=(181, 169, 151, 255))
-    d.rounded_rectangle((block_x + block_w + 12, hero_y + 20, inner[2] - 22, hero_y + 125), radius=10, fill=(108, 119, 112, 255))
+    d.rounded_rectangle((block_x, hero_y + 20, block_x + block_w, hero_y + 125), radius=10, fill=secondary_color)
+    d.rounded_rectangle((block_x + block_w + 12, hero_y + 20, inner[2] - 22, hero_y + 125), radius=10, fill=accent_color)
     cards_y = hero_y + 162
     card_gap = 14
     card_w = (inner[2] - inner[0] - 52 - 2 * card_gap) // 3
-    for i, c in enumerate(((205, 197, 182, 255), (167, 174, 165, 255), (194, 168, 140, 255))):
+    card_colors = [hero_color, secondary_color, accent_color]
+    rng.shuffle(card_colors)
+    for i, c in enumerate(card_colors):
         xx = inner[0] + 26 + i * (card_w + card_gap)
         d.rounded_rectangle((xx, cards_y, xx + card_w, min(cards_y + 82, inner[3] - 18)), radius=8, fill=c)
         d.rounded_rectangle((xx + 10, cards_y + 90, xx + card_w - 12, cards_y + 98), radius=4, fill=(104, 103, 97, 255))
@@ -232,12 +258,13 @@ def draw_website_mockup(size=(916, 575)):
 
 def make_image(post_id, topic):
     category = topic["category"].strip().lower()
-    visual = draw_website_mockup() if category == "web design" else generate_ai_visual(topic)
+    layout = int(post_id[-1]) % 3
+    variation_seed = int(hashlib.sha256(f"{post_id}|{topic['headline']}".encode("utf-8")).hexdigest()[:8], 16)
+    visual = draw_website_mockup(variation=variation_seed) if category == "web design" else generate_ai_visual(topic, post_id, layout)
     im = Image.new("RGBA", (W, H), (8, 8, 8, 255))
     d = ImageDraw.Draw(im, "RGBA")
 
     # Three restrained editorial compositions rotate across posts.
-    layout = int(post_id[-1]) % 3
     draw_logo(im)
     d = ImageDraw.Draw(im, "RGBA")
 
