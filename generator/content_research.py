@@ -1,47 +1,169 @@
-"""Source-grounded weekly content research for Eryxion.
+"""Evidence-filtered weekly content research for Eryxion.
 
-Collects recent public RSS search results, asks Workers AI to turn them into
-reviewable content opportunities, and writes reports only. It never edits the
-publishing queue or touches the creative/publishing pipeline.
+Collects recent public RSS discovery results, filters them for topical relevance,
+optionally retrieves public article metadata/text, and asks Workers AI for
+source-linked ideas. Confidence and evidence labels are assigned by code, not
+by the language model. Report-only: never touches publishing or creative files.
 """
 import json
 import os
 import re
+import html
 import xml.etree.ElementTree as ET
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
-from urllib.parse import quote
+from html.parser import HTMLParser
+from urllib.parse import quote, urlparse
 import requests
 
 MODEL = "@cf/meta/llama-3.1-8b-instruct"
 OUTPUT_JSON = "reports/content_research.json"
 OUTPUT_MD = "reports/content_research.md"
 MAX_AGE_DAYS = 45
+MAX_SOURCES = 24
+MIN_RELEVANCE = 32
+
 SEARCHES = [
-    ("small_business_india", '"small businesses" India digital adoption customers online', "Small-business digital adoption and customer acquisition"),
-    ("business_automation", 'SME business workflow automation AI operations', "Practical AI and workflow automation for SMEs"),
-    ("local_business_presence", 'local businesses website online presence customer trust India', "Web presence and trust for local service businesses"),
-    ("digital_advertising", 'small business Meta advertising lead generation measurement', "Paid social advertising and lead-generation practices"),
+    {
+        "id": "small_business_india",
+        "query": '"small businesses" India digital adoption customers online',
+        "theme": "Small-business digital adoption and customer acquisition",
+        "include": ["small business", "small businesses", "msme", "sme", "local business", "business owner", "small company", "entrepreneur", "india", "indian", "digital adoption", "customer acquisition", "online presence"],
+        "exclude": ["credit card", "banking", "loan", "furniture market", "real estate market", "stock market", "crypto", "black friday", "consumer electronics"],
+    },
+    {
+        "id": "business_automation",
+        "query": "SME business workflow automation AI operations small business",
+        "theme": "Practical AI and workflow automation for SMEs",
+        "include": ["workflow", "automation", "small business", "small businesses", "sme", "msme", "business process", "operations", "artificial intelligence", "generative ai", "agentic ai", "productivity"],
+        "exclude": ["enterprise cybersecurity", "military", "weapons", "consumer gadget", "stock market", "crypto", "job opening"],
+    },
+    {
+        "id": "local_business_presence",
+        "query": 'local businesses website online presence customer trust India',
+        "theme": "Web presence and trust for local service businesses",
+        "include": ["local business", "small business", "service business", "website", "web presence", "online presence", "google business profile", "local search", "customer trust", "digital presence", "india", "indian"],
+        "exclude": ["e-commerce brand launch", "fashion collection", "furniture market", "real estate market", "consumer electronics", "black friday"],
+    },
+    {
+        "id": "digital_advertising",
+        "query": '"small business" Meta advertising lead generation measurement',
+        "theme": "Paid social advertising and lead-generation practices",
+        "include": ["small business", "small businesses", "local business", "meta ads", "facebook ads", "instagram ads", "paid social", "lead generation", "digital advertising", "campaign measurement", "conversion tracking", "advertising"],
+        "exclude": ["black friday", "retail sales", "election campaign", "political advertising", "stock market", "crypto"],
+    },
 ]
 
+# These are transparent heuristics, not a definitive ranking of publishers.
+PUBLISHER_TIERS = {
+    "official": ["gov.in", "gov.uk", "europa.eu", "msme.gov.in", "meity.gov.in"],
+    "research": [".edu", ".ac.in", "arxiv.org", "nber.org", "oecd.org", "worldbank.org", "imf.org"],
+    "established_media": ["reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "thehindu.com", "indianexpress.com", "economictimes.indiatimes.com", "livemint.com", "business-standard.com", "yourstory.com", "inc42.com", "techcrunch.com"],
+    "industry_primary": ["about.fb.com", "facebook.com/business", "business.instagram.com", "google.com", "thinkwithgoogle.com", "salesforce.com", "microsoft.com", "aws.amazon.com", "openai.com"],
+}
+
+class ArticleText(HTMLParser):
+    """Small dependency-free extractor; does not execute scripts or load assets."""
+    def __init__(self):
+        super().__init__()
+        self.in_title = False
+        self.in_paragraph = False
+        self.title_parts = []
+        self.paragraphs = []
+        self.meta_description = ""
+        self._paragraph = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "title":
+            self.in_title = True
+        if tag == "meta" and attrs.get("name", "").lower() in ("description", "og:description"):
+            self.meta_description = attrs.get("content", "")[:1200]
+        if tag == "meta" and attrs.get("property", "").lower() == "og:description" and not self.meta_description:
+            self.meta_description = attrs.get("content", "")[:1200]
+        if tag == "p":
+            self.in_paragraph = True
+            self._paragraph = []
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+        if tag == "p" and self.in_paragraph:
+            value = clean_text(" ".join(self._paragraph))
+            if len(value) > 45:
+                self.paragraphs.append(value[:900])
+            self.in_paragraph = False
+            self._paragraph = []
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title_parts.append(data)
+        if self.in_paragraph:
+            self._paragraph.append(data)
+
+def clean_text(value):
+    value = html.unescape(re.sub(r"<[^>]+>", " ", value or ""))
+    return re.sub(r"\s+", " ", value).strip()
+
+def publisher_tier(url, publisher):
+    host = (urlparse(url).hostname or "").lower().removeprefix("www.")
+    haystack = host + " " + (publisher or "").lower()
+    for tier, domains in PUBLISHER_TIERS.items():
+        if any(host == d or host.endswith("." + d) or d in haystack for d in domains):
+            return tier
+    return "unassessed"
+
+def relevance_score(title, snippet, search):
+    text = (title + " " + snippet).lower()
+    exclusions = [term for term in search["exclude"] if term in text]
+    if exclusions:
+        return max(0, 18 - 8 * len(exclusions)), exclusions
+    hits = [term for term in search["include"] if term in text]
+    # Phrase hits count once; score is capped to avoid keyword stuffing.
+    score = min(100, len(hits) * 17 + (18 if search["id"].replace("_", " ") in text else 0))
+    return score, []
+
+def enrich_article(source):
+    """Fetch only the linked public page; if unavailable, retain RSS-only evidence."""
+    try:
+        response = requests.get(source["url"], timeout=12, allow_redirects=True,
+                                headers={"User-Agent": "Mozilla/5.0 (compatible; EryxionResearch/2.0)"})
+        response.raise_for_status()
+        content_type = response.headers.get("Content-Type", "").lower()
+        if "html" not in content_type and "text/" not in content_type:
+            source["article_access"] = "rss_snippet_only"
+            return source
+        parser = ArticleText()
+        parser.feed(response.text[:500000])
+        paragraphs = parser.paragraphs[:8]
+        source["resolved_url"] = response.url
+        source["article_title"] = clean_text(" ".join(parser.title_parts))[:300]
+        source["article_description"] = clean_text(parser.meta_description)[:900]
+        source["article_excerpt"] = " ".join(paragraphs)[:3500]
+        source["article_access"] = "public_page_excerpt" if (paragraphs or parser.meta_description) else "rss_snippet_only"
+    except Exception as exc:
+        source["article_access"] = "rss_snippet_only"
+        source["fetch_note"] = str(exc)[:180]
+    return source
+
 def collect_sources():
-    items = []
+    items, seen = [], set()
     cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
-    seen = set()
-    for query_id, query, theme in SEARCHES:
-        url = "https://news.google.com/rss/search?q=" + quote(query) + "&hl=en-IN&gl=IN&ceid=IN:en"
+    for search in SEARCHES:
+        url = "https://news.google.com/rss/search?q=" + quote(search["query"]) + "&hl=en-IN&gl=IN&ceid=IN:en"
         try:
-            response = requests.get(url, timeout=25, headers={"User-Agent": "EryxionContentResearch/1.0"})
+            response = requests.get(url, timeout=25, headers={"User-Agent": "EryxionContentResearch/2.0"})
             response.raise_for_status()
             root = ET.fromstring(response.content)
+            accepted_for_query = 0
             for node in root.findall("./channel/item"):
-                title = (node.findtext("title") or "").strip()
+                title = clean_text(node.findtext("title") or "")
                 link = (node.findtext("link") or "").strip()
-                description = re.sub(r"<[^>]+>", " ", node.findtext("description") or "")
-                description = re.sub(r"\\s+", " ", description).strip()
+                snippet = clean_text(node.findtext("description") or "")
                 pub = (node.findtext("pubDate") or "").strip()
                 source_node = node.find("source")
-                source = (source_node.text or "").strip() if source_node is not None else ""
+                publisher = clean_text(source_node.text if source_node is not None else "")
                 if not title or not link or link in seen:
                     continue
                 try:
@@ -50,22 +172,40 @@ def collect_sources():
                     continue
                 if published < cutoff:
                     continue
+                score, excluded = relevance_score(title, snippet, search)
+                if score < MIN_RELEVANCE or excluded:
+                    continue
                 seen.add(link)
+                host = urlparse(link).hostname or ""
                 items.append({
                     "source_id": f"S{len(items)+1}",
-                    "query_id": query_id,
-                    "research_theme": theme,
+                    "query_id": search["id"],
+                    "research_theme": search["theme"],
                     "title": title[:300],
-                    "publisher": source[:120],
+                    "publisher": publisher[:120],
+                    "publisher_tier": publisher_tier(link, publisher),
                     "published_at": published.isoformat(),
                     "url": link,
-                    "snippet": description[:700],
+                    "snippet": snippet[:900],
+                    "relevance_score": score,
+                    "domain": host.lower().removeprefix("www."),
+                    "evidence_type": "rss_title_and_snippet",
                 })
-                if len(items) >= 24:
-                    return items
+                accepted_for_query += 1
+                if accepted_for_query >= 8 or len(items) >= MAX_SOURCES:
+                    break
         except Exception as exc:
-            print(f"RESEARCH WARNING: feed {query_id} unavailable: {str(exc)[:220]}")
-    return items
+            print(f"RESEARCH WARNING: feed {search['id']} unavailable: {str(exc)[:220]}")
+        if len(items) >= MAX_SOURCES:
+            break
+
+    # Enrich a bounded sample so one weekly run does not make excessive requests.
+    enriched = [enrich_article(item) for item in items[:16]]
+    enriched.extend(items[16:])
+    for item in enriched:
+        if item.get("article_excerpt") or item.get("article_description"):
+            item["evidence_type"] = "public_page_excerpt"
+    return enriched
 
 def fallback_report(sources, reason):
     return {
@@ -74,65 +214,98 @@ def fallback_report(sources, reason):
         "research_window_days": MAX_AGE_DAYS,
         "source_count": len(sources),
         "sources": sources,
+        "market_observations": [],
         "opportunities": [],
         "limitations": [
-            reason or "No recent RSS items were found in the configured searches.",
-            "No content opportunities are promoted without source-grounded AI synthesis.",
+            reason or "No recent sources passed the relevance filters.",
+            "No opportunity is promoted without source-grounded synthesis.",
+            "Publisher tiers and keyword relevance are transparent heuristics, not independent fact checks.",
             "This report does not use Eryxion customer DMs, lead records, or private analytics.",
         ],
     }
 
+def confidence_from_evidence(source_list):
+    domains = {s.get("domain") for s in source_list if s.get("domain")}
+    avg_relevance = sum(s.get("relevance_score", 0) for s in source_list) / max(1, len(source_list))
+    strong_publishers = sum(s.get("publisher_tier") in ("official", "research", "established_media") for s in source_list)
+    if len(source_list) >= 3 and len(domains) >= 2 and avg_relevance >= 55 and strong_publishers >= 2:
+        return "high"
+    if len(source_list) >= 2 and len(domains) >= 2 and avg_relevance >= 45:
+        return "medium"
+    return "low"
+
 def analyse(sources):
-    account = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
-    token = os.environ.get("CLOUDFLARE_API_TOKEN")
+    account, token = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
     if not sources:
-        return fallback_report([], "No qualifying recent public RSS sources were collected.")
+        return fallback_report([], "No recent sources passed the relevance filters.")
     if not account or not token:
         return fallback_report(sources, "Cloudflare Workers AI credentials are unavailable.")
-    allowed_ids = {s["source_id"] for s in sources}
+
+    source_by_id = {s["source_id"]: s for s in sources}
+    compact_sources = [{
+        "source_id": s["source_id"], "query_id": s["query_id"], "theme": s["research_theme"],
+        "title": s["title"], "publisher": s["publisher"], "publisher_tier": s["publisher_tier"],
+        "published_at": s["published_at"], "url": s["url"], "snippet": s["snippet"],
+        "article_excerpt": s.get("article_excerpt", ""),
+        "article_description": s.get("article_description", ""),
+        "article_access": s.get("article_access", "not_fetched"),
+        "relevance_score": s["relevance_score"], "domain": s["domain"],
+    } for s in sources]
     schema = {
         "type": "object",
         "properties": {
-            "market_observations": {"type": "array", "items": {"type": "string"}},
-            "opportunities": {
-                "type": "array", "minItems": 3, "maxItems": 6,
-                "items": {
-                    "type": "object",
-                    "properties": {
-                        "topic": {"type": "string"},
-                        "audience_problem": {"type": "string"},
-                        "content_angle": {"type": "string"},
-                        "format": {"type": "string"},
-                        "funnel_stage": {"type": "string", "enum": ["awareness", "consideration", "conversion", "retention"]},
-                        "suggested_cta": {"type": "string"},
-                        "source_ids": {"type": "array", "items": {"type": "string"}},
-                        "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
-                        "why_it_matters": {"type": "string"}
-                    },
-                    "required": ["topic", "audience_problem", "content_angle", "format", "funnel_stage", "suggested_cta", "source_ids", "confidence", "why_it_matters"],
-                    "additionalProperties": False
-                }
-            }
+            "market_observations": {"type": "array", "items": {
+                "type": "object", "properties": {
+                    "observation": {"type": "string"},
+                    "source_ids": {"type": "array", "items": {"type": "string"}},
+                    "evidence_scope": {"type": "string", "enum": ["published_discussion", "specific_report_or_study"]}
+                }, "required": ["observation", "source_ids", "evidence_scope"], "additionalProperties": False
+            }},
+            "opportunities": {"type": "array", "minItems": 1, "maxItems": 6, "items": {
+                "type": "object", "properties": {
+                    "topic": {"type": "string"},
+                    "audience_segment": {"type": "string"},
+                    "audience_problem": {"type": "string"},
+                    "problem_basis": {"type": "string", "enum": ["directly_supported_by_sources", "reasonable_hypothesis"]},
+                    "content_angle": {"type": "string"},
+                    "format": {"type": "string"},
+                    "funnel_stage": {"type": "string", "enum": ["awareness", "consideration", "conversion", "retention"]},
+                    "suggested_cta": {"type": "string"},
+                    "service_alignment": {"type": "string"},
+                    "source_ids": {"type": "array", "items": {"type": "string"}},
+                    "why_it_matters": {"type": "string"}
+                },
+                "required": ["topic", "audience_segment", "audience_problem", "problem_basis", "content_angle", "format", "funnel_stage", "suggested_cta", "service_alignment", "source_ids", "why_it_matters"],
+                "additionalProperties": False
+            }}
         },
-        "required": ["market_observations", "opportunities"],
-        "additionalProperties": False
+        "required": ["market_observations", "opportunities"], "additionalProperties": False
     }
     prompt = {
-        "company": "Eryxion Business Solutions",
-        "website": "https://eryxion.in",
+        "company": "Eryxion Business Solutions", "website": "https://eryxion.in",
         "services": ["website design", "digital marketing", "Meta ads", "branding", "AI and workflow automation", "business consulting"],
-        "audience": "Indian small-business owners, founders and local service businesses",
-        "sources": sources,
-        "task": "Identify useful organic social content opportunities for the next few weeks. Use only source_ids supplied. Each opportunity must reference at least one supplied source. Do not invent statistics, market size, customer behaviour, case studies, results, product features or quotations. Treat article titles/snippets as evidence of published discussion, not proof that a trend is widespread. Keep market observations cautious. Recommend practical educational content, not generic agency promotion. Do not claim a source supports a detail it does not contain."
+        "target_market": "Indian small-business owners, founders and local service businesses",
+        "sources": compact_sources,
+        "rules": [
+            "Use only supplied source IDs. Never invent a source or claim.",
+            "Use article excerpts when available; otherwise describe evidence as RSS title/snippet only.",
+            "Every observation and opportunity must cite source IDs that directly support its specific subject.",
+            "Do not combine unrelated sources merely to increase source count.",
+            "Audience problems are hypotheses unless the supplied source explicitly documents the problem.",
+            "Do not claim a trend, widespread behaviour, market size, demand, results or causation from a few articles.",
+            "Create practical, specific educational content aligned to at least one Eryxion service.",
+            "Do not recommend generic agency promotion; propose a useful post angle, audience, format and CTA.",
+            "Return 3-5 opportunities only when evidence supports them; otherwise return fewer."
+        ]
     }
     try:
         response = requests.post(
             f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{MODEL}",
             headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
             json={"messages": [
-                {"role": "system", "content": "You are a careful research analyst for a small Indian digital business agency. Produce conservative, source-grounded content ideas. Return only schema-compliant JSON. If evidence is thin, say so."},
+                {"role": "system", "content": "You are a conservative research analyst. Separate source evidence from hypotheses. Be precise about what each source actually says. Return only schema-compliant JSON."},
                 {"role": "user", "content": json.dumps(prompt, ensure_ascii=False)}
-            ], "response_format": {"type": "json_schema", "json_schema": schema}, "max_tokens": 2600, "temperature": 0.25},
+            ], "response_format": {"type": "json_schema", "json_schema": schema}, "max_tokens": 3000, "temperature": 0.15},
             timeout=120
         )
         response.raise_for_status()
@@ -142,31 +315,58 @@ def analyse(sources):
         raw = (payload.get("result") or {}).get("response")
         if isinstance(raw, str):
             raw = json.loads(raw)
-        if not isinstance(raw, dict) or not isinstance(raw.get("opportunities"), list):
+        if not isinstance(raw, dict):
             raise ValueError("Workers AI returned an invalid research object.")
+
         opportunities = []
-        for item in raw["opportunities"]:
-            ids = [str(x) for x in item.get("source_ids", []) if str(x) in allowed_ids]
-            if not ids:
+        for item in raw.get("opportunities", []):
+            ids = list(dict.fromkeys(str(x) for x in item.get("source_ids", []) if str(x) in source_by_id))
+            linked = [source_by_id[x] for x in ids]
+            # Require topical support: at least one linked source must match the opportunity's subject.
+            subject_terms = set(re.findall(r"[a-z]{4,}", (item.get("topic", "") + " " + item.get("content_angle", "")).lower()))
+            relevant = [s for s in linked if len(subject_terms.intersection(set(re.findall(r"[a-z]{4,}", (s["title"] + " " + s["snippet"] + " " + s.get("article_excerpt", "")).lower())))) >= 1]
+            if not relevant:
                 continue
+            # Do not allow unsupported source IDs to inflate confidence.
+            ids = [s["source_id"] for s in relevant]
+            evidence_text = " ".join(s["title"] + " " + s["snippet"] + " " + s.get("article_excerpt", "") for s in relevant).lower()
+            problem = clean_text(item.get("audience_problem", ""))
+            problem_terms = [t for t in re.findall(r"[a-z]{4,}", problem.lower()) if t not in {"business", "small", "local", "owners", "customers"}]
+            supported = bool(problem_terms and any(term in evidence_text for term in problem_terms))
             clean = dict(item)
             clean["source_ids"] = ids
+            clean["problem_basis"] = "directly_supported_by_sources" if supported and item.get("problem_basis") == "directly_supported_by_sources" else "reasonable_hypothesis"
+            clean["evidence_count"] = len(relevant)
+            clean["independent_domains"] = len({s.get("domain") for s in relevant if s.get("domain")})
+            clean["confidence"] = confidence_from_evidence(relevant)
+            clean["evidence_note"] = "Based on public article excerpts" if any(s.get("article_excerpt") for s in relevant) else "Based on RSS titles/snippets only"
             opportunities.append(clean)
-        if len(opportunities) < 3:
-            raise ValueError("Fewer than three source-grounded opportunities passed validation.")
+
+        observations = []
+        for obs in raw.get("market_observations", [])[:8]:
+            ids = list(dict.fromkeys(str(x) for x in obs.get("source_ids", []) if str(x) in source_by_id))
+            if ids:
+                observations.append({
+                    "observation": clean_text(obs.get("observation", ""))[:400],
+                    "source_ids": ids,
+                    "evidence_scope": obs.get("evidence_scope", "published_discussion")
+                })
         return {
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "status": "cloudflare_workers_ai",
             "model": MODEL,
             "research_window_days": MAX_AGE_DAYS,
             "source_count": len(sources),
-            "market_observations": [str(x)[:350] for x in raw.get("market_observations", [])[:8]],
-            "sources": sources,
+            "filtered_source_count": len(sources),
+            "market_observations": observations,
             "opportunities": opportunities[:6],
             "limitations": [
-                "Google News RSS search results are a discovery feed, not a representative market survey.",
-                "This report does not prove that a topic is trending or that it will perform well for Eryxion.",
-                "Ideas are proposals only; a human must review sources, accuracy and brand fit before use."
+                "Google News RSS is a discovery feed, not a representative market survey.",
+                "Public-page extraction is best-effort; inaccessible pages are labelled RSS-snippet-only.",
+                "Keyword relevance and publisher tiers are heuristics, not independent fact-checking.",
+                "Confidence is assigned by transparent source-count, domain-diversity and relevance rules; it is not a prediction of content performance.",
+                "Audience problems marked as hypotheses are not verified customer research.",
+                "A human must open and review cited sources before using any idea."
             ]
         }
     except Exception as exc:
@@ -178,40 +378,45 @@ def write_reports(report):
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     lines = [
-        "# Eryxion Weekly Content Research",
-        "",
+        "# Eryxion Weekly Content Research — v2", "",
         f"- Generated: {report.get('generated_at', 'unknown')}",
         f"- Status: {report.get('status', 'unknown')}",
         f"- Research window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
-        f"- Public sources collected: {report.get('source_count', 0)}",
-        "",
-        "> Research proposals only. Nothing is added to the publishing queue or published automatically.",
-        "",
-        "## Market observations",
-        ""
+        f"- Relevant public sources retained: {report.get('source_count', 0)}", "",
+        "> Research proposals only. Nothing is added to the publishing queue or published automatically.", "",
+        "## Market observations", ""
     ]
-    observations = report.get("market_observations", [])
-    lines.extend([f"- {x}" for x in observations] or ["- No AI-synthesised observations available."])
+    for obs in report.get("market_observations", []):
+        lines.append(f"- {obs.get('observation', '')} (Evidence scope: {obs.get('evidence_scope', 'not specified')}; sources: {', '.join(obs.get('source_ids', []))})")
+    if not report.get("market_observations"):
+        lines.append("- No source-linked observations available.")
     lines += ["", "## Proposed content opportunities", ""]
     for i, item in enumerate(report.get("opportunities", []), 1):
         lines += [
             f"### {i}. {item.get('topic', 'Untitled')}",
+            f"- Audience segment: {item.get('audience_segment', '')}",
             f"- Audience problem: {item.get('audience_problem', '')}",
+            f"- Problem basis: {item.get('problem_basis', 'not assessed')}",
             f"- Content angle: {item.get('content_angle', '')}",
             f"- Suggested format: {item.get('format', '')}",
             f"- Funnel stage: {item.get('funnel_stage', '')}",
+            f"- Eryxion service alignment: {item.get('service_alignment', '')}",
             f"- Suggested CTA: {item.get('suggested_cta', '')}",
-            f"- Confidence: {item.get('confidence', 'not assessed')}",
+            f"- Evidence confidence: {item.get('confidence', 'not assessed')} (sources: {item.get('evidence_count', 0)}; independent domains: {item.get('independent_domains', 0)})",
+            f"- Evidence basis: {item.get('evidence_note', '')}",
             f"- Why it matters: {item.get('why_it_matters', '')}",
-            f"- Sources: {', '.join(item.get('source_ids', []))}",
-            ""
+            f"- Sources: {', '.join(item.get('source_ids', []))}", ""
         ]
     lines += ["## Source register", ""]
     for source in report.get("sources", []):
         lines.append(f"- **{source['source_id']} — {source['title']}** ({source.get('publisher') or 'Publisher unavailable'}, {source.get('published_at', '')})")
-        lines.append(f"  - {source['url']}")
-        if source.get("snippet"):
-            lines.append(f"  - {source['snippet']}")
+        lines.append(f"  - Publisher tier: {source.get('publisher_tier', 'unassessed')} (heuristic)")
+        lines.append(f"  - Relevance score: {source.get('relevance_score', 0)}/100; query: {source.get('query_id', '')}")
+        lines.append(f"  - Evidence access: {source.get('article_access', 'RSS title/snippet only')}")
+        lines.append(f"  - {source.get('resolved_url') or source['url']}")
+        excerpt = source.get("article_excerpt") or source.get("article_description") or source.get("snippet", "")
+        if excerpt:
+            lines.append(f"  - Evidence excerpt: {excerpt[:1200]}")
     lines += ["", "## Limitations", ""]
     lines.extend([f"- {x}" for x in report.get("limitations", [])])
     with open(OUTPUT_MD, "w", encoding="utf-8") as f:
@@ -221,7 +426,7 @@ def main():
     sources = collect_sources()
     report = analyse(sources)
     write_reports(report)
-    print(f"CONTENT RESEARCH: status={report['status']}; sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
+    print(f"CONTENT RESEARCH V2: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
 
 if __name__ == "__main__":
     main()
