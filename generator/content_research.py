@@ -161,7 +161,7 @@ def enrich_article(source):
         source["article_access"] = "rss_snippet_only"
         if last_error:
             source["fetch_note"] = last_error
-    evidence = " ".join([source.get(k, "") for k in ("title", "snippet", "article_title", "article_description", "article_excerpt", "publisher")]).lower()
+    evidence = " ".join([source.get(k, "") for k in ("title", "snippet", "article_title", "article_description", "article_excerpt", "publisher", "publisher_url")]).lower()
     india_terms = ("india", "indian", "bharat", "rupee", "inr", "msme.gov.in", ".in/")
     other_terms = ("singapore", "malaysia", "united states", " u.s. ", "america", "united kingdom", " uk ", "australia", "canada", "europe", "germany", "france", "japan", "south korea")
     source["geographic_scope"] = "india" if any(x in evidence for x in india_terms) else ("international" if any(x in evidence for x in other_terms) else "unclear")
@@ -481,7 +481,8 @@ def write_reports(report):
         lines.append(f"  - Publisher tier: {source.get('publisher_tier', 'unassessed')} (heuristic)")
         lines.append(f"  - Relevance score: {source.get('relevance_score', 0)}/100; query: {source.get('query_id', '')}")
         lines.append(f"  - Evidence access: {source.get('article_access', 'RSS title/snippet only')}")
-        lines.append(f"  - {source.get('resolved_url') or source['url']}")
+        lines.append(f"  - Publisher link: {source.get('publisher_url') or 'not supplied in RSS metadata'}")
+        lines.append(f"  - Article link: {source.get('resolved_url') or source['url']}")
         excerpt = source.get("article_excerpt") or source.get("article_description") or source.get("snippet", "")
         if excerpt:
             lines.append(f"  - Evidence excerpt: {excerpt[:1200]}")
