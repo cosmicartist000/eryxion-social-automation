@@ -28,12 +28,18 @@ jobs:
         env:
           META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
           META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION }}
-        run: python generator/content_intelligence.py
+        run: |
+          python generator/content_intelligence.py
+      - name: Analyse report with AI strategist
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python generator/content_analyst.py
       - name: Commit report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/weekly_content_intelligence.md reports/weekly_content_intelligence.json
+          git add reports/weekly_content_intelligence.md reports/weekly_content_intelligence.json reports/ai_content_recommendations.md reports/ai_content_recommendations.json
           if ! git diff --cached --quiet; then
             git commit -m "Generate weekly content intelligence report"
             git push
