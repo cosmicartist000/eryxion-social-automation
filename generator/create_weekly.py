@@ -9,7 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from quality_inspector import inspect_creative
-from content_agent import build_weekly_plan
+from content_agent import build_weekly_plan, enrich_existing_posts
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = json.loads((ROOT / "brand/settings.json").read_text(encoding="utf-8"))
@@ -294,6 +294,9 @@ def main():
             post["image_width"] = W
             post["image_height"] = H
             refreshed += 1
+    # Backfill strategy metadata only; do not alter existing copy, creative assets or approvals.
+    enriched = enrich_existing_posts(queue.get("posts", []))
+    print(f"Strategy metadata backfilled for {enriched} existing pending posts.")
     slots = [slot for slot in next_slots(now) if slot.date() not in existing_dates]
     owner_repo = os.environ.get("GITHUB_REPOSITORY", "")
     if not owner_repo:
