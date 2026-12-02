@@ -1,50 +1,32 @@
 {
-  "generated_at": "2026-12-02T18:51:17.127157+00:00",
+  "generated_at": "2026-12-02T19:03:25.306357+00:00",
   "status": "cloudflare_workers_ai",
   "model": "@cf/meta/llama-3.1-8b-instruct",
   "research_window_days": 45,
-  "source_count": 6,
+  "source_count": 5,
   "sources": [
     {
       "source_id": "S1",
       "query_id": "small_business_india",
       "research_theme": "Small-business digital adoption and customer acquisition",
-      "title": "India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026 - Indian Startup Times",
-      "publisher": "Indian Startup Times",
+      "title": "The Next AI Revolution May Come From Small Businesses, Not Just Tech Giants: Groww’s Harsh Jain - BW Disrupt",
+      "publisher": "BW Disrupt",
       "publisher_tier": "industry_primary",
-      "published_at": "2026-10-28T07:00:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPb1p6eTBXNGdCRzY1bDBxcVlHMTAwNGsyTk8wX09JeFhFQmlGaDlUekNxUjJNNnNBWEFMWnlkTXJNU3dvejhoZHUtanRNN3J6WGRpbUtGa3JNUjVOU3hxenhnSjVsQ21sWGhscTc1RDB6T2pnbmc3aUxNVWZEcEh5bmdGR0FVZ01iLXRUZ1JWbmlRMm40bVlCbE9NUzZsMzQtaTRsOHV0dmU?oc=5",
-      "snippet": "India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026 Indian Startup Times",
+      "published_at": "2026-11-30T04:50:01+00:00",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdHpTSnlqZ0J1dWRia0xNWEdobnJKMXdrRnI3aFNGMl9DMm1scU44LVR3UVRtQ0NHQVhsR3JsNUdveGstNWl0T2J1eFprbHlPZi1CQ3c4bFlEbVZ1bzY1TjlaTy1SNER3VVJ0Y2RKVzlzM3g0aGpJTURzX3FkSmhNZ3dfSnMwTUs4WWFDWFBOSHBjbDN6YXBMeGcwZV9jY2JZSmNZUnpfeHNUT1ZmWFEweWdxQ2twYzFYTWE3c1AyS3lPcXBseE53Y1ZHY2E3bmc?oc=5",
+      "snippet": "The Next AI Revolution May Come From Small Businesses, Not Just Tech Giants: Groww’s Harsh Jain BW Disrupt",
       "relevance_score": 34,
       "domain": "news.google.com",
       "evidence_type": "rss_title_and_snippet",
-      "resolved_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPb1p6eTBXNGdCRzY1bDBxcVlHMTAwNGsyTk8wX09JeFhFQmlGaDlUekNxUjJNNnNBWEFMWnlkTXJNU3dvejhoZHUtanRNN3J6WGRpbUtGa3JNUjVOU3hxenhnSjVsQ21sWGhscTc1RDB6T2pnbmc3aUxNVWZEcEh5bmdGR0FVZ01iLXRUZ1JWbmlRMm40bVlCbE9NUzZsMzQtaTRsOHV0dmU?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "resolved_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdHpTSnlqZ0J1dWRia0xNWEdobnJKMXdrRnI3aFNGMl9DMm1scU44LVR3UVRtQ0NHQVhsR3JsNUdveGstNWl0T2J1eFprbHlPZi1CQ3c4bFlEbVZ1bzY1TjlaTy1SNER3VVJ0Y2RKVzlzM3g0aGpJTURzX3FkSmhNZ3dfSnMwTUs4WWFDWFBOSHBjbDN6YXBMeGcwZV9jY2JZSmNZUnpfeHNUT1ZmWFEweWdxQ2twYzFYTWE3c1AyS3lPcXBseE53Y1ZHY2E3bmc?oc=5&hl=en-US&gl=US&ceid=US:en",
       "article_title": "",
       "article_description": "",
       "article_excerpt": "",
-      "article_access": "rss_snippet_only"
+      "article_access": "rss_snippet_only",
+      "geographic_scope": "unclear"
     },
     {
       "source_id": "S2",
-      "query_id": "small_business_india",
-      "research_theme": "Small-business digital adoption and customer acquisition",
-      "title": "Small businesses, bigger markets: How NI-MSME is helping India’s MSMEs go digital - ET Edge Insights",
-      "publisher": "ET Edge Insights",
-      "publisher_tier": "industry_primary",
-      "published_at": "2026-10-22T07:00:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbGJlX1hudDk1anI1WUE3N1dBQXRjdG4tNnZxR01MbmFzLWNDaVNteGFuck1SajFRejR4XzhoWFY2ek9ReENFamJtNExiRVZ4b2Z5VjczZUxqbXlmS2o3LTVxZEFxc0xiTkd1bWRLaXlRN21fTFo0ejhsdUtGNEdfaG83eHFtYjlIcmF5LWxzV2hOR2VZRFZKM2tSNGxUdHBjRkpsaTA2STE4akZ1T0dGY055WVhuUWx6ZTQyYWdDLU5LMVNQYzJFcUN5eXJMaDBG?oc=5",
-      "snippet": "Small businesses, bigger markets: How NI-MSME is helping India’s MSMEs go digital ET Edge Insights",
-      "relevance_score": 85,
-      "domain": "news.google.com",
-      "evidence_type": "rss_title_and_snippet",
-      "resolved_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbGJlX1hudDk1anI1WUE3N1dBQXRjdG4tNnZxR01MbmFzLWNDaVNteGFuck1SajFRejR4XzhoWFY2ek9ReENFamJtNExiRVZ4b2Z5VjczZUxqbXlmS2o3LTVxZEFxc0xiTkd1bWRLaXlRN21fTFo0ejhsdUtGNEdfaG83eHFtYjlIcmF5LWxzV2hOR2VZRFZKM2tSNGxUdHBjRkpsaTA2STE4akZ1T0dGY055WVhuUWx6ZTQyYWdDLU5LMVNQYzJFcUN5eXJMaDBG?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "article_title": "",
-      "article_description": "",
-      "article_excerpt": "",
-      "article_access": "rss_snippet_only"
-    },
-    {
-      "source_id": "S3",
       "query_id": "business_automation",
       "research_theme": "Practical AI and workflow automation for SMEs",
       "title": "Finance Automation for SMEs: Moss’s Journey - Startuprad.io",
@@ -60,10 +42,11 @@
       "article_title": "",
       "article_description": "",
       "article_excerpt": "",
-      "article_access": "rss_snippet_only"
+      "article_access": "rss_snippet_only",
+      "geographic_scope": "unclear"
     },
     {
-      "source_id": "S4",
+      "source_id": "S3",
       "query_id": "business_automation",
       "research_theme": "Practical AI and workflow automation for SMEs",
       "title": "Grab helps Singapore small businesses tackle automation barriers - Singapore Business Review",
@@ -79,10 +62,11 @@
       "article_title": "",
       "article_description": "",
       "article_excerpt": "",
-      "article_access": "rss_snippet_only"
+      "article_access": "rss_snippet_only",
+      "geographic_scope": "international"
     },
     {
-      "source_id": "S5",
+      "source_id": "S4",
       "query_id": "business_automation",
       "research_theme": "Practical AI and workflow automation for SMEs",
       "title": "Salesforce and AWS Unveil New AI Tools to Streamline Workflows and Boost Productivity - Small Business Trends",
@@ -98,177 +82,72 @@
       "article_title": "",
       "article_description": "",
       "article_excerpt": "",
-      "article_access": "rss_snippet_only"
+      "article_access": "rss_snippet_only",
+      "geographic_scope": "unclear"
     },
     {
-      "source_id": "S6",
+      "source_id": "S5",
       "query_id": "local_business_presence",
       "research_theme": "Web presence and trust for local service businesses",
-      "title": "Naar Takes Indian Homegrown Brands Global Through Video-Led Social Commerce - Indian Startup Times",
-      "publisher": "Indian Startup Times",
+      "title": "Cotton Culture Aims to Reach 100 Stores and Expands Its D2C Business by Fivefold in 2027 - Indian Retailer",
+      "publisher": "Indian Retailer",
       "publisher_tier": "industry_primary",
-      "published_at": "2026-12-02T12:48:29+00:00",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWEFlRHBnVWNwTGFZVWZUd01lS0ZWSldZOGpWal90RjRzTmU3c2tXR1M3SEhvOEoycHZHdm85Y1pLNHhqQXZ2OHBaM1BKTnFBaFJKYXhha1c4UzJZdmFyOW9iVzVWM1FMVXd1UUx3alRTWUdUcm1WVzJiWmJnQmZJNTgxdjBqRzR6blBPc2hBTFRkVndQV0l2UU9SWHpZYy0xa1NTVW85NktWM1padTE3MXlyOEoyRGc?oc=5",
-      "snippet": "Naar Takes Indian Homegrown Brands Global Through Video-Led Social Commerce Indian Startup Times",
+      "published_at": "2026-11-05T07:44:23+00:00",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaGQtd1dVNTNfbE43RXR4Wk5ZMHVwbkZpZE5vaElsSlZlY2o3Y0ZPdmFvQW1ScXE0QUZiM1VkeE5kWDU0bU5QVHdHOGFLYzVReWpBMUItd2xuX2lWbEN3VmdKSE9jVzBoQUpxS3VwYVB5clpqZ1pZcVRBWndsTVJXNmpPVDhqeTdGTkhKcHQzTWVubzdlVGtBNXd6bW5nRVJOTjVyVjFwSW05bUVpdnE3aWdzYTRKeGlKWVloa0lCNnFLUXU2b0g1bDJwVjhwVGN4OHRJOEcxSnlJUQ?oc=5",
+      "snippet": "Cotton Culture Aims to Reach 100 Stores and Expands Its D2C Business by Fivefold in 2027 Indian Retailer",
       "relevance_score": 34,
       "domain": "news.google.com",
       "evidence_type": "rss_title_and_snippet",
-      "resolved_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWEFlRHBnVWNwTGFZVWZUd01lS0ZWSldZOGpWal90RjRzTmU3c2tXR1M3SEhvOEoycHZHdm85Y1pLNHhqQXZ2OHBaM1BKTnFBaFJKYXhha1c4UzJZdmFyOW9iVzVWM1FMVXd1UUx3alRTWUdUcm1WVzJiWmJnQmZJNTgxdjBqRzR6blBPc2hBTFRkVndQV0l2UU9SWHpZYy0xa1NTVW85NktWM1padTE3MXlyOEoyRGc?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "resolved_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaGQtd1dVNTNfbE43RXR4Wk5ZMHVwbkZpZE5vaElsSlZlY2o3Y0ZPdmFvQW1ScXE0QUZiM1VkeE5kWDU0bU5QVHdHOGFLYzVReWpBMUItd2xuX2lWbEN3VmdKSE9jVzBoQUpxS3VwYVB5clpqZ1pZcVRBWndsTVJXNmpPVDhqeTdGTkhKcHQzTWVubzdlVGtBNXd6bW5nRVJOTjVyVjFwSW05bUVpdnE3aWdzYTRKeGlKWVloa0lCNnFLUXU2b0g1bDJwVjhwVGN4OHRJOEcxSnlJUQ?oc=5&hl=en-US&gl=US&ceid=US:en",
       "article_title": "",
       "article_description": "",
       "article_excerpt": "",
-      "article_access": "rss_snippet_only"
+      "article_access": "rss_snippet_only",
+      "geographic_scope": "india"
     }
   ],
-  "filtered_source_count": 6,
+  "filtered_source_count": 5,
   "market_observations": [
     {
-      "observation": "Indian small businesses are adopting digital technologies to expand their markets.",
+      "observation": "Indian small businesses may benefit from AI and workflow automation",
       "source_ids": [
         "S1",
-        "S2"
-      ],
-      "evidence_scope": "published_discussion"
-    },
-    {
-      "observation": "Indian small businesses face barriers to automation adoption.",
-      "source_ids": [
+        "S2",
         "S3",
         "S4"
       ],
       "evidence_scope": "published_discussion"
     },
     {
-      "observation": "Indian small businesses can benefit from AI tools to streamline workflows and boost productivity.",
+      "observation": "Grab helps Singapore small businesses tackle automation barriers",
+      "source_ids": [
+        "S3"
+      ],
+      "evidence_scope": "published_discussion"
+    },
+    {
+      "observation": "Salesforce and AWS unveil new AI tools to streamline workflows and boost productivity",
+      "source_ids": [
+        "S4"
+      ],
+      "evidence_scope": "published_discussion"
+    },
+    {
+      "observation": "Cotton Culture aims to reach 100 stores and expands its D2C business by fivefold in 2027",
       "source_ids": [
         "S5"
       ],
       "evidence_scope": "published_discussion"
     },
     {
-      "observation": "Indian homegrown brands can leverage video-led social commerce to expand globally.",
+      "observation": "Indian small businesses may need to improve their web presence and trust",
       "source_ids": [
-        "S6"
+        "S5"
       ],
       "evidence_scope": "published_discussion"
     }
   ],
-  "opportunities": [
-    {
-      "topic": "Digital Adoption for Indian Small Businesses",
-      "audience_segment": "Indian small-business owners, founders and local service businesses",
-      "audience_problem": "Indian small businesses are adopting digital technologies to expand their markets.",
-      "problem_basis": "reasonable_hypothesis",
-      "content_angle": "How Indian small businesses can leverage digital technologies to expand their markets.",
-      "format": "blog_post",
-      "funnel_stage": "awareness",
-      "suggested_cta": "Learn more about our digital marketing services.",
-      "service_alignment": "digital marketing",
-      "source_ids": [
-        "S2"
-      ],
-      "why_it_matters": "Indian small businesses can benefit from digital adoption to expand their markets.",
-      "evidence_count": 1,
-      "independent_domains": 1,
-      "confidence": "low",
-      "evidence_note": "Based on RSS titles/snippets only"
-    },
-    {
-      "topic": "Automation Adoption for Indian Small Businesses",
-      "audience_segment": "Indian small-business owners, founders and local service businesses",
-      "audience_problem": "Indian small businesses face barriers to automation adoption.",
-      "problem_basis": "reasonable_hypothesis",
-      "content_angle": "How Indian small businesses can overcome barriers to automation adoption.",
-      "format": "webinar",
-      "funnel_stage": "consideration",
-      "suggested_cta": "Schedule a consultation to discuss your automation needs.",
-      "service_alignment": "AI and workflow automation",
-      "source_ids": [
-        "S4"
-      ],
-      "why_it_matters": "Indian small businesses can benefit from automation to streamline workflows and boost productivity.",
-      "evidence_count": 1,
-      "independent_domains": 1,
-      "confidence": "low",
-      "evidence_note": "Based on RSS titles/snippets only"
-    },
-    {
-      "topic": "AI Tools for Indian Small Businesses",
-      "audience_segment": "Indian small-business owners, founders and local service businesses",
-      "audience_problem": "Indian small businesses can benefit from AI tools to streamline workflows and boost productivity.",
-      "problem_basis": "reasonable_hypothesis",
-      "content_angle": "How Indian small businesses can leverage AI tools to streamline workflows and boost productivity.",
-      "format": "case_study",
-      "funnel_stage": "conversion",
-      "suggested_cta": "Get started with our AI and workflow automation services.",
-      "service_alignment": "AI and workflow automation",
-      "source_ids": [
-        "S5"
-      ],
-      "why_it_matters": "Indian small businesses can benefit from AI tools to streamline workflows and boost productivity.",
-      "evidence_count": 1,
-      "independent_domains": 1,
-      "confidence": "low",
-      "evidence_note": "Based on RSS titles/snippets only"
-    },
-    {
-      "topic": "Global Expansion for Indian Homegrown Brands",
-      "audience_segment": "Indian small-business owners, founders and local service businesses",
-      "audience_problem": "Indian homegrown brands can leverage video-led social commerce to expand globally.",
-      "problem_basis": "reasonable_hypothesis",
-      "content_angle": "How Indian homegrown brands can leverage video-led social commerce to expand globally.",
-      "format": "video_series",
-      "funnel_stage": "awareness",
-      "suggested_cta": "Learn more about our branding services.",
-      "service_alignment": "branding",
-      "source_ids": [
-        "S6"
-      ],
-      "why_it_matters": "Indian homegrown brands can benefit from video-led social commerce to expand globally.",
-      "evidence_count": 1,
-      "independent_domains": 1,
-      "confidence": "low",
-      "evidence_note": "Based on RSS titles/snippets only"
-    },
-    {
-      "topic": "Digital Adoption for Indian Small Businesses",
-      "audience_segment": "Indian small-business owners, founders and local service businesses",
-      "audience_problem": "Indian small businesses are adopting digital technologies to expand their markets.",
-      "problem_basis": "reasonable_hypothesis",
-      "content_angle": "How Indian small businesses can leverage digital technologies to expand their markets.",
-      "format": "blog_post",
-      "funnel_stage": "awareness",
-      "suggested_cta": "Learn more about our digital marketing services.",
-      "service_alignment": "digital marketing",
-      "source_ids": [
-        "S2"
-      ],
-      "why_it_matters": "Indian small businesses can benefit from digital adoption to expand their markets.",
-      "evidence_count": 1,
-      "independent_domains": 1,
-      "confidence": "low",
-      "evidence_note": "Based on RSS titles/snippets only"
-    },
-    {
-      "topic": "Automation Adoption for Indian Small Businesses",
-      "audience_segment": "Indian small-business owners, founders and local service businesses",
-      "audience_problem": "Indian small businesses face barriers to automation adoption.",
-      "problem_basis": "reasonable_hypothesis",
-      "content_angle": "How Indian small businesses can overcome barriers to automation adoption.",
-      "format": "webinar",
-      "funnel_stage": "consideration",
-      "suggested_cta": "Schedule a consultation to discuss your automation needs.",
-      "service_alignment": "AI and workflow automation",
-      "source_ids": [
-        "S4"
-      ],
-      "why_it_matters": "Indian small businesses can benefit from automation to streamline workflows and boost productivity.",
-      "evidence_count": 1,
-      "independent_domains": 1,
-      "confidence": "low",
-      "evidence_note": "Based on RSS titles/snippets only"
-    }
-  ],
+  "opportunities": [],
   "limitations": [
     "Google News RSS is a discovery feed, not a representative market survey.",
     "Public-page extraction is best-effort; inaccessible pages are labelled RSS-snippet-only.",
