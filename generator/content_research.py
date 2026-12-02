@@ -341,7 +341,7 @@ def analyse(sources):
             supported = bool(problem_terms and any(term in evidence_text for term in problem_terms))
             clean = dict(item)
             clean["source_ids"] = ids
-            clean["problem_basis"] = "directly_supported_by_sources" if supported and item.get("problem_basis") == "directly_supported_by_sources" else "reasonable_hypothesis"
+            clean["problem_basis"] = "reasonable_hypothesis"
             clean["evidence_count"] = len(relevant)
             clean["independent_domains"] = len({s.get("domain") for s in relevant if s.get("domain")})
             clean["confidence"] = confidence_from_evidence(relevant)
@@ -355,7 +355,7 @@ def analyse(sources):
                 observations.append({
                     "observation": clean_text(obs.get("observation", ""))[:400],
                     "source_ids": ids,
-                    "evidence_scope": obs.get("evidence_scope", "published_discussion")
+                    "evidence_scope": "published_discussion"
                 })
         return {
             "generated_at": datetime.now(timezone.utc).isoformat(),
