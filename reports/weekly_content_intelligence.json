@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T18:07:56.517699+00:00",
+  "generated_at": "2026-12-02T18:31:51.639415+00:00",
   "source": "queue.json + Meta Instagram Graph API Insights",
   "summary": {
     "queue_posts": 6,
@@ -24,7 +24,7 @@
       "strategic_angle": "",
       "funnel_stage": "",
       "metrics": null,
-      "insights_error": "Meta API 400: Error validating access token: Session has expired on Saturday, 28-Nov-26 09:00:00 PST. The current time is Wednesday, 02-Dec-26 10:07:56 PST."
+      "insights_error": "Meta API 400: Unsupported get request. Object with ID '18140216479653118' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
     }
   ],
   "observations": [
