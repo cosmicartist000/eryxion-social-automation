@@ -138,6 +138,9 @@ def enrich_article(source):
         parser.feed(response.text[:500000])
         paragraphs = parser.paragraphs[:8]
         source["resolved_url"] = response.url
+        resolved_host = (urlparse(response.url).hostname or "").lower().removeprefix("www.")
+        if resolved_host and resolved_host != "news.google.com":
+            source["domain"] = resolved_host
         source["article_title"] = clean_text(" ".join(parser.title_parts))[:300]
         source["article_description"] = clean_text(parser.meta_description)[:900]
         source["article_excerpt"] = " ".join(paragraphs)[:3500]
@@ -145,6 +148,10 @@ def enrich_article(source):
     except Exception as exc:
         source["article_access"] = "rss_snippet_only"
         source["fetch_note"] = str(exc)[:180]
+    evidence = " ".join([source.get(k, "") for k in ("title", "snippet", "article_title", "article_description", "article_excerpt", "publisher")]).lower()
+    india_terms = ("india", "indian", "bharat", "rupee", "inr", "msme.gov.in", ".in/")
+    other_terms = ("singapore", "malaysia", "united states", " u.s. ", "america", "united kingdom", " uk ", "australia", "canada", "europe", "germany", "france", "japan", "south korea")
+    source["geographic_scope"] = "india" if any(x in evidence for x in india_terms) else ("international" if any(x in evidence for x in other_terms) else "unclear")
     return source
 
 def collect_sources():
@@ -250,6 +257,7 @@ def analyse(sources):
         "article_description": s.get("article_description", ""),
         "article_access": s.get("article_access", "not_fetched"),
         "relevance_score": s["relevance_score"], "domain": s["domain"],
+        "geographic_scope": s.get("geographic_scope", "unclear"),
     } for s in sources]
     schema = {
         "type": "object",
@@ -291,6 +299,9 @@ def analyse(sources):
             "Use article excerpts when available; otherwise describe evidence as RSS title/snippet only.",
             "Every observation and opportunity must cite source IDs that directly support its specific subject.",
             "Do not combine unrelated sources merely to increase source count.",
+            "For India-focused recommendations, never present international-only evidence as proof of Indian market behaviour; label international examples and do not target them as India market findings.",
+            "Use resolved publisher domains, not news.google.com, for independent-source diversity.",
+            "Avoid duplicate or near-duplicate opportunities with the same audience problem and content angle.",
             "Audience problems are hypotheses unless the supplied source explicitly documents the problem.",
             "Do not claim a trend, widespread behaviour, market size, demand, results or causation from a few articles.",
             "Create practical, specific educational content aligned to at least one Eryxion service.",
@@ -341,12 +352,35 @@ def analyse(sources):
             supported = bool(problem_terms and any(term in evidence_text for term in problem_terms))
             clean = dict(item)
             clean["source_ids"] = ids
+            scopes = {s.get("geographic_scope", "unclear") for s in relevant}
+            if scopes == {"international"}:
+                continue
             clean["problem_basis"] = "reasonable_hypothesis"
             clean["evidence_count"] = len(relevant)
             clean["independent_domains"] = len({s.get("domain") for s in relevant if s.get("domain")})
+            clean["geographic_scope"] = "india" if "india" in scopes else "unclear"
             clean["confidence"] = confidence_from_evidence(relevant)
+            if clean["geographic_scope"] == "unclear":
+                clean["confidence"] = "low"
             clean["evidence_note"] = "Based on public article excerpts" if any(s.get("article_excerpt") for s in relevant) else "Based on RSS titles/snippets only"
             opportunities.append(clean)
+
+        unique_opportunities = []
+        seen_topics = set()
+        for item in opportunities:
+            key = re.sub(r"[^a-z0-9]+", " ", item.get("topic", "").lower()).strip()
+            terms = set(re.findall(r"[a-z]{4,}", item.get("content_angle", "").lower()))
+            duplicate = key in seen_topics
+            if not duplicate:
+                for prior in unique_opportunities:
+                    prior_terms = set(re.findall(r"[a-z]{4,}", prior.get("content_angle", "").lower()))
+                    if len(terms & prior_terms) / max(1, len(terms | prior_terms)) >= 0.65:
+                        duplicate = True
+                        break
+            if not duplicate:
+                seen_topics.add(key)
+                unique_opportunities.append(item)
+        opportunities = unique_opportunities
 
         observations = []
         for obs in raw.get("market_observations", [])[:8]:
@@ -385,12 +419,13 @@ def write_reports(report):
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     lines = [
-        "# Eryxion Weekly Content Research — v2", "",
+        "# Eryxion Weekly Content Research — v3", "",
         f"- Generated: {report.get('generated_at', 'unknown')}",
         f"- Status: {report.get('status', 'unknown')}",
         f"- Research window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
         f"- Relevant public sources retained: {report.get('source_count', 0)}", "",
         "> Research proposals only. Nothing is added to the publishing queue or published automatically.", "",
+        "> Publishing cadence is fixed at exactly 3 posts per week. Research ideas never add posts or change the schedule.", "",
         "## Market observations", ""
     ]
     for obs in report.get("market_observations", []):
@@ -411,6 +446,7 @@ def write_reports(report):
             f"- Suggested CTA: {item.get('suggested_cta', '')}",
             f"- Evidence confidence: {item.get('confidence', 'not assessed')} (sources: {item.get('evidence_count', 0)}; independent domains: {item.get('independent_domains', 0)})",
             f"- Evidence basis: {item.get('evidence_note', '')}",
+            f"- Geographic relevance: {item.get('geographic_scope', 'unclear')}",
             f"- Why it matters: {item.get('why_it_matters', '')}",
             f"- Sources: {', '.join(item.get('source_ids', []))}", ""
         ]
@@ -433,7 +469,7 @@ def main():
     sources = collect_sources()
     report = analyse(sources)
     write_reports(report)
-    print(f"CONTENT RESEARCH V2: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
+    print(f"CONTENT RESEARCH V3: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
 
 if __name__ == "__main__":
     main()
