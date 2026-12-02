@@ -107,15 +107,18 @@ The analyst reviews available metrics, campaign metadata and the content queue. 
 
 This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
 
-## 10. AI content research agent (v2)
+## 10. AI content research agent (v3)
 
 The content intelligence workflow runs `generator/content_research.py` to discover public articles relevant to Eryxion's Indian small-business audience and services.
 
-Version 2 adds:
+Version 3 adds:
 - Query-specific include/exclude filters to reject obvious off-topic results before AI analysis.
 - A relevance score for each retained result and a transparent publisher-tier heuristic (official, research, established media, industry primary, or unassessed).
 - Best-effort retrieval of public article-page metadata and paragraph excerpts. If a page cannot be read, the source is labelled RSS-snippet-only.
 - Source-linked market observations and content opportunities, with unsupported audience problems explicitly labelled as hypotheses.
+- Google News redirect resolution so publisher-domain diversity is based on the destination publisher where accessible.
+- Conservative geographic relevance labels; international-only evidence is not used to justify India-market recommendations.
+- Duplicate and near-duplicate opportunity suppression.
 - Evidence confidence assigned by code using source count, independent domains and relevance; the AI model does not choose its own confidence score.
 - Eryxion service alignment, audience segment, format, funnel stage and CTA for each proposed idea.
 
@@ -125,4 +128,4 @@ It creates:
 
 Important limitations: Google News RSS is a discovery feed, not a representative market survey. Keyword relevance and publisher tiers are heuristics, not independent fact-checking. Public-page extraction is best-effort and does not bypass paywalls or access controls. Evidence confidence is not a prediction of post performance. Review each linked source before using an idea.
 
-This remains a research-only workflow. It does not change topics.json, the publishing queue, captions, images, approval states, schedules or Meta publishing. A human must review and approve ideas before they are used.
+This remains a research-only workflow. It does not change topics.json, the publishing queue, captions, images, approval states, schedules or Meta publishing. Eryxion's publishing cadence remains exactly three posts per week; research opportunities are suggestions, not extra posts. A human must review and approve ideas before they are used.
