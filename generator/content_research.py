@@ -110,7 +110,7 @@ def publisher_tier(url, publisher):
     host = (urlparse(url).hostname or "").lower().removeprefix("www.")
     haystack = host + " " + (publisher or "").lower()
     for tier, domains in PUBLISHER_TIERS.items():
-        if any(host == d or host.endswith("." + d) or d in haystack for d in domains):
+        if any((host == d or host.endswith(d if d.startswith(".") else "." + d) or d in haystack) for d in domains):
             return tier
     return "unassessed"
 
@@ -323,8 +323,14 @@ def analyse(sources):
             ids = list(dict.fromkeys(str(x) for x in item.get("source_ids", []) if str(x) in source_by_id))
             linked = [source_by_id[x] for x in ids]
             # Require topical support: at least one linked source must match the opportunity's subject.
-            subject_terms = set(re.findall(r"[a-z]{4,}", (item.get("topic", "") + " " + item.get("content_angle", "")).lower()))
-            relevant = [s for s in linked if len(subject_terms.intersection(set(re.findall(r"[a-z]{4,}", (s["title"] + " " + s["snippet"] + " " + s.get("article_excerpt", "")).lower())))) >= 1]
+            stop_words = {"with", "from", "that", "this", "their", "your", "about", "into", "more", "than", "when", "what", "how", "business", "small", "local", "owners", "customers", "content"}
+            subject_terms = set(re.findall(r"[a-z]{4,}", (item.get("topic", "") + " " + item.get("content_angle", "")).lower())) - stop_words
+            relevant = []
+            for source in linked:
+                source_terms = set(re.findall(r"[a-z]{4,}", (source["title"] + " " + source["snippet"] + " " + source.get("article_excerpt", "")).lower())) - stop_words
+                overlap = subject_terms.intersection(source_terms)
+                if len(overlap) >= 2 or (len(subject_terms) == 1 and len(overlap) == 1):
+                    relevant.append(source)
             if not relevant:
                 continue
             # Do not allow unsupported source IDs to inflate confidence.
