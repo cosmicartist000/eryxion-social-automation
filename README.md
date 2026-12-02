@@ -96,3 +96,13 @@ The report reads the existing queue and fetches Instagram media Insights for pos
 The workflow uses the existing `META_PAGE_ACCESS_TOKEN` secret. Meta may require the app/account to have the appropriate Instagram Insights permission (commonly `instagram_manage_insights`) and access level. If Insights access is unavailable, the report still runs and records the API error for diagnosis. Optionally set the repository Actions variable `META_GRAPH_API_VERSION`; otherwise it defaults to `v27.0`.
 
 The first report is expected to have a small sample because the queue currently contains only one published Instagram post with a stored media ID. Treat early recommendations as operational guidance, not statistically reliable performance conclusions.
+
+## 9. AI content performance analyst
+
+The weekly content intelligence workflow also runs `generator/content_analyst.py` after collecting the Meta report. It uses the existing Cloudflare Workers AI secrets and creates:
+- `reports/ai_content_recommendations.md` — readable analysis for the founder's review.
+- `reports/ai_content_recommendations.json` — structured recommendations.
+
+The analyst reviews available metrics, campaign metadata and the content queue. It separates evidence from hypotheses, recommends experiments, and explicitly blocks performance claims when no usable Insights are available. If Workers AI is unavailable, it writes a clearly labelled fallback report instead.
+
+This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
