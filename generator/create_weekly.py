@@ -9,6 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from quality_inspector import inspect_creative
+from content_agent import build_weekly_plan
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = json.loads((ROOT / "brand/settings.json").read_text(encoding="utf-8"))
@@ -300,10 +301,14 @@ def main():
     owner, repo = owner_repo.split("/", 1)
     base_url = f"https://{owner}.github.io/{repo}/media"
 
-    start = len(queue.get("posts", [])) % len(TOPICS)
+    weekly_plan, campaign_theme = build_weekly_plan(
+        SETTINGS, TOPICS, queue.get("posts", []), count=len(slots)
+    ) if slots else ([], "")
     created = 0
     for i, scheduled in enumerate(slots):
-        topic = TOPICS[(start + i) % len(TOPICS)]
+        planned = weekly_plan[i]
+        topic = planned["topic"]
+        strategy = planned["strategy"]
         post_id = f"ERY{scheduled.strftime('%y%m%d')}{i+1}"
         if post_id in existing_ids:
             continue
@@ -314,6 +319,13 @@ def main():
             "category": topic["category"],
             "headline": topic["headline"],
             "caption": caption,
+            "campaign_theme": strategy["campaign_theme"],
+            "strategic_angle": strategy["strategic_angle"],
+            "target_audience": strategy["target_audience"],
+            "funnel_stage": strategy["funnel_stage"],
+            "content_source": strategy["content_source"],
+            "copywriter_model": strategy["model"],
+            "strategy_rationale": strategy["rationale"],
             "hashtags": topic["hashtags"],
             "scheduled_at": scheduled.isoformat(),
             "image_file": f"docs/media/{filename}",
@@ -343,6 +355,7 @@ def main():
                 removed += 1
     print(f"Removed {removed} unreferenced test/media images.")
     QUEUE_PATH.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Campaign theme: {campaign_theme if campaign_theme else 'no new slots'}")
     print(f"Refreshed {refreshed} pending creatives and generated {created} new branded creatives at {W}x{H}. Review content/queue.json and approve posts manually.")
 
 if __name__ == "__main__":
