@@ -87,6 +87,13 @@ def main():
     for post in queue.get("posts", []):
         if post.get("approval_status") != "approved":
             continue
+        # Hard gate: approval alone cannot bypass automated creative inspection.
+        if post.get("qa_status") != "passed":
+            post["publishing_status"] = "blocked_quality_check"
+            post["last_error"] = "Publishing blocked: creative has not passed automated QA. Regenerate/review the image before approval."
+            changed = True
+            print(f"Blocked {post.get('post_id')}: QA status is {post.get('qa_status', 'missing')}.")
+            continue
         try:
             scheduled = datetime.fromisoformat(post["scheduled_at"])
             if scheduled.tzinfo is None:
