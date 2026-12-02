@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from quality_inspector import inspect_creative
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = json.loads((ROOT / "brand/settings.json").read_text(encoding="utf-8"))
@@ -245,7 +246,11 @@ def make_image(post_id, topic):
     with Image.open(MEDIA_DIR / filename) as check:
         if check.size != (1080, 1350):
             raise RuntimeError(f"Creative dimensions invalid: {check.size}; expected 1080x1350")
-    return filename
+    qa_result = inspect_creative(MEDIA_DIR / filename)
+    print(f"Creative QA {post_id}: {qa_result['status']} ({qa_result['score']}/100)")
+    if qa_result["issues"]:
+        print("Creative QA issues: " + "; ".join(qa_result["issues"]))
+    return filename, qa_result
 
 def next_slots(now):
     slots = []
@@ -277,8 +282,13 @@ def main():
             continue
         topic = topic_by_headline.get(post.get("headline"))
         if topic:
-            filename = make_image(post["post_id"], topic)
+            filename, qa_result = make_image(post["post_id"], topic)
             post["image_file"] = f"docs/media/{filename}"
+            post["qa_status"] = qa_result["status"]
+            post["qa_score"] = qa_result["score"]
+            post["qa_checks"] = qa_result["checks"]
+            post["qa_issues"] = qa_result["issues"]
+            post["qa_inspected_at"] = qa_result.get("inspected_at", "")
             post["image_url"] = f"https://{os.environ.get('GITHUB_REPOSITORY', '').split('/')[0]}.github.io/{os.environ.get('GITHUB_REPOSITORY', '').split('/')[1]}/media/{filename}"
             post["image_width"] = W
             post["image_height"] = H
@@ -297,7 +307,7 @@ def main():
         post_id = f"ERY{scheduled.strftime('%y%m%d')}{i+1}"
         if post_id in existing_ids:
             continue
-        filename = make_image(post_id, topic)
+        filename, qa_result = make_image(post_id, topic)
         caption = topic["caption"] + "\n\n" + " ".join(topic["hashtags"]) + "\n\n" + SETTINGS["website"]
         queue.setdefault("posts", []).append({
             "post_id": post_id,
@@ -310,6 +320,11 @@ def main():
             "image_url": f"{base_url}/{filename}",
             "image_width": W,
             "image_height": H,
+            "qa_status": qa_result["status"],
+            "qa_score": qa_result["score"],
+            "qa_checks": qa_result["checks"],
+            "qa_issues": qa_result["issues"],
+            "qa_inspected_at": qa_result.get("inspected_at", ""),
             "approval_status": "pending_review",
             "instagram_status": "pending",
             "instagram_media_id": "",
@@ -318,6 +333,15 @@ def main():
             "last_error": ""
         })
         created += 1
+    # Remove unreferenced test images only after all queue references have been updated.
+    referenced = {Path(p.get("image_file", "")).name for p in queue.get("posts", []) if p.get("image_file")}
+    removed = 0
+    if MEDIA_DIR.exists():
+        for asset in MEDIA_DIR.iterdir():
+            if asset.is_file() and asset.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"} and asset.name not in referenced:
+                asset.unlink()
+                removed += 1
+    print(f"Removed {removed} unreferenced test/media images.")
     QUEUE_PATH.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Refreshed {refreshed} pending creatives and generated {created} new branded creatives at {W}x{H}. Review content/queue.json and approve posts manually.")
 
