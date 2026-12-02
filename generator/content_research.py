@@ -363,6 +363,7 @@ def analyse(sources):
             "model": MODEL,
             "research_window_days": MAX_AGE_DAYS,
             "source_count": len(sources),
+            "sources": sources,
             "filtered_source_count": len(sources),
             "market_observations": observations,
             "opportunities": opportunities[:6],
