@@ -106,3 +106,15 @@ The weekly content intelligence workflow also runs `generator/content_analyst.py
 The analyst reviews available metrics, campaign metadata and the content queue. It separates evidence from hypotheses, recommends experiments, and explicitly blocks performance claims when no usable Insights are available. If Workers AI is unavailable, it writes a clearly labelled fallback report instead.
 
 This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
+
+## 10. AI content research agent
+
+The content intelligence workflow also runs `generator/content_research.py`. It collects recent public Google News RSS results for Eryxion-relevant themes (small-business digital adoption, workflow automation, local-business web presence and digital advertising), then uses the existing Cloudflare Workers AI credentials to propose source-linked content opportunities.
+
+It creates:
+- `reports/content_research.md` — readable research brief with source register.
+- `reports/content_research.json` — structured source and opportunity data.
+
+The research agent does not use a paid search API, does not claim that RSS results represent the whole market, and does not infer that a topic is trending from a small set of articles. It validates that every proposed opportunity points to source IDs actually collected. If feeds or AI are unavailable, the report records the limitation instead of inventing opportunities.
+
+This is a research-only workflow. It does not change topics.json, the publishing queue, captions, images, approval states, schedules or Meta publishing. A human must review the linked sources and approve ideas before they are used.
