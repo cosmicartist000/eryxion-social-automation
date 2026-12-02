@@ -14,7 +14,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE_PATH = ROOT / "content/queue.json"
 REPORT_DIR = ROOT / "reports"
-API_VERSION = os.environ.get("META_GRAPH_API_VERSION", "v27.0")
+API_VERSION = os.environ.get("META_GRAPH_API_VERSION") or "v27.0"
 TOKEN = os.environ.get("META_PAGE_ACCESS_TOKEN", "")
 GRAPH = f"https://graph.facebook.com/{API_VERSION}"
 MEDIA_METRICS = ["reach", "likes", "comments", "shares", "saved", "total_interactions"]
