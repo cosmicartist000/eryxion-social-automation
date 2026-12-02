@@ -125,29 +125,42 @@ def relevance_score(title, snippet, search):
     return score, []
 
 def enrich_article(source):
-    """Fetch only the linked public page; if unavailable, retain RSS-only evidence."""
-    try:
-        response = requests.get(source["url"], timeout=12, allow_redirects=True,
-                                headers={"User-Agent": "Mozilla/5.0 (compatible; EryxionResearch/2.0)"})
-        response.raise_for_status()
-        content_type = response.headers.get("Content-Type", "").lower()
-        if "html" not in content_type and "text/" not in content_type:
-            source["article_access"] = "rss_snippet_only"
-        else:
+    """Fetch the publisher URL supplied by Google News RSS; retain RSS evidence on failure."""
+    candidates = []
+    for candidate in (source.get("publisher_url"), source.get("url")):
+        if candidate and candidate not in candidates:
+            candidates.append(candidate)
+    last_error = ""
+    for target_url in candidates:
+        try:
+            response = requests.get(target_url, timeout=12, allow_redirects=True,
+                                    headers={"User-Agent": "Mozilla/5.0 (compatible; EryxionResearch/3.1)"})
+            response.raise_for_status()
+            content_type = response.headers.get("Content-Type", "").lower()
+            if "html" not in content_type and "text/" not in content_type:
+                last_error = "Publisher link did not return an HTML page."
+                continue
             parser = ArticleText()
             parser.feed(response.text[:500000])
             paragraphs = parser.paragraphs[:8]
-            source["resolved_url"] = response.url
-            resolved_host = (urlparse(response.url).hostname or "").lower().removeprefix("www.")
+            resolved_url = response.url
+            resolved_host = (urlparse(resolved_url).hostname or "").lower().removeprefix("www.")
             if resolved_host and resolved_host != "news.google.com":
                 source["domain"] = resolved_host
+            source["resolved_url"] = resolved_url
             source["article_title"] = clean_text(" ".join(parser.title_parts))[:300]
             source["article_description"] = clean_text(parser.meta_description)[:900]
             source["article_excerpt"] = " ".join(paragraphs)[:3500]
             source["article_access"] = "public_page_excerpt" if (paragraphs or parser.meta_description) else "rss_snippet_only"
-    except Exception as exc:
+            if source["article_access"] == "public_page_excerpt":
+                break
+            last_error = "Publisher page returned HTML but no usable article text."
+        except Exception as exc:
+            last_error = str(exc)[:180]
+    if source.get("article_access") != "public_page_excerpt":
         source["article_access"] = "rss_snippet_only"
-        source["fetch_note"] = str(exc)[:180]
+        if last_error:
+            source["fetch_note"] = last_error
     evidence = " ".join([source.get(k, "") for k in ("title", "snippet", "article_title", "article_description", "article_excerpt", "publisher")]).lower()
     india_terms = ("india", "indian", "bharat", "rupee", "inr", "msme.gov.in", ".in/")
     other_terms = ("singapore", "malaysia", "united states", " u.s. ", "america", "united kingdom", " uk ", "australia", "canada", "europe", "germany", "france", "japan", "south korea")
@@ -171,6 +184,8 @@ def collect_sources():
                 pub = (node.findtext("pubDate") or "").strip()
                 source_node = node.find("source")
                 publisher = clean_text(source_node.text if source_node is not None else "")
+                publisher_url = (source_node.attrib.get("url", "").strip()
+                                 if source_node is not None else "")
                 if not title or not link or link in seen:
                     continue
                 try:
@@ -190,12 +205,13 @@ def collect_sources():
                     "research_theme": search["theme"],
                     "title": title[:300],
                     "publisher": publisher[:120],
-                    "publisher_tier": publisher_tier(link, publisher),
+                    "publisher_url": publisher_url,
+                    "publisher_tier": publisher_tier(publisher_url or link, publisher),
                     "published_at": published.isoformat(),
                     "url": link,
                     "snippet": snippet[:900],
                     "relevance_score": score,
-                    "domain": host.lower().removeprefix("www."),
+                    "domain": ((urlparse(publisher_url).hostname if publisher_url else None) or host).lower().removeprefix("www."),
                     "evidence_type": "rss_title_and_snippet",
                 })
                 accepted_for_query += 1
@@ -269,7 +285,7 @@ def analyse(sources):
                     "evidence_scope": {"type": "string", "enum": ["published_discussion", "specific_report_or_study"]}
                 }, "required": ["observation", "source_ids", "evidence_scope"], "additionalProperties": False
             }},
-            "opportunities": {"type": "array", "minItems": 1, "maxItems": 6, "items": {
+            "opportunities": {"type": "array", "maxItems": 6, "items": {
                 "type": "object", "properties": {
                     "topic": {"type": "string"},
                     "audience_segment": {"type": "string"},
@@ -384,11 +400,20 @@ def analyse(sources):
 
         observations = []
         for obs in raw.get("market_observations", [])[:8]:
-            ids = list(dict.fromkeys(str(x) for x in obs.get("source_ids", []) if str(x) in source_by_id))
-            if ids:
+            observation = clean_text(obs.get("observation", ""))[:400]
+            obs_terms = set(re.findall(r"[a-z]{4,}", observation.lower()))
+            supported_sources = []
+            for source_id in dict.fromkeys(str(x) for x in obs.get("source_ids", []) if str(x) in source_by_id):
+                source = source_by_id[source_id]
+                source_text = " ".join(source.get(k, "") for k in ("title", "snippet", "article_title", "article_description", "article_excerpt")).lower()
+                source_terms = set(re.findall(r"[a-z]{4,}", source_text))
+                if len(obs_terms.intersection(source_terms)) >= 2:
+                    supported_sources.append(source_id)
+            # Keep observations narrow and source-specific; do not merge unrelated articles.
+            for source_id in supported_sources:
                 observations.append({
-                    "observation": clean_text(obs.get("observation", ""))[:400],
-                    "source_ids": ids,
+                    "observation": observation,
+                    "source_ids": [source_id],
                     "evidence_scope": "published_discussion"
                 })
         return {
@@ -419,7 +444,7 @@ def write_reports(report):
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     lines = [
-        "# Eryxion Weekly Content Research — v3", "",
+        "# Eryxion Weekly Content Research — v3.1", "",
         f"- Generated: {report.get('generated_at', 'unknown')}",
         f"- Status: {report.get('status', 'unknown')}",
         f"- Research window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
