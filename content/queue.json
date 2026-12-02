@@ -38,8 +38,8 @@
         "#BusinessGrowth"
       ],
       "scheduled_at": "2026-11-30T18:30:00+05:30",
-      "image_file": "docs/media/ERY2611302-20261202224733935528.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2611302-20261202224733935528.jpg",
+      "image_file": "docs/media/ERY2611302-20261202225432752160.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2611302-20261202225432752160.jpg",
       "approval_status": "pending_review",
       "instagram_status": "pending",
       "instagram_media_id": "",
@@ -47,7 +47,28 @@
       "facebook_post_id": "",
       "last_error": "",
       "image_width": 1080,
-      "image_height": 1350
+      "image_height": 1350,
+      "qa_status": "passed",
+      "qa_score": 100,
+      "qa_checks": {
+        "file_exists": true,
+        "image_decodes": true,
+        "format": "JPEG",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "correct_dimensions": true,
+        "file_size_bytes": 178315,
+        "reasonable_file_size": true,
+        "visual_variation": 44.71,
+        "not_blank": true,
+        "top_band_gold_pixels": 65,
+        "brand_mark_signal": true,
+        "edge_luminance_mean": 38.92
+      },
+      "qa_issues": [],
+      "qa_inspected_at": "2026-12-02T17:24:32.787096+00:00"
     },
     {
       "post_id": "ERY2612023",
@@ -62,8 +83,8 @@
         "#Productivity"
       ],
       "scheduled_at": "2026-12-02T18:30:00+05:30",
-      "image_file": "docs/media/ERY2612023-20261202224734246568.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612023-20261202224734246568.jpg",
+      "image_file": "docs/media/ERY2612023-20261202225433082674.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612023-20261202225433082674.jpg",
       "approval_status": "pending_review",
       "instagram_status": "pending",
       "instagram_media_id": "",
@@ -71,7 +92,28 @@
       "facebook_post_id": "",
       "last_error": "",
       "image_width": 1080,
-      "image_height": 1350
+      "image_height": 1350,
+      "qa_status": "passed",
+      "qa_score": 100,
+      "qa_checks": {
+        "file_exists": true,
+        "image_decodes": true,
+        "format": "JPEG",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "correct_dimensions": true,
+        "file_size_bytes": 211055,
+        "reasonable_file_size": true,
+        "visual_variation": 44.24,
+        "not_blank": true,
+        "top_band_gold_pixels": 18,
+        "brand_mark_signal": true,
+        "edge_luminance_mean": 38.19
+      },
+      "qa_issues": [],
+      "qa_inspected_at": "2026-12-02T17:24:33.114945+00:00"
     },
     {
       "post_id": "ERY2612041",
@@ -86,8 +128,8 @@
         "#BusinessOnline"
       ],
       "scheduled_at": "2026-12-04T18:30:00+05:30",
-      "image_file": "docs/media/ERY2612041-20261202224734560265.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612041-20261202224734560265.jpg",
+      "image_file": "docs/media/ERY2612041-20261202225433403080.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612041-20261202225433403080.jpg",
       "image_width": 1080,
       "image_height": 1350,
       "approval_status": "pending_review",
@@ -95,7 +137,28 @@
       "instagram_media_id": "",
       "facebook_status": "pending",
       "facebook_post_id": "",
-      "last_error": ""
+      "last_error": "",
+      "qa_status": "passed",
+      "qa_score": 100,
+      "qa_checks": {
+        "file_exists": true,
+        "image_decodes": true,
+        "format": "JPEG",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "correct_dimensions": true,
+        "file_size_bytes": 209909,
+        "reasonable_file_size": true,
+        "visual_variation": 86.71,
+        "not_blank": true,
+        "top_band_gold_pixels": 68,
+        "brand_mark_signal": true,
+        "edge_luminance_mean": 74.37
+      },
+      "qa_issues": [],
+      "qa_inspected_at": "2026-12-02T17:24:33.437830+00:00"
     },
     {
       "post_id": "ERY2612071",
@@ -110,8 +173,8 @@
         "#CreativeStrategy"
       ],
       "scheduled_at": "2026-12-07T18:30:00+05:30",
-      "image_file": "docs/media/ERY2612071-20261202224734977888.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612071-20261202224734977888.jpg",
+      "image_file": "docs/media/ERY2612071-20261202225433828407.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612071-20261202225433828407.jpg",
       "image_width": 1080,
       "image_height": 1350,
       "approval_status": "pending_review",
@@ -119,7 +182,28 @@
       "instagram_media_id": "",
       "facebook_status": "pending",
       "facebook_post_id": "",
-      "last_error": ""
+      "last_error": "",
+      "qa_status": "passed",
+      "qa_score": 100,
+      "qa_checks": {
+        "file_exists": true,
+        "image_decodes": true,
+        "format": "JPEG",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "correct_dimensions": true,
+        "file_size_bytes": 231221,
+        "reasonable_file_size": true,
+        "visual_variation": 46.97,
+        "not_blank": true,
+        "top_band_gold_pixels": 47,
+        "brand_mark_signal": true,
+        "edge_luminance_mean": 37.92
+      },
+      "qa_issues": [],
+      "qa_inspected_at": "2026-12-02T17:24:33.864815+00:00"
     },
     {
       "post_id": "ERY2612091",
@@ -134,8 +218,8 @@
         "#PerformanceMarketing"
       ],
       "scheduled_at": "2026-12-09T18:30:00+05:30",
-      "image_file": "docs/media/ERY2612091-20261202224735283037.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612091-20261202224735283037.jpg",
+      "image_file": "docs/media/ERY2612091-20261202225434143883.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612091-20261202225434143883.jpg",
       "image_width": 1080,
       "image_height": 1350,
       "approval_status": "pending_review",
@@ -143,7 +227,28 @@
       "instagram_media_id": "",
       "facebook_status": "pending",
       "facebook_post_id": "",
-      "last_error": ""
+      "last_error": "",
+      "qa_status": "passed",
+      "qa_score": 100,
+      "qa_checks": {
+        "file_exists": true,
+        "image_decodes": true,
+        "format": "JPEG",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "correct_dimensions": true,
+        "file_size_bytes": 208733,
+        "reasonable_file_size": true,
+        "visual_variation": 43.27,
+        "not_blank": true,
+        "top_band_gold_pixels": 18,
+        "brand_mark_signal": true,
+        "edge_luminance_mean": 38.67
+      },
+      "qa_issues": [],
+      "qa_inspected_at": "2026-12-02T17:24:34.176039+00:00"
     }
   ]
 }
