@@ -2,8 +2,6 @@ import json
 import os
 import math
 import base64
-import hashlib
-import random
 import io
 import requests
 from datetime import datetime, timedelta, time
@@ -28,7 +26,6 @@ MUTED = "#B9B4A6"
 
 def font(size, bold=False):
     candidates = [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
     ]
@@ -88,85 +85,33 @@ def pill(draw, xy, text, fnt, fill=(212, 175, 55, 25), outline=(212, 175, 55, 15
     tw, th = box[2]-box[0], box[3]-box[1]
     draw.text(((x1+x2-tw)//2, (y1+y2-th)//2-2), text, font=fnt, fill=color)
 
-def generate_ai_visual(topic, post_id, layout):
-    """Generate a clean, photorealistic campaign image. All poster copy is rendered separately."""
+def generate_ai_visual(topic):
+    """Generate a clean, text-free commercial photograph for the selected service."""
     account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
     api_token = os.environ.get("CLOUDFLARE_API_TOKEN")
     if not account_id or not api_token:
         raise RuntimeError("Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN GitHub Actions secret.")
 
-    category = topic["category"].strip().lower()
-    scenes = {
-        "digital marketing": [
-            "a striking sculptural golden magnet attracting tiny luminous metal spheres across a dark studio, a clear visual metaphor for attracting qualified customers",
-            "a confident marketing strategist seen in profile studying a glowing abstract campaign wall in a premium dark studio",
-            "a single polished gold compass surrounded by subtle illuminated pathways on a black architectural surface"
-        ],
-        "meta ads": [
-            "a premium creative strategist arranging campaign storyboards and photographic contact sheets on a dark studio table",
-            "a dramatic close-up of a hand adjusting a precision gold control dial beside abstract glowing analytics lights",
-            "a modern advertising production studio with cinematic monitors showing only abstract color blocks and charts, no readable interface"
-        ],
-        "ai & automation": [
-            "an elegant mechanical gold sculpture with interconnected precision components and flowing light trails, photographed like a luxury product campaign",
-            "a robotic precision arm completing a delicate repetitive task in a sophisticated dark industrial studio",
-            "a series of illuminated gold pathways connecting separate physical objects on a black surface, a refined metaphor for automated workflows"
-        ],
-        "web design": [
-            "a premium thin-bezel laptop on a sculptural dark desk, displaying a beautiful modern responsive website made only of abstract image blocks and simple non-readable interface shapes",
-            "a designer's hands working on a sleek laptop in a sophisticated studio, screen showing a clean modern web layout with no legible text",
-            "a cinematic close-up of a premium desktop monitor showing a polished minimal website layout, tasteful photography blocks and abstract interface elements only"
-        ],
-        "branding": [
-            "a confident anonymous entrepreneur in a sharply tailored black suit with subtle gold details, photographed in a luxury editorial studio",
-            "a sculptural gold phoenix-inspired abstract metal emblem on black stone, premium product photography, no letters or symbols",
-            "a carefully arranged collection of premium packaging, embossed stationery and material swatches in black and metallic gold"
-        ],
-        "business consulting": [
-            "a confident business leader standing in a monumental modern boardroom, dramatic golden rim lighting and architectural shadows",
-            "a premium strategy meeting with hands arranging elegant paper plans and physical tokens on a dark table, no readable writing",
-            "a solitary executive looking across a modern city skyline at golden hour through a dramatic glass office"
-        ],
-        "business education": [
-            "a golden compass and a clean illuminated path through a dark modern architectural space, cinematic premium photography",
-            "a small group of professionals collaborating around a physical model in a sophisticated dark studio",
-            "a striking staircase of black stone with a single gold-lit step, visual metaphor for clear progress and learning"
-        ]
+    category = topic["category"].lower()
+    visual_briefs = {
+        "web design": "an elegant modern laptop displaying a beautiful abstract website layout with clean blocks and imagery, no readable interface text",
+        "digital marketing": "a refined creative studio desk with a large monitor showing abstract campaign performance charts and visual analytics, no readable text",
+        "meta ads": "a premium workstation with a monitor showing abstract social campaign analytics, charts and audience visualisations, no readable text or platform logos",
+        "ai & automation": "a sophisticated abstract physical representation of connected intelligent systems, luminous data pathways and precise glass components",
+        "branding": "premium brand identity stationery, embossed unbranded packaging, tactile paper samples and carefully arranged design materials, no readable text",
+        "business consulting": "a refined executive strategy meeting in a modern boardroom, hands arranging blank strategy cards and architectural plans, no visible faces required",
+        "business education": "a minimal modern workspace with an open laptop, notebook and thoughtfully arranged learning materials, no readable text"
     }
-    options = scenes.get(category, [
-        "a premium business campaign scene with a single striking gold focal object",
-        "a confident professional in a sophisticated modern workspace, cinematic editorial photography",
-        "an elegant gold object photographed against deep black architectural textures"
-    ])
-    run_nonce = datetime.now(TZ).strftime("%Y%m%d%H%M%S%f")
-    seed_material = f"{post_id}|{topic['headline']}|{layout}|{run_nonce}"
-    variation_seed = int(hashlib.sha256(seed_material.encode("utf-8")).hexdigest()[:8], 16)
-    rng = random.Random(variation_seed)
-    subject = options[variation_seed % len(options)]
-    camera = rng.choice([
-        "Use a 35mm environmental editorial camera angle with layered depth.",
-        "Use a 50mm premium commercial photography perspective and a strong single focal point.",
-        "Use an 85mm close-up product-campaign perspective with tactile material detail."
-    ])
-    composition = (
-        "Place the main subject on the RIGHT side of the frame, leaving the LEFT third dark, simple and completely empty."
-        if layout == 1 else
-        "Place the main subject in the CENTER of the frame with clean dark negative space around it."
-    )
-    lighting = rng.choice([
-        "Dramatic chiaroscuro lighting, controlled metallic gold reflections and deep natural shadows.",
-        "Soft directional studio lighting, subtle warm gold rim light and realistic black surfaces.",
-        "Cinematic low-key lighting with a restrained gold highlight and rich shadow detail."
-    ])
+    subject = visual_briefs.get(category, "a premium modern business workspace with elegant technology and refined materials")
     prompt = (
-        "Create ONLY a photorealistic luxury commercial advertising photograph. "
-        f"Visual subject: {subject}. {camera} {composition} {lighting} "
-        "Premium international creative-agency art direction, realistic people and anatomy where applicable, "
-        "natural fabric and material textures, sharp professional photography, coherent perspective, "
-        "rich black and charcoal environment with restrained metallic gold accents. "
-        "ABSOLUTELY NO TEXT OR TYPOGRAPHY: no words, no letters, no numbers, no logos, no signs, "
-        "no labels, no watermarks, no captions, no UI text, no poster design, no graphic borders. "
-        "Do not depict or write the campaign headline. The image is a background photograph only."
+        "Create a high-end commercial editorial photograph, not a poster or advertisement. "
+        f"Subject: {subject}. "
+        "Minimal premium art direction, quiet luxury, restrained warm gold highlights, deep charcoal and natural black tones, "
+        "soft directional studio lighting, realistic materials, excellent photographic detail, sophisticated composition, "
+        "subtle depth of field, uncluttered scene, visually calm and credible. "
+        "No typography, no letters, no numbers, no logos, no watermark, no graphic overlays, no frames, no grids, "
+        "no badges, no captions, no poster layout, no mockup text. "
+        "Compose the main subject clearly within the central safe area."
     )
     endpoint = (
         f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/"
@@ -175,7 +120,7 @@ def generate_ai_visual(topic, post_id, layout):
     response = requests.post(
         endpoint,
         headers={"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"},
-        json={"prompt": prompt, "steps": 8},
+        json={"prompt": prompt, "steps": 4},
         timeout=180,
     )
     if not response.ok:
@@ -192,6 +137,7 @@ def generate_ai_visual(topic, post_id, layout):
         return visual
     except Exception as exc:
         raise RuntimeError(f"Could not decode Cloudflare-generated image: {exc}") from exc
+
 
 def crop_cover(image, size):
     tw, th = size
@@ -241,18 +187,9 @@ def draw_category(draw, category, xy):
 
 
 
-def draw_website_mockup(size=(916, 575), variation=0):
-    """Create a legible website/laptop visual with post-specific layout and palette variation."""
+def draw_website_mockup(size=(916, 575)):
+    """Create a clean, legible website/laptop visual using deterministic Python shapes."""
     w, h = size
-    rng = random.Random(variation)
-    palettes = [
-        ((231, 226, 215, 255), (178, 139, 59, 255), (108, 119, 112, 255)),
-        ((222, 230, 229, 255), (63, 105, 100, 255), (183, 157, 117, 255)),
-        ((232, 222, 214, 255), (126, 83, 65, 255), (171, 151, 128, 255)),
-        ((224, 226, 234, 255), (74, 87, 125, 255), (174, 159, 119, 255)),
-        ((232, 229, 216, 255), (117, 105, 74, 255), (120, 133, 119, 255))
-    ]
-    hero_color, accent_color, secondary_color = palettes[variation % len(palettes)]
     art = Image.new("RGBA", size, (0, 0, 0, 0))
     d = ImageDraw.Draw(art, "RGBA")
     screen = (68, 25, w - 68, h - 135)
@@ -271,21 +208,19 @@ def draw_website_mockup(size=(916, 575), variation=0):
         xx = inner[2] - 220 + j * 49
         d.rounded_rectangle((xx, top + 20, xx + width, top + 27), radius=3, fill=(119, 119, 119, 255))
     hero_y = top + 52
-    d.rectangle((inner[0], hero_y, inner[2], hero_y + 145), fill=hero_color)
+    d.rectangle((inner[0], hero_y, inner[2], hero_y + 145), fill=(231, 226, 215, 255))
     d.rounded_rectangle((inner[0] + 28, hero_y + 28, inner[0] + 250, hero_y + 42), radius=6, fill=(42, 43, 40, 255))
     d.rounded_rectangle((inner[0] + 28, hero_y + 54, inner[0] + 205, hero_y + 63), radius=4, fill=(113, 111, 104, 255))
     d.rounded_rectangle((inner[0] + 28, hero_y + 72, inner[0] + 185, hero_y + 81), radius=4, fill=(153, 149, 139, 255))
-    d.rounded_rectangle((inner[0] + 28, hero_y + 100, inner[0] + 125, hero_y + 126), radius=8, fill=accent_color)
+    d.rounded_rectangle((inner[0] + 28, hero_y + 100, inner[0] + 125, hero_y + 126), radius=8, fill=(178, 139, 59, 255))
     block_x = inner[0] + 285
     block_w = max(80, (inner[2] - block_x - 25) // 2)
-    d.rounded_rectangle((block_x, hero_y + 20, block_x + block_w, hero_y + 125), radius=10, fill=secondary_color)
-    d.rounded_rectangle((block_x + block_w + 12, hero_y + 20, inner[2] - 22, hero_y + 125), radius=10, fill=accent_color)
+    d.rounded_rectangle((block_x, hero_y + 20, block_x + block_w, hero_y + 125), radius=10, fill=(181, 169, 151, 255))
+    d.rounded_rectangle((block_x + block_w + 12, hero_y + 20, inner[2] - 22, hero_y + 125), radius=10, fill=(108, 119, 112, 255))
     cards_y = hero_y + 162
     card_gap = 14
     card_w = (inner[2] - inner[0] - 52 - 2 * card_gap) // 3
-    card_colors = [hero_color, secondary_color, accent_color]
-    rng.shuffle(card_colors)
-    for i, c in enumerate(card_colors):
+    for i, c in enumerate(((205, 197, 182, 255), (167, 174, 165, 255), (194, 168, 140, 255))):
         xx = inner[0] + 26 + i * (card_w + card_gap)
         d.rounded_rectangle((xx, cards_y, xx + card_w, min(cards_y + 82, inner[3] - 18)), radius=8, fill=c)
         d.rounded_rectangle((xx + 10, cards_y + 90, xx + card_w - 12, cards_y + 98), radius=4, fill=(104, 103, 97, 255))
@@ -296,88 +231,17 @@ def draw_website_mockup(size=(916, 575), variation=0):
     return art
 
 def make_image(post_id, topic):
-    category = topic["category"].strip().lower()
-    layout = int(hashlib.sha256(post_id.encode("utf-8")).hexdigest()[:2], 16) % 3
-    visual = generate_ai_visual(topic, post_id, layout)
-
-    im = background()
-    d = ImageDraw.Draw(im, "RGBA")
-    draw_logo(im)
-    d = ImageDraw.Draw(im, "RGBA")
-    draw_category(d, topic["category"], (72, 178))
-
-    headline = topic["headline"].strip().upper()
-    subheadline = topic.get("subheadline", "").strip()
-
-    if layout == 0:
-        # Hybrid editorial: large cinematic photograph, then a clean typographic information panel.
-        paste_rounded(im, visual, (70, 225, 1010, 755), radius=22)
-        d = ImageDraw.Draw(im, "RGBA")
-        # A subtle lower fade separates photography from copy without obscuring the subject.
-        fade = Image.new("RGBA", (W, 180), (0, 0, 0, 0))
-        fd = ImageDraw.Draw(fade)
-        for yy in range(180):
-            alpha = int(205 * (yy / 179) ** 1.7)
-            fd.line((0, yy, W, yy), fill=(7, 7, 7, alpha))
-        im.alpha_composite(fade, (0, 575))
-        d = ImageDraw.Draw(im, "RGBA")
-        draw_wrapped(d, headline, (78, 790), font(59, True), WHITE, 920, spacing=1, max_lines=2)
-        draw_wrapped(d, subheadline, (82, 940), font(25), (229, 223, 210, 255), 900, spacing=7, max_lines=2)
-        # Service labels and CTA remain vector/text-rendered for clean edges.
-        services = ["BRANDING", "WEB DESIGN", "DIGITAL ADS", "AUTOMATION"]
-        for i, label in enumerate(services):
-            x = 82 + i * 240
-            d.text((x, 1050), label, font=font(16, True), fill=GOLD)
-            if i < 3:
-                d.line((x + 204, 1045, x + 204, 1095), fill=(212, 175, 55, 115), width=2)
-        d.rounded_rectangle((82, 1120, 998, 1190), radius=12, fill=(242, 184, 0, 255))
-        cta = "GROW WITH ERYXION."
-        cb = d.textbbox((0, 0), cta, font=font(30, True))
-        d.text(((W - (cb[2] - cb[0])) // 2, 1137), cta, font=font(30, True), fill=(7, 7, 7, 255))
-        draw_footer(d, 1245)
-
-    elif layout == 1:
-        # Split campaign: subject on the right, oversized editorial headline on the left.
-        paste_rounded(im, visual, (440, 235, 1010, 900), radius=22)
-        d = ImageDraw.Draw(im, "RGBA")
-        headline_font = font(57, True)
-        end_y = draw_wrapped(d, headline, (72, 275), headline_font, WHITE, 345, spacing=2, max_lines=6)
-        d.line((74, min(end_y + 18, 900), 205, min(end_y + 18, 900)), fill=(242, 184, 0, 255), width=5)
-        draw_wrapped(d, subheadline, (74, min(end_y + 48, 930)), font(23), (229, 223, 210, 255), 330, spacing=8, max_lines=4)
-        # Lower band gives the layout a clear advertising finish.
-        d.line((72, 990, 1008, 990), fill=(212, 175, 55, 120), width=2)
-        services = ["BRANDING", "WEB DESIGN", "DIGITAL ADS", "AUTOMATION"]
-        for i, label in enumerate(services):
-            x = 82 + i * 240
-            d.text((x, 1020), label, font=font(16, True), fill=GOLD)
-        d.rounded_rectangle((82, 1090, 998, 1160), radius=12, fill=(242, 184, 0, 255))
-        cta = "LET'S BUILD YOUR BRAND."
-        cb = d.textbbox((0, 0), cta, font=font(29, True))
-        d.text(((W - (cb[2] - cb[0])) // 2, 1107), cta, font=font(29, True), fill=(7, 7, 7, 255))
-        draw_footer(d, 1210)
-
-    else:
-        # Cinematic hero: full-width photography with a separate, high-contrast copy block.
-        paste_rounded(im, visual, (70, 225, 1010, 680), radius=22)
-        d = ImageDraw.Draw(im, "RGBA")
-        draw_wrapped(d, headline, (82, 720), font(62, True), WHITE, 910, spacing=0, max_lines=2)
-        draw_wrapped(d, subheadline, (84, 865), font(25), (229, 223, 210, 255), 900, spacing=7, max_lines=2)
-        services = ["01  BRANDING", "02  WEB DESIGN", "03  DIGITAL ADS", "04  AUTOMATION"]
-        for i, label in enumerate(services):
-            x = 82 + i * 240
-            d.text((x, 1000), label, font=font(15, True), fill=GOLD)
-        d.rounded_rectangle((82, 1070, 998, 1145), radius=12, fill=(242, 184, 0, 255))
-        cta = "GROW YOUR BUSINESS WITH ERYXION."
-        cb = d.textbbox((0, 0), cta, font=font(27, True))
-        d.text(((W - (cb[2] - cb[0])) // 2, 1090), cta, font=font(27, True), fill=(7, 7, 7, 255))
-        draw_footer(d, 1200)
-
-    d = ImageDraw.Draw(im, "RGBA")
-    d.rounded_rectangle((22, 22, W - 22, H - 22), radius=20, outline=(212, 175, 55, 115), width=2)
+    """Render a creative with the deterministic engine (no AI image API needed)."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import creative_engine
+    layout = TOPICS.index(topic) % 3 if topic in TOPICS else int(post_id[-1]) % 3
+    im = creative_engine.render(topic, layout, SETTINGS["website"])
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+    # New filename on every regeneration so GitHub Pages / Meta never serve a cached older creative.
     generation_id = datetime.now(TZ).strftime("%Y%m%d%H%M%S%f")
     filename = f"{post_id}-{generation_id}.jpg"
-    im.convert("RGB").save(MEDIA_DIR / filename, "JPEG", quality=96, optimize=True, dpi=(300, 300))
+    im.save(MEDIA_DIR / filename, "JPEG", quality=95, optimize=True, dpi=(300, 300))
     with Image.open(MEDIA_DIR / filename) as check:
         if check.size != (1080, 1350):
             raise RuntimeError(f"Creative dimensions invalid: {check.size}; expected 1080x1350")
@@ -454,19 +318,6 @@ def main():
             "last_error": ""
         })
         created += 1
-    # Remove orphaned test/generated images only after the queue has been updated in memory.
-    referenced = {
-        Path(p.get("image_file", "")).name
-        for p in queue.get("posts", [])
-        if p.get("image_file")
-    }
-    removed = 0
-    if MEDIA_DIR.exists():
-        for asset in MEDIA_DIR.iterdir():
-            if asset.is_file() and asset.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"} and asset.name not in referenced:
-                asset.unlink()
-                removed += 1
-    print(f"Removed {removed} unreferenced test/media images.")
     QUEUE_PATH.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Refreshed {refreshed} pending creatives and generated {created} new branded creatives at {W}x{H}. Review content/queue.json and approve posts manually.")
 
