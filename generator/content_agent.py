@@ -259,3 +259,130 @@ def build_weekly_plan(settings, topic_library, recent_posts, count=3):
     except Exception as exc:
         print(f"CONTENT AGENT WARNING: {exc}. Falling back to curated topic library.")
         return _fallback_plan(topic_library, recent_posts, count)
+
+
+def enrich_existing_posts(posts):
+    """Add missing strategy metadata to pending posts without rewriting their copy."""
+    eligible = [
+        p for p in posts
+        if p.get("approval_status") == "pending_review"
+        and p.get("instagram_status", "pending") == "pending"
+        and p.get("facebook_status", "pending") == "pending"
+        and not all(p.get(k) for k in (
+            "campaign_theme", "strategic_angle", "target_audience",
+            "funnel_stage", "strategy_rationale", "content_source"
+        ))
+    ]
+    if not eligible:
+        return 0
+
+    def fallback(post):
+        post.update({
+            "campaign_theme": "Practical digital growth for business owners",
+            "strategic_angle": "Explain one practical business improvement without exaggerated promises.",
+            "target_audience": "Small business owners and founders",
+            "funnel_stage": "awareness",
+            "strategy_rationale": "Metadata added using the curated fallback because AI strategy was unavailable.",
+            "content_source": "library_fallback",
+            "copywriter_model": "",
+        })
+
+    account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    api_token = os.environ.get("CLOUDFLARE_API_TOKEN")
+    if not account_id or not api_token:
+        print("CONTENT AGENT: credentials missing; adding clearly labelled fallback strategy metadata.")
+        for post in eligible:
+            fallback(post)
+        return len(eligible)
+
+    schema = {
+        "type": "object",
+        "properties": {
+            "campaign_theme": {"type": "string"},
+            "posts": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "post_id": {"type": "string"},
+                        "strategic_angle": {"type": "string"},
+                        "target_audience": {"type": "string"},
+                        "funnel_stage": {"type": "string", "enum": sorted(ALLOWED_FUNNEL)},
+                        "rationale": {"type": "string"}
+                    },
+                    "required": ["post_id", "strategic_angle", "target_audience", "funnel_stage", "rationale"],
+                    "additionalProperties": False
+                }
+            }
+        },
+        "required": ["campaign_theme", "posts"],
+        "additionalProperties": False
+    }
+    brief = [{
+        "post_id": str(p.get("post_id", "")),
+        "category": str(p.get("category", "")),
+        "headline": str(p.get("headline", "")),
+        "caption": str(p.get("caption", ""))[:900]
+    } for p in eligible]
+    try:
+        response = requests.post(
+            f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{MODEL}",
+            headers={"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"},
+            json={
+                "messages": [
+                    {"role": "system", "content": (
+                        "You are Eryxion's senior marketing strategist. Analyse each existing post and return "
+                        "only strategy metadata. Do not rewrite, edit, or suggest replacements for its headline "
+                        "or caption. Give a distinct strategic angle, realistic target audience, one valid funnel "
+                        "stage and concise rationale. Do not invent performance claims."
+                    )},
+                    {"role": "user", "content": json.dumps({"existing_posts": brief}, ensure_ascii=False)}
+                ],
+                "response_format": {"type": "json_schema", "json_schema": schema},
+                "max_tokens": 1200,
+                "temperature": 0.4
+            },
+            timeout=120
+        )
+        if not response.ok:
+            raise RuntimeError(f"Workers AI returned HTTP {response.status_code}: {response.text[:300]}")
+        payload = response.json()
+        if not payload.get("success", True):
+            raise RuntimeError(f"Workers AI API error: {str(payload.get('errors', []))[:300]}")
+        raw = (payload.get("result") or {}).get("response")
+        if isinstance(raw, str):
+            raw = json.loads(raw)
+        if not isinstance(raw, dict) or not isinstance(raw.get("posts"), list):
+            raise ValueError("AI returned invalid strategy metadata.")
+        by_id = {str(item.get("post_id", "")): item for item in raw["posts"] if isinstance(item, dict)}
+        theme = str(raw.get("campaign_theme", "")).strip() or "Practical digital growth for business owners"
+        updated = 0
+        for post in eligible:
+            item = by_id.get(str(post.get("post_id", "")))
+            if not item:
+                fallback(post)
+                continue
+            funnel = str(item.get("funnel_stage", "awareness")).lower()
+            angle = str(item.get("strategic_angle", "")).strip()
+            audience = str(item.get("target_audience", "")).strip()
+            rationale = str(item.get("rationale", "")).strip()
+            if funnel not in ALLOWED_FUNNEL or not angle or not audience or not rationale:
+                fallback(post)
+                continue
+            post.update({
+                "campaign_theme": theme[:180],
+                "strategic_angle": angle[:240],
+                "target_audience": audience[:160],
+                "funnel_stage": funnel,
+                "strategy_rationale": rationale[:240],
+                "content_source": "cloudflare_workers_ai",
+                "copywriter_model": MODEL
+            })
+            updated += 1
+        print(f"CONTENT AGENT: added strategy metadata to {updated} existing posts; fallback used for {len(eligible)-updated}.")
+        return len(eligible)
+    except Exception as exc:
+        print(f"CONTENT AGENT WARNING: existing-post strategy enrichment failed: {exc}. Using labelled fallback metadata.")
+        for post in eligible:
+            fallback(post)
+        return len(eligible)
