@@ -82,3 +82,17 @@ You can edit the caption, hashtags, and scheduled time before approving. To reje
 - Instagram says account not found: confirm the Instagram Business account is connected to the Page and `META_IG_USER_ID` is the professional account ID, not the username.
 - Image URL fetch fails: verify Pages deployment completed and the image URL returns the JPG without login.
 - Nothing publishes: the post must be `approved`, `scheduled_at` must be due, and the platform status must not already be `published`.
+
+## 8. Weekly content intelligence
+
+A separate GitHub Actions workflow runs every Sunday at 10:00 India time and can also be started manually from **Actions → Eryxion content intelligence → Run workflow**.
+
+It creates:
+- `reports/weekly_content_intelligence.md` — readable weekly report.
+- `reports/weekly_content_intelligence.json` — structured metrics and source data.
+
+The report reads the existing queue and fetches Instagram media Insights for posts marked as published when a media ID is available. It does not modify `content/queue.json`, generate or refresh images, change approvals, or publish posts. Missing metrics are shown as unavailable, not zero. When fewer than three posts return usable Insights, it explicitly avoids claiming performance trends.
+
+The workflow uses the existing `META_PAGE_ACCESS_TOKEN` secret. Meta may require the app/account to have the appropriate Instagram Insights permission (commonly `instagram_manage_insights`) and access level. If Insights access is unavailable, the report still runs and records the API error for diagnosis. Optionally set the repository Actions variable `META_GRAPH_API_VERSION`; otherwise it defaults to `v27.0`.
+
+The first report is expected to have a small sample because the queue currently contains only one published Instagram post with a stored media ID. Treat early recommendations as operational guidance, not statistically reliable performance conclusions.
