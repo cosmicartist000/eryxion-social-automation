@@ -1,0 +1,42 @@
+name: Eryxion content intelligence
+
+on:
+  schedule:
+    - cron: "30 4 * * 0" # Sunday 10:00 Asia/Kolkata
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eryxion-content-intelligence
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Build content intelligence report
+        env:
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION }}
+        run: python generator/content_intelligence.py
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/weekly_content_intelligence.md reports/weekly_content_intelligence.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate weekly content intelligence report"
+            git push
+          else
+            echo "No report changes to commit."
+          fi
