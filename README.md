@@ -107,14 +107,22 @@ The analyst reviews available metrics, campaign metadata and the content queue. 
 
 This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
 
-## 10. AI content research agent
+## 10. AI content research agent (v2)
 
-The content intelligence workflow also runs `generator/content_research.py`. It collects recent public Google News RSS results for Eryxion-relevant themes (small-business digital adoption, workflow automation, local-business web presence and digital advertising), then uses the existing Cloudflare Workers AI credentials to propose source-linked content opportunities.
+The content intelligence workflow runs `generator/content_research.py` to discover public articles relevant to Eryxion's Indian small-business audience and services.
+
+Version 2 adds:
+- Query-specific include/exclude filters to reject obvious off-topic results before AI analysis.
+- A relevance score for each retained result and a transparent publisher-tier heuristic (official, research, established media, industry primary, or unassessed).
+- Best-effort retrieval of public article-page metadata and paragraph excerpts. If a page cannot be read, the source is labelled RSS-snippet-only.
+- Source-linked market observations and content opportunities, with unsupported audience problems explicitly labelled as hypotheses.
+- Evidence confidence assigned by code using source count, independent domains and relevance; the AI model does not choose its own confidence score.
+- Eryxion service alignment, audience segment, format, funnel stage and CTA for each proposed idea.
 
 It creates:
-- `reports/content_research.md` — readable research brief with source register.
+- `reports/content_research.md` — readable research brief with evidence notes and source register.
 - `reports/content_research.json` — structured source and opportunity data.
 
-The research agent does not use a paid search API, does not claim that RSS results represent the whole market, and does not infer that a topic is trending from a small set of articles. It validates that every proposed opportunity points to source IDs actually collected. If feeds or AI are unavailable, the report records the limitation instead of inventing opportunities.
+Important limitations: Google News RSS is a discovery feed, not a representative market survey. Keyword relevance and publisher tiers are heuristics, not independent fact-checking. Public-page extraction is best-effort and does not bypass paywalls or access controls. Evidence confidence is not a prediction of post performance. Review each linked source before using an idea.
 
-This is a research-only workflow. It does not change topics.json, the publishing queue, captions, images, approval states, schedules or Meta publishing. A human must review the linked sources and approve ideas before they are used.
+This remains a research-only workflow. It does not change topics.json, the publishing queue, captions, images, approval states, schedules or Meta publishing. A human must review and approve ideas before they are used.
