@@ -38,8 +38,8 @@
         "#BusinessGrowth"
       ],
       "scheduled_at": "2026-11-30T18:30:00+05:30",
-      "image_file": "docs/media/ERY2611302-20261202230719183663.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2611302-20261202230719183663.jpg",
+      "image_file": "docs/media/ERY2611302-20261202232454569285.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2611302-20261202232454569285.jpg",
       "approval_status": "pending_review",
       "instagram_status": "pending",
       "instagram_media_id": "",
@@ -68,7 +68,14 @@
         "edge_luminance_mean": 38.92
       },
       "qa_issues": [],
-      "qa_inspected_at": "2026-12-02T17:37:19.216513+00:00"
+      "qa_inspected_at": "2026-12-02T17:54:54.602342+00:00",
+      "campaign_theme": "Digital Growth Strategy",
+      "strategic_angle": "Measuring Digital Marketing Effectiveness",
+      "target_audience": "Business Owners and Marketing Managers",
+      "funnel_stage": "awareness",
+      "strategy_rationale": "Educate on the importance of measuring digital marketing performance beyond reach metrics.",
+      "content_source": "cloudflare_workers_ai",
+      "copywriter_model": "@cf/meta/llama-3.1-8b-instruct"
     },
     {
       "post_id": "ERY2612023",
@@ -83,8 +90,8 @@
         "#Productivity"
       ],
       "scheduled_at": "2026-12-02T18:30:00+05:30",
-      "image_file": "docs/media/ERY2612023-20261202230719495942.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612023-20261202230719495942.jpg",
+      "image_file": "docs/media/ERY2612023-20261202232454952736.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612023-20261202232454952736.jpg",
       "approval_status": "pending_review",
       "instagram_status": "pending",
       "instagram_media_id": "",
@@ -113,7 +120,14 @@
         "edge_luminance_mean": 38.19
       },
       "qa_issues": [],
-      "qa_inspected_at": "2026-12-02T17:37:19.527312+00:00"
+      "qa_inspected_at": "2026-12-02T17:54:54.984703+00:00",
+      "campaign_theme": "Digital Growth Strategy",
+      "strategic_angle": "Streamlining Business Operations",
+      "target_audience": "Business Decision Makers and Operations Managers",
+      "funnel_stage": "consideration",
+      "strategy_rationale": "Highlight the benefits of automation in improving business efficiency.",
+      "content_source": "cloudflare_workers_ai",
+      "copywriter_model": "@cf/meta/llama-3.1-8b-instruct"
     },
     {
       "post_id": "ERY2612041",
@@ -128,8 +142,8 @@
         "#BusinessOnline"
       ],
       "scheduled_at": "2026-12-04T18:30:00+05:30",
-      "image_file": "docs/media/ERY2612041-20261202230719801390.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612041-20261202230719801390.jpg",
+      "image_file": "docs/media/ERY2612041-20261202232455322098.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612041-20261202232455322098.jpg",
       "image_width": 1080,
       "image_height": 1350,
       "approval_status": "pending_review",
@@ -158,7 +172,14 @@
         "edge_luminance_mean": 74.37
       },
       "qa_issues": [],
-      "qa_inspected_at": "2026-12-02T17:37:19.834794+00:00"
+      "qa_inspected_at": "2026-12-02T17:54:55.355700+00:00",
+      "campaign_theme": "Digital Growth Strategy",
+      "strategic_angle": "Optimizing Digital Presence",
+      "target_audience": "Business Owners and Web Developers",
+      "funnel_stage": "awareness",
+      "strategy_rationale": "Emphasize the importance of a well-designed website in digital marketing.",
+      "content_source": "cloudflare_workers_ai",
+      "copywriter_model": "@cf/meta/llama-3.1-8b-instruct"
     },
     {
       "post_id": "ERY2612071",
@@ -173,8 +194,8 @@
         "#CreativeStrategy"
       ],
       "scheduled_at": "2026-12-07T18:30:00+05:30",
-      "image_file": "docs/media/ERY2612071-20261202230720206977.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612071-20261202230720206977.jpg",
+      "image_file": "docs/media/ERY2612071-20261202232455809740.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612071-20261202232455809740.jpg",
       "image_width": 1080,
       "image_height": 1350,
       "approval_status": "pending_review",
@@ -203,7 +224,14 @@
         "edge_luminance_mean": 37.92
       },
       "qa_issues": [],
-      "qa_inspected_at": "2026-12-02T17:37:20.241707+00:00"
+      "qa_inspected_at": "2026-12-02T17:54:55.844628+00:00",
+      "campaign_theme": "Digital Growth Strategy",
+      "strategic_angle": "Building Brand Identity",
+      "target_audience": "Business Owners and Marketing Managers",
+      "funnel_stage": "consideration",
+      "strategy_rationale": "Educate on the importance of a consistent brand identity in building trust.",
+      "content_source": "cloudflare_workers_ai",
+      "copywriter_model": "@cf/meta/llama-3.1-8b-instruct"
     },
     {
       "post_id": "ERY2612091",
@@ -218,8 +246,8 @@
         "#PerformanceMarketing"
       ],
       "scheduled_at": "2026-12-09T18:30:00+05:30",
-      "image_file": "docs/media/ERY2612091-20261202230720508137.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612091-20261202230720508137.jpg",
+      "image_file": "docs/media/ERY2612091-20261202232456174942.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612091-20261202232456174942.jpg",
       "image_width": 1080,
       "image_height": 1350,
       "approval_status": "pending_review",
@@ -248,7 +276,14 @@
         "edge_luminance_mean": 38.67
       },
       "qa_issues": [],
-      "qa_inspected_at": "2026-12-02T17:37:20.539226+00:00"
+      "qa_inspected_at": "2026-12-02T17:54:56.205337+00:00",
+      "campaign_theme": "Digital Growth Strategy",
+      "strategic_angle": "Maximizing Meta Ads Performance",
+      "target_audience": "Digital Marketing Professionals and Business Owners",
+      "funnel_stage": "consideration",
+      "strategy_rationale": "Highlight the importance of planning and optimizing Meta ads campaigns for better performance.",
+      "content_source": "cloudflare_workers_ai",
+      "copywriter_model": "@cf/meta/llama-3.1-8b-instruct"
     }
   ]
 }
