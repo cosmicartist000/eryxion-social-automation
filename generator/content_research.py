@@ -133,18 +133,18 @@ def enrich_article(source):
         content_type = response.headers.get("Content-Type", "").lower()
         if "html" not in content_type and "text/" not in content_type:
             source["article_access"] = "rss_snippet_only"
-            return source
-        parser = ArticleText()
-        parser.feed(response.text[:500000])
-        paragraphs = parser.paragraphs[:8]
-        source["resolved_url"] = response.url
-        resolved_host = (urlparse(response.url).hostname or "").lower().removeprefix("www.")
-        if resolved_host and resolved_host != "news.google.com":
-            source["domain"] = resolved_host
-        source["article_title"] = clean_text(" ".join(parser.title_parts))[:300]
-        source["article_description"] = clean_text(parser.meta_description)[:900]
-        source["article_excerpt"] = " ".join(paragraphs)[:3500]
-        source["article_access"] = "public_page_excerpt" if (paragraphs or parser.meta_description) else "rss_snippet_only"
+        else:
+            parser = ArticleText()
+            parser.feed(response.text[:500000])
+            paragraphs = parser.paragraphs[:8]
+            source["resolved_url"] = response.url
+            resolved_host = (urlparse(response.url).hostname or "").lower().removeprefix("www.")
+            if resolved_host and resolved_host != "news.google.com":
+                source["domain"] = resolved_host
+            source["article_title"] = clean_text(" ".join(parser.title_parts))[:300]
+            source["article_description"] = clean_text(parser.meta_description)[:900]
+            source["article_excerpt"] = " ".join(paragraphs)[:3500]
+            source["article_access"] = "public_page_excerpt" if (paragraphs or parser.meta_description) else "rss_snippet_only"
     except Exception as exc:
         source["article_access"] = "rss_snippet_only"
         source["fetch_note"] = str(exc)[:180]
@@ -232,7 +232,7 @@ def fallback_report(sources, reason):
     }
 
 def confidence_from_evidence(source_list):
-    domains = {s.get("domain") for s in source_list if s.get("domain")}
+    domains = {s.get("domain") for s in source_list if s.get("domain") and s.get("domain") != "news.google.com"}
     avg_relevance = sum(s.get("relevance_score", 0) for s in source_list) / max(1, len(source_list))
     strong_publishers = sum(s.get("publisher_tier") in ("official", "research", "established_media") for s in source_list)
     if len(source_list) >= 3 and len(domains) >= 2 and avg_relevance >= 55 and strong_publishers >= 2:
@@ -357,7 +357,7 @@ def analyse(sources):
                 continue
             clean["problem_basis"] = "reasonable_hypothesis"
             clean["evidence_count"] = len(relevant)
-            clean["independent_domains"] = len({s.get("domain") for s in relevant if s.get("domain")})
+            clean["independent_domains"] = len({s.get("domain") for s in relevant if s.get("domain") and s.get("domain") != "news.google.com"})
             clean["geographic_scope"] = "india" if "india" in scopes else "unclear"
             clean["confidence"] = confidence_from_evidence(relevant)
             if clean["geographic_scope"] == "unclear":
