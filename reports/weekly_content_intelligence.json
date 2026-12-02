@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-12-02T18:07:56.517699+00:00",
+  "source": "queue.json + Meta Instagram Graph API Insights",
+  "summary": {
+    "queue_posts": 6,
+    "published_posts": 1,
+    "measured_posts": 0,
+    "queue_categories": {
+      "AI & Automation": 1,
+      "Branding": 1,
+      "Business Education": 1,
+      "Digital Marketing": 1,
+      "Meta Ads": 1,
+      "Web Design": 1
+    }
+  },
+  "posts": [
+    {
+      "post_id": "ERY2611271",
+      "category": "Business Education",
+      "headline": "YOUR BUSINESS NEEDS MORE THAN SOCIAL MEDIA",
+      "scheduled_at": "2026-11-26T18:00:00+05:30",
+      "campaign_theme": "",
+      "strategic_angle": "",
+      "funnel_stage": "",
+      "metrics": null,
+      "insights_error": "Meta API 400: Error validating access token: Session has expired on Saturday, 28-Nov-26 09:00:00 PST. The current time is Wednesday, 02-Dec-26 10:07:56 PST."
+    }
+  ],
+  "observations": [
+    "Only 0 published post(s) returned usable Instagram Insights. There is not enough evidence for reliable category, format, or timing comparisons. Collect at least 3-5 measured posts before treating a pattern as a performance trend."
+  ]
+}
