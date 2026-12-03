@@ -221,7 +221,7 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         assessment = {
             "relevance": "relevant", "subject_type": "local_service_business",
             "confidence": 84, "rationale": "The article explains website expectations for small businesses.",
-            "evidence_quote": "A business website helps customers discover services",
+            "evidence_quote": "Indian small businesses need a website that helps customers discover services",
         }
         result = research.validate_ai_article_classification(source, assessment)
         self.assertTrue(result["passes"])
