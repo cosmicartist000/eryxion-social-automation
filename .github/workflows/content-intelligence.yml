@@ -37,6 +37,8 @@ jobs:
         run: python generator/content_analyst.py
       - name: Validate research agent syntax
         run: python -m py_compile generator/content_research.py
+      - name: Test research article resolver
+        run: python -m unittest discover -s generator -p 'test_*.py' -v
       - name: Research content opportunities
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
