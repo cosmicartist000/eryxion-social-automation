@@ -106,5 +106,22 @@ class GoogleNewsResolverTests(unittest.TestCase):
 
 
 
+    def test_article_relevance_uses_fetched_article_body(self):
+        search = research.SEARCHES[0]
+        relevant = {
+            "title": "Small businesses in India adopt digital tools",
+            "article_title": "Small businesses in India adopt digital tools",
+            "article_excerpt": "Indian MSMEs are improving digital adoption and online presence to reach customers.",
+        }
+        irrelevant = {
+            "title": "New consumer electronics launches",
+            "article_title": "New consumer electronics launches",
+            "article_excerpt": "The latest smartphone and television products are arriving in stores.",
+        }
+        self.assertGreaterEqual(research.article_relevance_score(relevant, search), research.MIN_ARTICLE_RELEVANCE)
+        self.assertLess(research.article_relevance_score(irrelevant, search), research.MIN_ARTICLE_RELEVANCE)
+
+
+
 if __name__ == "__main__":
     unittest.main()
