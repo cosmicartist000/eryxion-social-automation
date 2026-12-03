@@ -462,7 +462,7 @@ def enrich_article(source):
         try:
             response = requests.get(
                 target_url, timeout=15, allow_redirects=True,
-                headers={"User-Agent": "Mozilla/5.0 (compatible; EryxionResearch/3.2)"}
+                headers={"User-Agent": "Mozilla/5.0 (compatible; EryxionResearch/3.4)"}
             )
             response.raise_for_status()
             content_type = response.headers.get("Content-Type", "").lower()
@@ -657,12 +657,14 @@ def fallback_report(sources, reason):
         "research_window_days": MAX_AGE_DAYS,
         "source_count": len(sources),
         "sources": sources,
+        "research_diagnostics": dict(COLLECTION_DIAGNOSTICS),
+        "rejected_sources": COLLECTION_DIAGNOSTICS.get("rejected_sources", []),
         "market_observations": [],
         "opportunities": [],
         "limitations": [
             reason or "No recent sources passed the relevance filters.",
             "No opportunity is promoted without source-grounded synthesis.",
-            "Publisher tiers and keyword relevance are transparent heuristics, not independent fact checks.",
+            "Publisher credibility remains unassessed unless a transparent domain rule applies; article-theme concept groups are screening rules, not independent fact checks.",
             "This report does not use Eryxion customer DMs, lead records, or private analytics.",
         ],
     }
@@ -888,7 +890,7 @@ def analyse(sources):
             "limitations": [
                 "Google News RSS is a discovery feed, not a representative market survey.",
                 "Public-page extraction is best-effort; inaccessible pages are labelled RSS-snippet-only.",
-                "Article relevance, publisher tiers, geographic classification and syndication detection are heuristics, not independent fact-checking.",
+                "Theme matching, publisher tiers, geographic classification and syndication detection are screening rules, not independent fact-checking. Article verification and topical relevance are separate checks.",
                 "Known aggregators and low-relevance articles are excluded from opportunity evidence.",
                 "Market observations require corroboration from independent publisher domains; single-source claims are omitted.",
                 "Confidence is assigned by transparent source-count, domain-diversity and relevance rules; it is not a prediction of content performance.",
@@ -940,7 +942,9 @@ def write_reports(report):
     for source in report.get("sources", []):
         lines.append(f"- **{source['source_id']} — {source['title']}** ({source.get('publisher') or 'Publisher unavailable'}, {source.get('published_at', '')})")
         lines.append(f"  - Publisher tier: {source.get('publisher_tier', 'unassessed')} (heuristic)")
-        lines.append(f"  - Relevance score: {source.get('relevance_score', 0)}/100; query: {source.get('query_id', '')}")
+        lines.append(f"  - Discovery score: {source.get('relevance_score', 0)}/100; research theme: {source.get('research_theme', '')}")
+        lines.append(f"  - Article theme score: {source.get('article_relevance_score', 0)}/100; matched concepts: {', '.join(source.get('article_relevance_groups_matched', []))}")
+        lines.append(f"  - Subject classification: {source.get('article_subject_type', 'unclear')}")
         lines.append(f"  - Evidence access: {source.get('article_access', 'RSS title/snippet only')}")
         lines.append(f"  - Article verification: {source.get('verification_status', 'not attempted')}")
         lines.append(f"  - Publisher link: {source.get('publisher_url') or 'not supplied in RSS metadata'}")
@@ -948,6 +952,19 @@ def write_reports(report):
         excerpt = source.get("article_excerpt") or source.get("article_description") or source.get("snippet", "")
         if excerpt:
             lines.append(f"  - Evidence excerpt: {excerpt[:1200]}")
+    lines += ["", "## Research diagnostics", ""]
+    diagnostics = report.get("research_diagnostics", {})
+    lines.append(f"- Discovery candidates fetched: {diagnostics.get('candidate_count', 0)}")
+    lines.append(f"- Articles retained after verification and theme checks: {diagnostics.get('retained_count', report.get('source_count', 0))}")
+    lines.append(f"- Rejection counts: {json.dumps(diagnostics.get('filter_counts', {}), ensure_ascii=False)}")
+    if diagnostics.get("query_variant_count") is not None:
+        lines.append(f"- Targeted query variants executed: {diagnostics.get('query_variant_count')}")
+    if report.get("rejected_sources"):
+        lines += ["", "### Rejected candidates (diagnostic only)", ""]
+        for rejected in report.get("rejected_sources", [])[:20]:
+            lines.append(f"- {rejected.get('source_id')} — {rejected.get('title', 'Untitled')} ({rejected.get('publisher', 'unknown publisher')}): {rejected.get('filter_status')}")
+    if diagnostics.get("feed_errors"):
+        lines.append(f"- Feed errors: {'; '.join(diagnostics.get('feed_errors', []))}")
     lines += ["", "## Limitations", ""]
     lines.extend([f"- {x}" for x in report.get("limitations", [])])
     with open(OUTPUT_MD, "w", encoding="utf-8") as f:

@@ -122,11 +122,6 @@ class GoogleNewsResolverTests(unittest.TestCase):
         self.assertLess(research.article_relevance_score(irrelevant, search), research.MIN_ARTICLE_RELEVANCE)
 
 
-
-if __name__ == "__main__":
-    unittest.main()
-
-
 class ResearchQualityRegressionTests(unittest.TestCase):
     def test_registrable_domains_handle_compound_suffixes(self):
         self.assertEqual(research.canonical_domain("https://sbr.com.sg/article/story"), "sbr.com.sg")
@@ -178,4 +173,8 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         }
         self.assertTrue(research.article_relevance_details(relevant, search)["passes"])
         self.assertFalse(research.article_relevance_details(generic, search)["passes"])
-}
+
+
+
+if __name__ == "__main__":
+    unittest.main()
