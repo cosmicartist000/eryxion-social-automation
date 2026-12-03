@@ -569,7 +569,7 @@ def source_quality_assessment(source):
     pr_signals = ("press release", "for immediate release", "media contact:", "prnewswire", "globenewswire", "business wire")
     promotional_title_signals = ("helping brands to", "helping businesses to", "agency announces", "announces expansion", "announces new services")
     directory_signals = ("top 10", "top 15", "top 20", "best agencies", "best agency", "best companies", "directory of", "ranked list")
-    agency_roundup = re.search(r"\\b(?:top|best)\\s+\\d*\\s*(?:(?:digital marketing|marketing|seo|web design)\\s+)?(?:agency|agencies|company|companies)\\b", title)
+    agency_roundup = re.search(r"\b(?:top|best)\s+\d*\s*(?:(?:digital marketing|marketing|seo|web design)\s+)?(?:agency|agencies|company|companies)\b", title)
     if host in promotional_domains or any(term in body for term in pr_signals) or any(term in title for term in promotional_title_signals):
         return {"label": "promotional_press_release", "excluded": True}
     if any(term in title for term in directory_signals) or agency_roundup:
