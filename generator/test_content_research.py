@@ -99,5 +99,12 @@ class GoogleNewsResolverTests(unittest.TestCase):
         self.assertTrue(research.has_independent_evidence([one, another]))
 
 
+    def test_syndicated_titles_are_detected_across_domains(self):
+        first = {"title": "How Indian small businesses automate customer support"}
+        copy = {"title": "How Indian small businesses automate customer support"}
+        self.assertGreaterEqual(research.article_title_similarity(first, copy), 0.85)
+
+
+
 if __name__ == "__main__":
     unittest.main()
