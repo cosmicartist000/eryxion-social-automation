@@ -746,8 +746,8 @@ def analyse(sources):
             "Each opportunity must be supported by at least two distinct verified articles from at least two independent registrable publisher domains, within the same research theme.",
             "Require at least two independent verified articles that passed the theme-specific relevance gate and contain India-specific article evidence for every opportunity; otherwise return no opportunity.",
             "Every observation and opportunity must cite source IDs that directly support its specific subject.",
-            "Do not combine unrelated sources, product brands, local service businesses, technology vendors, and public programmes merely to increase source count.
-            For local service-business website topics, the article must discuss a service-provider category AND an online discovery or website mechanism. Product-brand and social-commerce stories do not qualify.",
+            "Do not combine unrelated sources, product brands, local service businesses, technology vendors, and public programmes merely to increase source count.",
+            "For local service-business website topics, the article must discuss a service-provider category AND an online discovery or website mechanism. Product-brand and social-commerce stories do not qualify.",
             "For India-focused recommendations, never present international-only evidence as proof of Indian market behaviour; label international examples and do not target them as India market findings.",
             "Use Public Suffix List registrable publisher domains, not subdomains, mirrors, aggregators, or news.google.com, for independent-source diversity.",
             "Avoid duplicate or near-duplicate opportunities with the same audience problem and content angle.",
