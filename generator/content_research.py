@@ -557,52 +557,70 @@ def enrich_article(source):
     source["geographic_scope"] = geographic_scope_from_article(source)
     return source
 
+def source_quality_assessment(source):
+    """Apply narrow, auditable exclusions for PR placements and directory/listicle noise."""
+    host = canonical_domain(source.get("resolved_url") or source.get("url") or "")
+    title = clean_text(source.get("article_title") or source.get("title", "")).lower()
+    body = clean_text(" ".join((
+        source.get("article_description", ""),
+        source.get("article_excerpt", ""),
+    ))).lower()
+    promotional_domains = {"issuewire.com", "businessnewsthisweek.com"}
+    pr_signals = ("press release", "for immediate release", "media contact:", "prnewswire", "globenewswire", "business wire")
+    promotional_title_signals = ("helping brands to", "helping businesses to", "agency announces", "announces expansion", "announces new services")
+    directory_signals = ("top 10", "top 15", "top 20", "best agencies", "best agency", "best companies", "directory of", "ranked list")
+    if host in promotional_domains or any(term in body for term in pr_signals) or any(term in title for term in promotional_title_signals):
+        return {"label": "promotional_press_release", "excluded": True}
+    if any(term in title for term in directory_signals):
+        return {"label": "directory_or_listicle", "excluded": True}
+    return {"label": "editorial_or_primary_unassessed", "excluded": False}
+
+
 def validate_ai_article_classification(source, assessment):
-    """Apply independent semantic, evidence and subject gates with explicit diagnostics."""
+    """Apply semantic and deterministic evidence gates; model confidence is diagnostic only."""
     excerpt = clean_text(source.get("article_excerpt", "")).lower()
     quote = clean_text(assessment.get("evidence_quote", ""))
     quote_valid = len(quote) >= 20 and quote.lower() in excerpt
     relevance = assessment.get("relevance", "uncertain")
-    confidence = assessment.get("confidence", 0)
+    confidence = assessment.get("confidence")
     subject_type = assessment.get("subject_type", "unclear")
     deterministic_type = classify_business_type(source)
     query_id = source.get("query_id")
+    search = next((item for item in SEARCHES if item.get("id") == query_id), None)
+    evidence = article_relevance_details(source, search) if search else {
+        "score": 0, "matched_groups": [], "required_groups": [],
+        "article_subject_type": deterministic_type, "passes": False,
+    }
+    quality = source_quality_assessment(source)
+    geography = geographic_scope_from_article(source)
     reasons = []
     if relevance != "relevant":
         reasons.append("ai_relevance_not_relevant")
-    confidence_valid = isinstance(confidence, (int, float)) and not isinstance(confidence, bool) and confidence >= 70
-    if not confidence_valid:
-        reasons.append("ai_confidence_below_70_or_invalid")
+    if not evidence["passes"]:
+        reasons.append("article_theme_evidence_incomplete")
     if not quote_valid:
         reasons.append("evidence_quote_missing_or_not_verbatim")
-    # The model's subject label is descriptive, not a universal relevance gate.
-    # For the local-service theme, use the independently derived article subject
-    # and concept evidence; an AI subject-label mismatch is retained for audit.
-    subject_conflict = False
-    if query_id == "local_business_presence":
-        subject_conflict = deterministic_type in (
-            "product_brand_or_ecommerce", "technology_vendor",
-            "msme_or_small_business", "public_programme_or_policy",
-        )
-        if subject_conflict:
-            reasons.append("deterministic_subject_not_local_service_business")
-    passed = relevance == "relevant" and confidence_valid and quote_valid and not subject_conflict
+    if geography == "international":
+        reasons.append("out_of_scope_geography")
+    if quality["excluded"]:
+        reasons.append("promotional_or_low_quality_source")
+    subject_conflict = query_id == "local_business_presence" and deterministic_type != "local_service_business"
+    if subject_conflict and "article_theme_evidence_incomplete" not in reasons:
+        reasons.append("deterministic_subject_not_local_service_business")
+    passed = relevance == "relevant" and evidence["passes"] and quote_valid and geography != "international" and not quality["excluded"] and not subject_conflict
+    evidence_score = 100 if passed else round(20 * (relevance == "relevant") + 50 * bool(evidence["passes"]) + 30 * bool(quote_valid))
     return {
-        "score": int(confidence) if passed else 0,
-        "passes": passed,
-        "method": "workers_ai_semantic_with_verbatim_quote_check",
+        "score": evidence_score, "evidence_score": evidence_score, "passes": passed,
+        "method": "workers_ai_relevance_plus_deterministic_theme_evidence_and_verbatim_quote",
         "subject_type": deterministic_type if deterministic_type != "unclear" else subject_type,
-        "ai_subject_type": subject_type,
-        "deterministic_subject_type": deterministic_type,
+        "ai_subject_type": subject_type, "deterministic_subject_type": deterministic_type,
         "ai_relevance": relevance,
-        "ai_confidence": confidence if isinstance(confidence, (int, float)) else None,
+        "ai_confidence": confidence if isinstance(confidence, (int, float)) and not isinstance(confidence, bool) else None,
         "quote_valid": quote_valid,
-        "quote_failure_reason": "" if quote_valid else (
-            "quote shorter than 20 characters" if len(quote) < 20 else
-            "quote not found verbatim in the extracted article text"
-        ),
-        "subject_conflict": subject_conflict,
-        "failure_reasons": reasons,
+        "quote_failure_reason": "" if quote_valid else ("quote shorter than 20 characters" if len(quote) < 20 else "quote not found verbatim in the extracted article text"),
+        "matched_groups": evidence["matched_groups"], "required_groups": evidence["required_groups"],
+        "geographic_scope": geography, "source_quality": quality["label"],
+        "subject_conflict": subject_conflict, "failure_reasons": reasons,
         "reason": clean_text(assessment.get("rationale", ""))[:280],
         "evidence_quote": quote[:300] if quote_valid else "",
     }
@@ -636,7 +654,7 @@ def classify_sources_with_ai(sources):
                         "rationale": {"type": "string"},
                         "evidence_quote": {"type": "string"},
                     },
-                    "required": ["source_id", "relevance", "subject_type", "confidence", "rationale", "evidence_quote"],
+                    "required": ["source_id", "relevance", "subject_type", "rationale", "evidence_quote"],
                     "additionalProperties": False,
                 },
             }
@@ -663,7 +681,7 @@ def classify_sources_with_ai(sources):
                 "Use product_brand_or_ecommerce only when the primary subject is a product brand, retailer, marketplace or ecommerce/social-commerce business.",
                 "evidence_quote must be copied verbatim from the supplied article body, at least 20 characters. Do not paraphrase it.",
                 "If the article is ambiguous or only tangentially related, return uncertain or not_relevant.",
-                "Confidence is a relevance judgment, not publisher credibility or truth verification."
+                "Do not output or optimise a numeric confidence score. The code computes evidence completeness from required concept groups and verbatim quote validation."
             ],
             "articles": [
                 {
@@ -730,7 +748,7 @@ def collect_sources():
             try:
                 response = requests.get(
                     feed_url, timeout=25,
-                    headers={"User-Agent": "EryxionContentResearch/3.5"},
+                    headers={"User-Agent": "EryxionContentResearch/3.6"},
                 )
                 response.raise_for_status()
                 root = ET.fromstring(response.content)
@@ -892,16 +910,27 @@ def collect_sources():
                 item["evidence_quote_failure_reason"] = semantic.get("quote_failure_reason", "")
                 item["subject_conflict"] = semantic.get("subject_conflict", False)
                 item["semantic_failure_reasons"] = semantic.get("failure_reasons", [])
+                item["semantic_evidence_score"] = semantic.get("evidence_score", 0)
+                item["source_quality"] = semantic.get("source_quality", "unassessed")
+                item["geographic_scope"] = semantic.get("geographic_scope", item.get("geographic_scope", "unclear"))
                 relevance_pass = semantic["passes"]
-                if item.get("query_id") == "local_business_presence":
-                    relevance_pass = relevance_pass and details["passes"]
             else:
                 item["article_relevance_score"] = details["score"]
                 item["article_relevance_method"] = "deterministic_concept_groups_fallback"
                 item["article_relevance_reason"] = "Semantic classifier did not return an assessment; deterministic concept groups used."
                 item["article_relevance_evidence_quote"] = ""
                 item["article_subject_type"] = details["article_subject_type"]
-                relevance_pass = details["passes"]
+                quality = source_quality_assessment(item)
+                item["source_quality"] = quality["label"]
+                item["geographic_scope"] = geographic_scope_from_article(item)
+                item["semantic_failure_reasons"] = []
+                if not details["passes"]:
+                    item["semantic_failure_reasons"].append("article_theme_evidence_incomplete")
+                if item["geographic_scope"] == "international":
+                    item["semantic_failure_reasons"].append("out_of_scope_geography")
+                if quality["excluded"]:
+                    item["semantic_failure_reasons"].append("promotional_or_low_quality_source")
+                relevance_pass = details["passes"] and item["geographic_scope"] != "international" and not quality["excluded"]
             item["article_relevance_groups_matched"] = details["matched_groups"]
             item["article_relevance_groups_required"] = details["required_groups"]
             item["article_relevance_pass"] = relevance_pass
@@ -943,6 +972,9 @@ def collect_sources():
                     "evidence_quote_failure_reason": item.get("evidence_quote_failure_reason", ""),
                     "subject_conflict": item.get("subject_conflict"),
                     "semantic_failure_reasons": item.get("semantic_failure_reasons", []),
+                    "semantic_evidence_score": item.get("semantic_evidence_score", 0),
+                    "source_quality": item.get("source_quality", "unassessed"),
+                    "geographic_scope": item.get("geographic_scope", "unclear"),
                     "article_relevance_groups_matched": item.get("article_relevance_groups_matched", []),
                     "article_relevance_groups_required": item.get("article_relevance_groups_required", []),
                     "article_relevance_evidence_quote": item.get("article_relevance_evidence_quote", ""),
@@ -1080,6 +1112,11 @@ def analyse(sources):
         "article_access": s.get("article_access", "not_fetched"),
         "article_subject_type": s.get("article_subject_type", "unclear"),
         "article_relevance_groups_matched": s.get("article_relevance_groups_matched", []),
+        "article_relevance_groups_required": s.get("article_relevance_groups_required", []),
+        "semantic_evidence_score": s.get("semantic_evidence_score", 0),
+        "ai_relevance": s.get("ai_relevance"),
+        "ai_confidence": s.get("ai_confidence"),
+        "source_quality": s.get("source_quality", "unassessed"),
         "article_relevance_method": s.get("article_relevance_method", "unknown"),
         "article_relevance_reason": s.get("article_relevance_reason", ""),
         "article_relevance_evidence_quote": s.get("article_relevance_evidence_quote", ""),
@@ -1286,7 +1323,7 @@ def write_reports(report):
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     lines = [
-        "# Eryxion Weekly Content Research — v3.4", "",
+        "# Eryxion Weekly Content Research — v3.6", "",
         f"- Generated: {report.get('generated_at', 'unknown')}",
         f"- Status: {report.get('status', 'unknown')}",
         f"- Research window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
@@ -1374,7 +1411,7 @@ def main():
     sources = collect_sources()
     report = analyse(sources)
     write_reports(report)
-    print(f"CONTENT RESEARCH V3.4: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
+    print(f"CONTENT RESEARCH V3.6: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
 
 if __name__ == "__main__":
     main()
