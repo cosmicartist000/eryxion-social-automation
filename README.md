@@ -107,11 +107,11 @@ The analyst reviews available metrics, campaign metadata and the content queue. 
 
 This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
 
-## 10. AI content research agent (v3.2)
+## 10. AI content research agent (v3.3)
 
 The content intelligence workflow runs `generator/content_research.py` to discover public articles relevant to Eryxion's Indian small-business audience and services.
 
-Version 3.2 strengthens article-level verification:
+Version 3.3 strengthens article-level verification and research quality:
 - Resolves modern opaque Google News RSS article IDs through Google's signature-plus-batched-RPC flow; ordinary HTTP redirects and base64 decoding are not treated as reliable resolvers.
 - Supports an optional GOOGLE_NEWS_SOCS_COOKIE Actions secret override for environments where Google's consent response changes.
 - Fetches the resolved publisher article URL, never the Google News wrapper or publisher homepage as a substitute article.
@@ -119,13 +119,17 @@ Version 3.2 strengthens article-level verification:
 - Requires the resolved page title to match the RSS-discovered article title and requires substantive article-body text before marking a source as verified.
 - Keeps unverified sources as RSS-discovery evidence only; they cannot support a content opportunity.
 - Runs offline unit tests for URL extraction, batched RPC parsing and homepage rejection before the research job.
-- Requires at least two distinct verified article URLs from at least two independent publisher domains, with India-relevant evidence, before an opportunity can pass.
+- Scores the fetched article body against its research theme and excludes low-relevance articles before synthesis.
+- Detects known aggregators and syndication surfaces, normalizes publisher domains, and prevents mirrors or duplicate copies from counting as independent evidence.
+- Derives India relevance from article content rather than assuming a `.in` domain proves India relevance.
+- Requires at least two relevant, verified India-relevant articles from distinct canonical publisher domains that corroborate the same specific topic before an opportunity can pass.
+- Requires independent corroboration for market observations; single-source observations are omitted rather than presented as market trends.
 - Deduplicates opportunities and limits the report to a maximum of five supported opportunities; zero is valid when evidence is insufficient.
 
 It creates:
 - `reports/content_research.md` — readable research brief with evidence notes and source register.
 - `reports/content_research.json` — structured source and opportunity data.
 
-Important limitations: Google News RSS is a discovery feed, not a representative market survey. Public-page extraction is best-effort and does not bypass paywalls or access controls. Article-title matching, keyword relevance, geographic classification and publisher tiers are heuristics, not independent fact-checking. Evidence confidence is not a prediction of post performance. Review each linked source before using an idea.
+Important limitations: Google News RSS is a discovery feed, not a representative market survey. Public-page extraction is best-effort and does not bypass paywalls or access controls. Article-title matching, article relevance, syndication detection, geographic classification and publisher tiers are heuristics, not independent fact-checking. Evidence confidence is not a prediction of post performance. Review each linked source before using an idea.
 
 This remains a research-only workflow. It does not change topics.json, the publishing queue, captions, images, approval states, schedules or Meta publishing. Eryxion's publishing cadence remains exactly three posts per week; research opportunities are suggestions, not extra posts. A human must review and approve ideas before they are used.
