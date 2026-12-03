@@ -1,9 +1,9 @@
-# Eryxion Weekly Content Research — v3.1
+# Eryxion Weekly Content Research — v3.2
 
-- Generated: 2026-12-02T19:20:02.784615+00:00
+- Generated: 2026-12-03T04:50:29.681159+00:00
 - Status: cloudflare_workers_ai
 - Research window: last 45 days
-- Relevant public sources retained: 6
+- Relevant public sources retained: 7
 
 > Research proposals only. Nothing is added to the publishing queue or published automatically.
 
@@ -11,72 +11,73 @@
 
 ## Market observations
 
-- Indian small businesses are adopting digital technologies to improve their operations and customer acquisition. (Evidence scope: published_discussion; sources: S1)
-- Indian small businesses are adopting digital technologies to improve their operations and customer acquisition. (Evidence scope: published_discussion; sources: S2)
-- Small businesses in India face challenges in adopting automation technologies due to lack of awareness and resources. (Evidence scope: published_discussion; sources: S4)
-- Local service businesses in India can benefit from having a strong web presence and trust to attract more customers. (Evidence scope: published_discussion; sources: S6)
+- Indian small businesses are adopting digital marketing and AI automation to improve customer acquisition and workflow efficiency. (Evidence scope: published_discussion; sources: S1)
+- Indian small businesses are adopting digital marketing and AI automation to improve customer acquisition and workflow efficiency. (Evidence scope: published_discussion; sources: S2)
+- Grab is helping Singapore small businesses tackle automation barriers. (Evidence scope: published_discussion; sources: S4)
+- Salesforce and AWS have unveiled new AI tools to streamline workflows and boost productivity. (Evidence scope: published_discussion; sources: S5)
+- Naar is taking Indian homegrown brands global through video-led social commerce. (Evidence scope: published_discussion; sources: S6)
+- Dailyhunt has listed top 10 website builders for small businesses. (Evidence scope: published_discussion; sources: S7)
 
 ## Proposed content opportunities
 
-### 1. Digital adoption and customer acquisition for Indian small businesses
-- Audience segment: Indian small-business owners, founders, and local service businesses
-- Audience problem: Limited awareness and resources for digital adoption and customer acquisition
-- Problem basis: reasonable_hypothesis
-- Content angle: Practical AI and workflow automation for SMEs
-- Suggested format: blog_post
-- Funnel stage: awareness
-- Eryxion service alignment: digital marketing
-- Suggested CTA: Learn more about our digital marketing services
-- Evidence confidence: low (sources: 1; independent domains: 1)
-- Evidence basis: Based on public article excerpts
-- Geographic relevance: india
-- Why it matters: Increased digital adoption and customer acquisition can lead to improved business outcomes for Indian small businesses.
-- Sources: S2
-
 ## Source register
 
-- **S1 — India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026 - Indian Startup Times** (Indian Startup Times, 2026-10-28T07:00:00+00:00)
+- **S1 — India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026 - Indian Startup Times** (Indian Startup Times, 2026-11-14T12:59:25+00:00)
   - Publisher tier: unassessed (heuristic)
   - Relevance score: 34/100; query: small_business_india
-  - Evidence access: public_page_excerpt
+  - Evidence access: rss_snippet_only
+  - Article verification: Resolved publisher URL is a homepage or section landing page.
   - Publisher link: https://www.indianstartuptimes.com
-  - Article link: https://www.indianstartuptimes.com/
-  - Evidence excerpt: The partnership will integrate ROTORIS across Hudle’s app booking journey and launch the ‘Make Time for Play’ campaign, encouraging people to make recreational sport part of their everyday routines. Hudle, a sports community and venue-booking platform, has partnered with design-led watch brand ROTORIS, naming it the platform’s Official Timekeeper. Announced on December 2, 2026, the… The Indian nuclear technology startup will use the funding to establish an experimental testing facility and recruit scientists and engineers as it advances its Generation… The Bengaluru-based startup will use the fresh capital to strengthen AI-led product development, expand its financial advisory team and increase awareness of personalised financial planning… Morsa, an AI-powered operations platform for manufacturing plants, has raised $1.5 million (approximately Rs 14 crore) in a pre-seed funding round led by Silicon Valley-based… Welcome to IndianStartupTimes, your insight into the dynamic and enterprising world of Indian Startups. IndianStartupTimes is a new-age, high-powered platform for latest news, insights, and stories from the constantly evolving landscape of the Indian Startups. Our mission i
+  - Article link: https://news.google.com/rss/articles/CBMirgFBVV95cUxOZFpJcm5WazItYW9FeHNPV09xLWY5RXRFVDBWdm9XcDI0c3pHdDBaZ182anlIcGZzNnM4clpPWHhOQUxCTWgwYVAxd3lfRWtkX0ZVeUp3NzZJQVk3TmpVOWpXenNiaEtrYUtrdzZVZ192NmdLR2FJWFRMcl94b0ptQW9xbWZzYUptZ0U5cThuT3BkeC1rUlM3TlhhOTJVZFpRaFRjOHpwQkhsTkZwaWc?oc=5
+  - Evidence excerpt: India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026 Indian Startup Times
 - **S2 — Small businesses, bigger markets: How NI-MSME is helping India’s MSMEs go digital - ET Edge Insights** (ET Edge Insights, 2026-10-22T07:00:00+00:00)
   - Publisher tier: unassessed (heuristic)
   - Relevance score: 85/100; query: small_business_india
-  - Evidence access: public_page_excerpt
+  - Evidence access: rss_snippet_only
+  - Article verification: Resolved publisher URL is a homepage or section landing page.
   - Publisher link: https://etedge-insights.com
-  - Article link: https://etedge-insights.com/
-  - Evidence excerpt: As artificial intelligence and data centres increase India’s electricity requirements, the government is turning its attention to nuclear power, clean As artificial intelligence and data centres increase India’s electricity requirements, the government is turning its attention to nuclear power, clean A crisis may arrive without warning. An organisation’s ability to withstand it, however, is rarely accidental. In a conversation with ET Edge Insights, Suresh Narayanan, former Chairman and Managing Director Gautam Singhania on reshaping Raymond, strengthening professional leadership and pursuing growth across businesses, with shareholder value at the core All Access + Weekly News Letter. Both the print magazine and full digital access. Michael Nelson, President and CEO of Amway, shares how the company’s global strategy is evolving, reflects on its growth in India, and explains its focus on health, well-being Gautam Singhania on reshaping Raymond, strengthening professional leadership and pursuing growth across businesses, with shareholder value at the core A crisis may arrive without warning. An organisation’s ability to withstand it, however, is rarely accidental. In a conversation w
+  - Article link: https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbGJlX1hudDk1anI1WUE3N1dBQXRjdG4tNnZxR01MbmFzLWNDaVNteGFuck1SajFRejR4XzhoWFY2ek9ReENFamJtNExiRVZ4b2Z5VjczZUxqbXlmS2o3LTVxZEFxc0xiTkd1bWRLaXlRN21fTFo0ejhsdUtGNEdfaG83eHFtYjlIcmF5LWxzV2hOR2VZRFZKM2tSNGxUdHBjRkpsaTA2STE4akZ1T0dGY055WVhuUWx6ZTQyYWdDLU5LMVNQYzJFcUN5eXJMaDBG?oc=5
+  - Evidence excerpt: Small businesses, bigger markets: How NI-MSME is helping India’s MSMEs go digital ET Edge Insights
 - **S3 — Finance Automation for SMEs: Moss’s Journey - Startuprad.io** (Startuprad.io, 2026-11-20T08:00:00+00:00)
   - Publisher tier: unassessed (heuristic)
   - Relevance score: 34/100; query: business_automation
-  - Evidence access: public_page_excerpt
+  - Evidence access: rss_snippet_only
+  - Article verification: Resolved publisher URL is a homepage or section landing page.
   - Publisher link: https://www.startuprad.io
-  - Article link: https://www.startuprad.io/
-  - Evidence excerpt: Startuprad.io — Where professionals get the signal. The high-authority media and access platform into the European startup ecosystem (focus on Germany, Austria, Switzerland). We connect selected partners with founders, operators, and investors — through trusted editorial, distribution at scale, and category-defining conversations. Startuprad.io is where decision-makers tune in to understand what’s next in startups, venture capital, and innovation across Europe, with an editorial focus on Germany, Austria and Switzerland (DACH). About 90% of our listening comes from Europe, including the UK (first-party and platform analytics, FY 2025). We don’t cover noise. We curate signal — through conversations with the people building and funding Europe’s next generation of companies. Partners work with us to earn credibility, reach founders, and reach Europe’s innovation economy. A current conversation with founders and operators shaping Europe’s startup ecosystem, with a focus on DACH. Germany, Austria, and Switzerland are Europe’s industrial and entrepreneurial backbone.
+  - Article link: https://news.google.com/rss/articles/CBMipAFBVV95cUxOdHladEc0M0dqSUU1WlNxNHpTS3pLMHVqN01xS2xldjRsWjgtUnlvcjJPei1IQ3Y2NEI0ZW9aZFl5Qy1hcFNwejNOaDZIRjE2RktvU2wxNDEzRVBvbjE5SjZib3BxMWc5Wlc0OXFFQ3c4OFVWRnl2UWx2bjNJSXhaVmZoQm5DQ3pvZzdBQVpjaTB3X01BQm1SZ1U4UDVjT0NmaVBfcw?oc=5
+  - Evidence excerpt: Finance Automation for SMEs: Moss’s Journey Startuprad.io
 - **S4 — Grab helps Singapore small businesses tackle automation barriers - Singapore Business Review** (Singapore Business Review, 2026-11-30T02:24:24+00:00)
   - Publisher tier: unassessed (heuristic)
   - Relevance score: 51/100; query: business_automation
-  - Evidence access: public_page_excerpt
+  - Evidence access: rss_snippet_only
+  - Article verification: Resolved publisher URL is a homepage or section landing page.
   - Publisher link: https://sbr.com.sg
-  - Article link: https://sbr.com.sg/
-  - Evidence excerpt: Singapore Business Review - The Latest News, Headlines, Insight, Commentary and Analysis. Singapore Business Review covers all business news in Singapore
+  - Article link: https://news.google.com/rss/articles/CBMiowFBVV95cUxPcExGbWZGWEgwMTNsOGVET2M2SnVyWXRMa3pSd09zYl9HTGpoS18tWnBCcVdicTljaEhpT0psU0pDcnVDQWVVU3Uyc055S2pmZWZsVkl2cTJvMUdzcG92OE9KcGdrb1VBZlV3Mm93Mmo2eEdiTjVYSWNxdl9CUnh3MENvSjFfeUh2ZmxMZ2tjY2VJcHZoLWo4RVI0eC1ESmcxMTU4?oc=5
+  - Evidence excerpt: Grab helps Singapore small businesses tackle automation barriers Singapore Business Review
 - **S5 — Salesforce and AWS Unveil New AI Tools to Streamline Workflows and Boost Productivity - Small Business Trends** (Small Business Trends, 2026-11-30T19:17:58+00:00)
   - Publisher tier: unassessed (heuristic)
   - Relevance score: 51/100; query: business_automation
-  - Evidence access: public_page_excerpt
+  - Evidence access: rss_snippet_only
+  - Article verification: Resolved publisher URL is a homepage or section landing page.
   - Publisher link: https://smallbiztrends.com
-  - Article link: https://smallbiztrends.com/
-  - Evidence excerpt: OpenAI Expands Proactive ChatGPT Dots to Plus Users Worldwide Anthropic Releases Haiku 5.5, 75% Cheaper to Run Than Predecessor Cyber Monday Sets Spending Record as Electronics Discounts Hit 32% PayPal and Venmo Pledge $3.5 Million to Boost Giving Tuesday Donations Salesforce Unveils New AI Agents to Transform Nonprofit Fundraising Efforts Visa Strengthens Fraud Prevention With BioCatch Acquisition OpenAI brings cyber defense models to AWS Bedrock in expanded partnership Anthropic commits $100 million to train 10,000 AI deployment engineers
+  - Article link: https://news.google.com/rss/articles/CBMiswFBVV95cUxPTERmdGlQRnBXSzZpQmlyenBuM0RweUZ3MkRNcFgzUmNuUkdhTExmSFprUUI2RWo1dXYtNWxGbVVIRXRmcnpQcU5fekRjM0Q4Qk5tb0dITzZzTG44dVdGZFJsYmVuVnRiNGU4MUhuOGxMdEFWUlJPdmpxWWxwT3BSWmxmckZMcGZlY0RDTVZULUxNTVFCTE5qQk9pX2g0VTVDQlRkMjJMMGpycDNVY24ySHlONA?oc=5
+  - Evidence excerpt: Salesforce and AWS Unveil New AI Tools to Streamline Workflows and Boost Productivity Small Business Trends
 - **S6 — Naar Takes Indian Homegrown Brands Global Through Video-Led Social Commerce - Indian Startup Times** (Indian Startup Times, 2026-12-02T12:48:29+00:00)
   - Publisher tier: unassessed (heuristic)
   - Relevance score: 34/100; query: local_business_presence
-  - Evidence access: public_page_excerpt
+  - Evidence access: rss_snippet_only
+  - Article verification: Resolved publisher URL is a homepage or section landing page.
   - Publisher link: https://www.indianstartuptimes.com
-  - Article link: https://www.indianstartuptimes.com/
-  - Evidence excerpt: The partnership will integrate ROTORIS across Hudle’s app booking journey and launch the ‘Make Time for Play’ campaign, encouraging people to make recreational sport part of their everyday routines. Hudle, a sports community and venue-booking platform, has partnered with design-led watch brand ROTORIS, naming it the platform’s Official Timekeeper. Announced on December 2, 2026, the… The Indian nuclear technology startup will use the funding to establish an experimental testing facility and recruit scientists and engineers as it advances its Generation… The Bengaluru-based startup will use the fresh capital to strengthen AI-led product development, expand its financial advisory team and increase awareness of personalised financial planning… Morsa, an AI-powered operations platform for manufacturing plants, has raised $1.5 million (approximately Rs 14 crore) in a pre-seed funding round led by Silicon Valley-based… Welcome to IndianStartupTimes, your insight into the dynamic and enterprising world of Indian Startups. IndianStartupTimes is a new-age, high-powered platform for latest news, insights, and stories from the constantly evolving landscape of the Indian Startups. Our mission i
+  - Article link: https://news.google.com/rss/articles/CBMitwFBVV95cUxNWEFlRHBnVWNwTGFZVWZUd01lS0ZWSldZOGpWal90RjRzTmU3c2tXR1M3SEhvOEoycHZHdm85Y1pLNHhqQXZ2OHBaM1BKTnFBaFJKYXhha1c4UzJZdmFyOW9iVzVWM1FMVXd1UUx3alRTWUdUcm1WVzJiWmJnQmZJNTgxdjBqRzR6blBPc2hBTFRkVndQV0l2UU9SWHpZYy0xa1NTVW85NktWM1padTE3MXlyOEoyRGc?oc=5
+  - Evidence excerpt: Naar Takes Indian Homegrown Brands Global Through Video-Led Social Commerce Indian Startup Times
+- **S7 — Top 10 Website Builders for Small Businesses - Dailyhunt** (Dailyhunt, 2026-12-02T20:58:38+00:00)
+  - Publisher tier: unassessed (heuristic)
+  - Relevance score: 34/100; query: local_business_presence
+  - Evidence access: rss_snippet_only
+  - Article verification: Resolved publisher URL is a homepage or section landing page.
+  - Publisher link: http://m.dailyhunt.in
+  - Article link: https://news.google.com/rss/articles/CBMi0wFBVV95cUxOWlZibWdZbnltQ1VQaXc0cDZoODhycERaMDFBUDRrbWxNR0kwNWszalNWUDMxaWVjM01Jd2NQTTMxdHRvTEtXM0RfY0tta3pmckt3V05NcGQxR285OEphQ0V6TmRZNzU4VFNGVElsRXg4Z01uTmNQdDZBQTM3OXRST01FWF9mSV9hUjV1a3FqRks5eWNHc2JpQVpNcDZLT01NR0NPYjNidWVCYm9uTUVUcllMQmdtRlNHYjBxQU10azJVZnV4bGt4c2ZSRjJGbTZLUldJ?oc=5
+  - Evidence excerpt: Top 10 Website Builders for Small Businesses Dailyhunt
 
 ## Limitations
 
