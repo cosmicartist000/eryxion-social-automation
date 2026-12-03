@@ -551,6 +551,8 @@ def validate_ai_article_classification(source, assessment):
 
 def classify_sources_with_ai(sources):
     """Classify verified article meaning before synthesis; reject unsupported model judgments."""
+    if not sources:
+        return {}, "not_run_no_verified_articles"
     account = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
     token = os.environ.get("CLOUDFLARE_API_TOKEN")
     if not account or not token:
@@ -650,6 +652,7 @@ def collect_sources():
     query_diagnostics = []
     raw_feed_items = 0
     recent_feed_items = 0
+    all_recent_links = set()
     stale_feed_items = 0
     malformed_feed_items = 0
 
@@ -699,6 +702,7 @@ def collect_sources():
                         continue
                     recent_count += 1
                     recent_feed_items += 1
+                    all_recent_links.add(link)
 
                     # Discovery relevance is a ranking signal, never a hard exclusion.
                     # The article-level verifier and semantic classifier make the actual
@@ -878,11 +882,9 @@ def collect_sources():
         "recent_feed_items": recent_feed_items,
         "stale_feed_items": stale_feed_items,
         "malformed_feed_items": malformed_feed_items,
-        "candidate_count": len({item["url"] for item in selected_by_url.values()}),
+        "candidate_count": len(all_recent_links),
         "selected_count": len(items),
-        "prefilter_discarded_count": max(
-            0, len({item["url"] for item in selected_by_url.values()}) - len(items)
-        ),
+        "prefilter_discarded_count": max(0, len(all_recent_links) - len(items)),
         "retained_count": len(retained),
         "filter_counts": dict(filter_counts),
         "rejected_sources": rejected,
