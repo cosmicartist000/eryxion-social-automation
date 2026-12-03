@@ -604,13 +604,16 @@ def classify_sources_with_ai(sources):
                 "If the article is ambiguous or only tangentially related, return uncertain or not_relevant.",
                 "Confidence is a relevance judgment, not publisher credibility or truth verification."
             ],
-            "articles": batch.map(s => ({
-                source_id: s.source_id,
-                research_theme_id: s.query_id,
-                research_theme: s.research_theme,
-                title: s.article_title || s.title,
-                article_body: (s.article_excerpt || "").slice(0, 2200),
-            })),
+            "articles": [
+                {
+                    "source_id": s.get("source_id"),
+                    "research_theme_id": s.get("query_id"),
+                    "research_theme": s.get("research_theme"),
+                    "title": s.get("article_title") or s.get("title"),
+                    "article_body": (s.get("article_excerpt") or "")[:2200],
+                }
+                for s in batch
+            ],
         };
         try:
             response = requests.post(
