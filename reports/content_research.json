@@ -1,38 +1,90 @@
 {
-  "generated_at": "2026-12-03T05:07:44.533765+00:00",
+  "generated_at": "2026-12-03T05:14:03.445858+00:00",
   "status": "cloudflare_workers_ai",
   "model": "@cf/meta/llama-3.1-8b-instruct",
   "research_window_days": 45,
-  "source_count": 6,
+  "source_count": 7,
   "sources": [
     {
       "source_id": "S1",
       "query_id": "small_business_india",
       "research_theme": "Small-business digital adoption and customer acquisition",
-      "title": "The Next AI Revolution May Come From Small Businesses, Not Just Tech Giants: Groww’s Harsh Jain - BW Disrupt",
-      "publisher": "BW Disrupt",
-      "publisher_url": "https://www.bwdisrupt.com",
+      "title": "India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026 - Indian Startup Times",
+      "publisher": "Indian Startup Times",
+      "publisher_url": "https://www.indianstartuptimes.com",
       "publisher_tier": "unassessed",
-      "published_at": "2026-11-30T04:50:01+00:00",
-      "url": "https://www.bwdisrupt.com/article/the-next-ai-revolution-may-come-from-small-businesses-not-just-tech-giants-groww-s-harsh-jain-635776",
-      "snippet": "The Next AI Revolution May Come From Small Businesses, Not Just Tech Giants: Groww’s Harsh Jain BW Disrupt",
+      "published_at": "2026-11-14T12:59:25+00:00",
+      "url": "https://www.indianstartuptimes.com/awards/indias-top-100-consumer-tech-marketing-trailblazers-edition-2026-2/",
+      "snippet": "India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026 Indian Startup Times",
       "relevance_score": 34,
-      "domain": "bwdisrupt.com",
+      "domain": "indianstartuptimes.com",
       "evidence_type": "verified_public_article",
-      "google_news_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdHpTSnlqZ0J1dWRia0xNWEdobnJKMXdrRnI3aFNGMl9DMm1scU44LVR3UVRtQ0NHQVhsR3JsNUdveGstNWl0T2J1eFprbHlPZi1CQ3c4bFlEbVZ1bzY1TjlaTy1SNER3VVJ0Y2RKVzlzM3g0aGpJTURzX3FkSmhNZ3dfSnMwTUs4WWFDWFBOSHBjbDN6YXBMeGcwZV9jY2JZSmNZUnpfeHNUT1ZmWFEweWdxQ2twYzFYTWE3c1AyS3lPcXBseE53Y1ZHY2E3bmc?oc=5",
-      "resolved_article_url": "https://www.bwdisrupt.com/article/the-next-ai-revolution-may-come-from-small-businesses-not-just-tech-giants-groww-s-harsh-jain-635776",
+      "google_news_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZFpJcm5WazItYW9FeHNPV09xLWY5RXRFVDBWdm9XcDI0c3pHdDBaZ182anlIcGZzNnM4clpPWHhOQUxCTWgwYVAxd3lfRWtkX0ZVeUp3NzZJQVk3TmpVOWpXenNiaEtrYUtrdzZVZ192NmdLR2FJWFRMcl94b0ptQW9xbWZzYUptZ0U5cThuT3BkeC1rUlM3TlhhOTJVZFpRaFRjOHpwQkhsTkZwaWc?oc=5",
+      "resolved_article_url": "https://www.indianstartuptimes.com/awards/indias-top-100-consumer-tech-marketing-trailblazers-edition-2026-2/",
       "verified_article": true,
       "verification_status": "verified_title_body_and_article_url",
-      "resolved_url": "https://www.bwdisrupt.com/article/the-next-ai-revolution-may-come-from-small-businesses-not-just-tech-giants-groww-s-harsh-jain-635776",
-      "article_title": "The Next AI Revolution May Come From Small Businesses, Not Just Tech Giants: Groww’s Harsh Jain - BW Disrupt",
+      "resolved_url": "https://www.indianstartuptimes.com/awards/indias-top-100-consumer-tech-marketing-trailblazers-edition-2026-2/",
+      "article_title": "India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026 - Indian Startup Times",
       "article_title_match_score": 1.0,
-      "article_description": "",
-      "article_excerpt": "Artificial intelligence is making technology more accessible, creating opportunities for businesses of all sizes to build products and adopt capabilities that were once largely limited to large organisations. As this shift gathers pace, the demand for software could also expand, rather than diminish. Illustrating how AI is changing the technology landscape, Jain shared the example of a neighbourhood laundromat that had built its own app using AI and was using a WhatsApp-based AI chatbot to manage customer orders. He said smaller merchants were increasingly adopting sophisticated tools, including customer relationship management systems and voice agents, which were traditionally associated with larger companies. According to Jain, this adoption is still at an early stage. Over the next decade, individuals and businesses of different sizes could have access to technology capabilities that were previously available only to large organisations. As more people look to build businesses and develop their own products, the volume of software being created could increase significantly. Addressing concerns about the future of engineering jobs, he said that while AI would help teams build more with fewer resources, the growing demand for software could create more opportunities for engineers in the long run. Jain also highlighted how AI was improving productivity within teams, allowing them to experiment faster and test more ideas. A team of six to ten people, he said, could potentially run up to three times as many experiments. However, he cautioned that building successful products involves much more than writing code. Understanding customers, spending time with them and identifying problems they may not articulate directly remain critical. Products often fail because businesses identify the wrong problem, rather than because they cannot build the technology. The conversation also explored how the three companies identified opportunities in markets where established players were already present. Chari said PhonePe's early conviction came from recognising that digital wallets were not addressing the fundamental problem of enabling people to make payments directly from their bank accounts. While wallets and prepaid instruments offered an alternative, cards were not accessible to everyone, and net banking was not convenient for everyday transactions. PhonePe saw an opportunity to make payments directly from the source of a customer's funds. Chari also spoke about the importance of maintaining organisational agility as companies grow. He said businesses should avoid reacting to every new entrant or market development, adding that entering a category later is not necessarily a disadvantage. At PhonePe, the approach has included creating cross-functional teams or pods around new opportunities, allowing them to operate like startups within the larger organisation. For Aatrey, Meesho's opportunity came from addressing the gap in online commerce for consumers in smaller towns and lower-income groups. When the company started in 2015, online shopping was not yet common among these audiences. Its ambition was to make commerce affordable and accessible to a billion people. He said the company's mission had remained consistent even as its business formats and products evolved, moving across hyperlocal commerce, social commerce and the marketplace model. Aatrey emphasised that businesses need to keep changing as customer needs, technology and platforms evolve. While the format and product may change, staying connected to the underlying customer problem is essential to delivering on the original mission. He also highlighted the significant opportunities that remain in serving India's underserved markets. These were among the key perspectives shared by Groww co-founder and COO Harsh Jain, PhonePe co-founder Rahul Chari and Meesho co-founder Vidit Aatrey during a panel discussion at Groww Next ’26. Scindia House, 74-75, Atul Grove Road, Janpath, Connaught Place, New Delhi, Delhi 110001",
+      "article_description": "As the festive season brings renewed optimism, fresh aspirations, and new possibilities, India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026",
+      "article_excerpt": "India’s consumer technology landscape is witnessing remarkable transformation, driven by brands that continue to push boundaries in innovation, accessibility, and consumer experience. At the heart of this evolution are marketing leaders who understand that building a successful technology brand goes beyond introducing new products; it is about creating meaningful connections, anticipating changing consumer expectations, and turning innovation into everyday experiences. Through thoughtful strategies, creative storytelling, and a deep understanding of evolving markets, these leaders are shaping how consumers discover, experience, and engage with technology. As the festive season brings renewed optimism, fresh aspirations, and new possibilities, India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026 celebrates the visionaries behind this progress, recognising their contributions to brand building, consumer engagement, and the future of India’s consumer technology ecosystem. Varun Puri – Brand Marketing Lead, iPhone + iPad | Apple: In a technology-driven marketplace, successful brand marketing lies in connecting product innovation with the aspirations and everyday experiences of consumers. At Apple, Varun Puri brings this perspective to his role as Brand Marketing Lead for iPhone and iPad, working at the intersection of technology, design, and consumer engagement. His professional journey, which includes experience with globally recognised brands such as Nike, PUMA, and The Coca-Cola Company, offers a diverse foundation in brand building and integrated marketing. Effective storytelling plays a vital role in translating product capabilities into meaningful consumer value, helping brands establish a distinctive place in people’s lives. In the dynamic consumer technology landscape, this balance of strategic communication, brand consistency, and consumer underst Archi Gogoi – Head of Brand, Marketing & Growth | Ai+ Smartphone: As emerging technology brands seek to establish their place in India’s competitive mobile market, the ability to unite brand building, marketing, and growth becomes increasingly important. At Ai+ Smartphone, Archi Gogoi leads across these interconnected functions, bringing together the strategic dimensions of brand positioning, consumer engagement, and market development. Establishing a distinctive identity in a crowded category requires more than product visibility; it calls for a clear understanding of consumer expectations and communication that articulates a brand’s value proposition with relevance. The growing influence of digital discovery and online consumer communities has further emphasised the importance of building recognition through consistent messaging and engaging brand experiences. By bringing brand strateg Abhishek Prasad – Senior Marketing Lead, Google Pixel (Brand, Growth & Retail) | Google: Bringing a technology product into consumers’ everyday lives requires a marketing approach that connects innovation with usability, discovery, and trust. At Google, Abhishek Prasad leads marketing across brand, growth, and retail for Google Pixel, working across dimensions that influence how consumers discover and experience the product. The role brings together brand building, audience engagement, and retail visibility, ensuring that communication extends beyond awareness to support meaningful consumer consideration. In the premium smartphone category, where product differentiation increasingly depends on the integration of hardware, software, and intelligent features, marketing must articulate a clear and compelling value proposition. Connecting these capabilities with consumer needs calls for cons Abhishek Ranjan – Head of Marketing, HMD India & APAC | HMD: Marketing across diverse markets requires a nuanced understanding of consumer behaviour, regional preferences, and the changing relationship people have with technology. As Head of Marketing for HMD across India and APAC, Abhishek Ranjan operates at the intersection of regional brand strategy, consumer engagement, and product communication. Working across markets with distinct cultural and commercial dynamics calls for marketing narratives that maintain brand consistency while remaining relevant to local audiences. In the mobile technology category, where consumers increasingly consider reliability, design, functionality, and value, communicating a product’s relevance to everyday life is essential. This requires aligning brand m",
       "article_access": "verified_article_text",
       "geographic_scope": "india"
     },
     {
       "source_id": "S2",
+      "query_id": "small_business_india",
+      "research_theme": "Small-business digital adoption and customer acquisition",
+      "title": "Small businesses, bigger markets: How NI-MSME is helping India’s MSMEs go digital - ET Edge Insights",
+      "publisher": "ET Edge Insights",
+      "publisher_url": "https://etedge-insights.com",
+      "publisher_tier": "unassessed",
+      "published_at": "2026-10-22T07:00:00+00:00",
+      "url": "https://etedge-insights.com/featured-insights/economies/small-businesses-bigger-markets-how-ni-msme-is-helping-indias-msmes-go-digital/",
+      "snippet": "Small businesses, bigger markets: How NI-MSME is helping India’s MSMEs go digital ET Edge Insights",
+      "relevance_score": 85,
+      "domain": "etedge-insights.com",
+      "evidence_type": "verified_public_article",
+      "google_news_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbGJlX1hudDk1anI1WUE3N1dBQXRjdG4tNnZxR01MbmFzLWNDaVNteGFuck1SajFRejR4XzhoWFY2ek9ReENFamJtNExiRVZ4b2Z5VjczZUxqbXlmS2o3LTVxZEFxc0xiTkd1bWRLaXlRN21fTFo0ejhsdUtGNEdfaG83eHFtYjlIcmF5LWxzV2hOR2VZRFZKM2tSNGxUdHBjRkpsaTA2STE4akZ1T0dGY055WVhuUWx6ZTQyYWdDLU5LMVNQYzJFcUN5eXJMaDBG?oc=5",
+      "resolved_article_url": "https://etedge-insights.com/featured-insights/economies/small-businesses-bigger-markets-how-ni-msme-is-helping-indias-msmes-go-digital/",
+      "verified_article": true,
+      "verification_status": "verified_title_body_and_article_url",
+      "resolved_url": "https://etedge-insights.com/industry/msme/small-businesses-bigger-markets-how-ni-msme-is-helping-indias-msmes-go-digital/",
+      "article_title": "How NI-MSME Is Helping India’s MSMEs Go Digital",
+      "article_title_match_score": 0.455,
+      "article_description": "NI-MSME is helping small businesses adopt digital tools, strengthen market access and improve competitiveness through training and handholding.",
+      "article_excerpt": "India’s micro, small, and medium enterprises (MSMEs) are increasingly being encouraged to adopt digital tools to strengthen their market presence, improve business capabilities, and reach customers beyond traditional networks. The National Institute for Micro, Small and Medium Enterprises (NI-MSME), an autonomous institution under the Ministry of MSME, is supporting this shift through training and hand-holding programs focused on digital branding, marketing, and market access. Its initiatives highlight how digital adoption can help smaller enterprises build visibility and pursue new growth opportunities. According to the Economic Survey 2025-26, MSMEs contribute around 31.1% of India’s GDP, 35.4% of manufacturing output and 48.58% of exports. As of October 6, registrations on the Udyam Registration and Udyam Assist Platform had reached approximately 9.78 crore, representing around 43.28 crore employment opportunities. The scale of the sector makes improving competitiveness a significant priority. Beyond access to finance, smaller enterprises need capabilities in digital marketing, e-commerce, technology-enabled manufacturing, intellectual property protection, green energy and sustainability to compete in expanding markets. Amarchintha Handloom Weavers Producer Company Ltd., based in Wanaparthy, Telangana, illustrates how digital adoption can support business growth. Led by Mahankali Chandra Sekhar, the enterprise strengthened its marketing capabilities through a training program at NI-MSME during 2024-25. The five-day program was supported by NABARD and followed by a year of hand-holding focused on digital branding and market outreach. The company subsequently used platforms including Instagram, WhatsApp Business and Google Business Profile to improve its visibility and connect with potential customers. According to the Ministry of MSME’s account, the enterprise secured an order worth ₹16 lakh through Google and reported an annual turnover of ₹2.8 crore. The case highlights the potential of digital platforms to help traditional handloom enterprises reach buyers beyond their immediate geographies. However, converting online visibility into sustained growth also requires the capacity to manage orders, maintain product quality and fulfill customer requirements. A similar outcome was reported by Sunkishala Swarupa, an entrepreneur from Shayampet, Telangana, who runs a millet-based food business. Through a NABARD-supported initiative implemented by NI-MSME, she received five days of training in digital branding and marketing, followed by one year of hand-holding support. The business began using Instagram, Google My Business, and Canva to promote its products and strengthen its digital presence. According to the ministry’s account, monthly turnover increased tenfold, from ₹20,000 to ₹2 lakh. The enterprise also created employment opportunities for local women. The example demonstrates how digital marketing can help small, locally rooted businesses reach new customers and expand sales. It also underlines the role of practical training and continued support in helping entrepreneurs apply digital tools to their operations. NI-MSME’s activities extend beyond individual digital marketing initiatives. According to the Ministry of MSME, the institute has conducted 550 international training programs involving 11,032 executives from 150 countries, alongside 17,672 domestic programs with 6,07,497 participants. Its work has also included 6,840 skill-development programs involving 2,10,062 young people, 27 MSME cluster-development projects and 962 research studies. In March 2026, the institute organized conferences and programmes addressing areas such as digital marketing, artificial intelligence (AI) automation, e-commerce, digitally enabled factories, and Industry 5.0. These initiatives reflect the growing importance of technologies such as AI, Industrial Internet of Things (IoT), and cloud computing in improving business processes and manufacturing capabilities. For MSMEs, the challenge is not simply to gain access to digital platforms, but to build the skills and systems needed to use them effectively. Training, mentoring and market connections can help bridge the gap between adopting technology and achieving measurable business outcomes. In the Union Budget 2026-27 earlier this year, Finance Minister Nirmala Sitharaman announced a ₹10,000 crore SME Growth Fund to support high-potential enterprises, along with an additional ₹2,0",
+      "article_access": "verified_article_text",
+      "geographic_scope": "india"
+    },
+    {
+      "source_id": "S3",
+      "query_id": "business_automation",
+      "research_theme": "Practical AI and workflow automation for SMEs",
+      "title": "Finance Automation for SMEs: Moss’s Journey - Startuprad.io",
+      "publisher": "Startuprad.io",
+      "publisher_url": "https://www.startuprad.io",
+      "publisher_tier": "unassessed",
+      "published_at": "2026-11-20T08:00:00+00:00",
+      "url": "https://www.startuprad.io/post/finance-automation-for-smes-how-moss-is-redefining-financial-operations",
+      "snippet": "Finance Automation for SMEs: Moss’s Journey Startuprad.io",
+      "relevance_score": 34,
+      "domain": "startuprad.io",
+      "evidence_type": "verified_public_article",
+      "google_news_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdHladEc0M0dqSUU1WlNxNHpTS3pLMHVqN01xS2xldjRsWjgtUnlvcjJPei1IQ3Y2NEI0ZW9aZFl5Qy1hcFNwejNOaDZIRjE2RktvU2wxNDEzRVBvbjE5SjZib3BxMWc5Wlc0OXFFQ3c4OFVWRnl2UWx2bjNJSXhaVmZoQm5DQ3pvZzdBQVpjaTB3X01BQm1SZ1U4UDVjT0NmaVBfcw?oc=5",
+      "resolved_article_url": "https://www.startuprad.io/post/finance-automation-for-smes-how-moss-is-redefining-financial-operations",
+      "verified_article": true,
+      "verification_status": "verified_title_body_and_article_url",
+      "resolved_url": "https://www.startuprad.io/post/finance-automation-for-smes-how-moss-is-redefining-financial-operations",
+      "article_title": "Finance Automation for SMEs: Moss’s Journey",
+      "article_title_match_score": 0.833,
+      "article_description": "Moss empowers SMEs to automate finance workflows and scale smarter. Discover AI-driven solutions transforming SME finance in Europe",
+      "article_excerpt": "Moss is redefining financial operations for SMEs by automating spend management, expense tracking, and corporate card administration. This founder interview explores how the Berlin-based fintech is replacing manual finance workflows with intelligent automation for growing European businesses. Moss is redefining financial operations for small and medium-sized enterprises by automating the expense management, invoice processing, and spend control workflows that traditionally consumed hours of manual effort. This in-depth interview covers how the Berlin-based fintech built a platform that replaces scattered spreadsheets and paper receipts with a unified system, and how they are scaling across European markets where SME financial infrastructure remains surprisingly analog. Moss automates financial operations for SMEs — expense management, invoice processing, and spend control — replacing manual workflows that consume 15-20 hours per month in typical small businesses. The platform integrates with existing accounting systems and banking infrastructure, reducing implementation friction that has killed previous automation attempts. The Berlin-based fintech has expanded across European markets by adapting to local regulatory and banking differences while maintaining a consistent product experience. The interview reveals the go-to-market strategy that achieved product-market fit in a segment with notoriously high churn. Moss empowers SMEs to automate finance workflows and scale smarter. Discover AI-driven solutions transforming SME finance in Europe This founder interview is part of our ongoing coverage of Scaleup Founder Interviews from Germany, Austria, and Switzerland . Moss empowers SMEs to automate finance workflows and scale smarter. Startuprad.io brings you independent coverage of the key developments shaping the startup and venture capital landscape across Germany, Austria, and Switzerland. Startuprad.io dives deep with Ante Spittler , co-founder and CEO of Moss , a Berlin-based fintech powerhouse revolutionizing financial operations for SMEs. This post explores Moss’s journey from startup to scaleup, the evolution of their intelligent finance stack, and the future of AI-powered finance in the DACH region. Perfect for founders, CFOs, and investors navigating Europe’s dynamic fintech landscape. Lessons from Scaling a Regulated Fintech in Europe Finance automation is transforming how SMEs handle budgets, approvals, and compliance. Manual workflows—spreadsheets, email approvals, and paper receipts—are being replaced with intelligent software like Moss. This shift promises not only efficiency but strategic insights to help businesses scale faster Moss provides a full-stack finance platform designed for SMEs in Europe. Its core offerings include:",
+      "article_access": "verified_article_text",
+      "geographic_scope": "international"
+    },
+    {
+      "source_id": "S4",
       "query_id": "business_automation",
       "research_theme": "Practical AI and workflow automation for SMEs",
       "title": "Grab helps Singapore small businesses tackle automation barriers - Singapore Business Review",
@@ -53,12 +105,12 @@
       "article_title": "Grab helps Singapore small businesses tackle automation barriers | Singapore Business Review",
       "article_title_match_score": 1.0,
       "article_description": "GrabAcademy and the Singapore University of Technology and Design launched an AI training programme for SMEs.",
-      "article_excerpt": "Singapore Business Review website works best with Javascript enabled. Please enable your javascript and reload the page. Participants will assess technology solutions and calculate projected investment returns. GrabAcademy and the Singapore University of Technology and Design (SUTD) have launched an artificial intelligence (AI) training programme for small and medium-sized enterprises (SMEs) in partnership with the Infocomm Media Development Authority (IMDA). The two-day programme aims to help business owners identify operational problems, select suitable AI tools, and develop implementation plans with projected returns on investment (ROI). SMEs account for 99% of all enterprises and employ nearly 70% of Singapore’s workforce, according to 2025 data from the Singapore Department of Statistics. Whilst many SME owners have experimented with consumer chatbots, applying AI to daily business operations remains a challenge. The programme is open to all SME leaders in Singapore and combines SUTD’s problem-solving methodology with practical AI applications developed by Grab. Participants will learn to identify areas where AI can improve productivity, establish performance targets, and train employees without technical backgrounds. They will also test and compare IMDA-approved AI solutions for workflow automation, predictive analytics, and customer engagement. Grab’s AI Centre of Excellence will share its experience applying AI across merchant operations, voice interfaces, and driver decision-making.",
+      "article_excerpt": "Participants will assess technology solutions and calculate projected investment returns. GrabAcademy and the Singapore University of Technology and Design (SUTD) have launched an artificial intelligence (AI) training programme for small and medium-sized enterprises (SMEs) in partnership with the Infocomm Media Development Authority (IMDA). The two-day programme aims to help business owners identify operational problems, select suitable AI tools, and develop implementation plans with projected returns on investment (ROI). SMEs account for 99% of all enterprises and employ nearly 70% of Singapore’s workforce, according to 2025 data from the Singapore Department of Statistics. Whilst many SME owners have experimented with consumer chatbots, applying AI to daily business operations remains a challenge. The programme is open to all SME leaders in Singapore and combines SUTD’s problem-solving methodology with practical AI applications developed by Grab. Participants will learn to identify areas where AI can improve productivity, establish performance targets, and train employees without technical backgrounds. They will also test and compare IMDA-approved AI solutions for workflow automation, predictive analytics, and customer engagement. Grab’s AI Centre of Excellence will share its experience applying AI across merchant operations, voice interfaces, and driver decision-making. Participants from the first cohort have begun exploring AI tools to automate administrative tasks, including payroll processing, employee leave tracking, and marketing material production.",
       "article_access": "verified_article_text",
       "geographic_scope": "international"
     },
     {
-      "source_id": "S3",
+      "source_id": "S5",
       "query_id": "business_automation",
       "research_theme": "Practical AI and workflow automation for SMEs",
       "title": "Salesforce and AWS Unveil New AI Tools to Streamline Workflows and Boost Productivity - Small Business Trends",
@@ -84,33 +136,7 @@
       "geographic_scope": "unclear"
     },
     {
-      "source_id": "S4",
-      "query_id": "business_automation",
-      "research_theme": "Practical AI and workflow automation for SMEs",
-      "title": "The AI productivity paradox: SMEs are saving time but not making more money - CFOtech Australia",
-      "publisher": "CFOtech Australia",
-      "publisher_url": "https://cfotech.com.au",
-      "publisher_tier": "unassessed",
-      "published_at": "2026-12-03T04:05:00+00:00",
-      "url": "https://cfotech.com.au/story/the-ai-productivity-paradox-smes-are-saving-time-but-not-making-more-money",
-      "snippet": "The AI productivity paradox: SMEs are saving time but not making more money CFOtech Australia",
-      "relevance_score": 34,
-      "domain": "cfotech.com.au",
-      "evidence_type": "verified_public_article",
-      "google_news_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcVBsaGt6a3hPYndiclFMN3hNNVR6R1B4STE2NjlHa0FUZDRKaE9yTFdqZGdDQ0N5NFlYWllpUjNLd3RVNkZ3eWNZSVVHNDN2d1hlanpES3JIWHdfWFU5dWtKZ1RwYmhmQ19vT0ZZd1VZaUNhME1pZkdVeGpVRDdEb3BfaEdib0VxT3RkNzJuTUhibFdxd1R4Z3I4UjM4UFBnSzFQS0x3?oc=5",
-      "resolved_article_url": "https://cfotech.com.au/story/the-ai-productivity-paradox-smes-are-saving-time-but-not-making-more-money",
-      "verified_article": true,
-      "verification_status": "verified_title_body_and_article_url",
-      "resolved_url": "https://cfotech.com.au/story/the-ai-productivity-paradox-smes-are-saving-time-but-not-making-more-money",
-      "article_title": "The AI productivity paradox: SMEs are saving time but not making more money",
-      "article_title_match_score": 0.833,
-      "article_description": "For most Australian SMEs, AI is trimming admin and freeing staff time, but NAB data shows only 9% say it has lifted profitability.",
-      "article_excerpt": "Australian small businesses are increasingly turning to AI to improve productivity, reduce administrative work and make better use of limited resources. Yet there is a significant difference between making a business more efficient and making it more profitable. It's a distinction I believe deserves greater attention as AI adoption accelerates. According to NAB's 2026 SME research, 58% of AI-adopting SMEs report productivity improvements, with 22% describing those gains as transformational. Yet only 9% associate AI with improved profitability, while 7% connect it to revenue growth. These figures highlight an important challenge. Businesses may be getting work done faster, but that doesn't automatically mean they're generating stronger financial results. SME leaders should now be moving away from questioning how much time AI can save and focusing more on what the business and teams are doing with that saved time. Productivity gains are emerging, but financial returns tell a different story There is encouraging evidence that AI can make a meaningful difference to smaller businesses. NAB's research includes the example of a Queensland manufacturer that reduced the time required to prepare a quote from one week to ten minutes. That's a significant operational improvement, particularly for a smaller organisation where administrative work can take valuable time away from customer-facing activities. Research also suggests that deeper AI adoption is associated with stronger business performance. Deloitte Access Economics modelling of more than 1,000 Australian small and medium businesses, commissioned by Amazon in 2025, found profitability increases of 45% as businesses moved from basic to intermediate AI maturity, and 111% between intermediate and fully enabled adoption. However, these findings should not be interpreted as proof that AI alone caused those financial gains. The distinction I would make is between using AI to complete an individual task and embedding it into the way a business operates. Saving time on administration may create additional capacity. Whether that capacity contributes to improved customer service, more productive work or financial performance depends on the decisions that follow. Why adopting AI is not the same as integrating it One of the challenges facing Australian SMEs is that the headline adoption figures don't always tell us how extensively businesses are using AI.",
-      "article_access": "verified_article_text",
-      "geographic_scope": "international"
-    },
-    {
-      "source_id": "S5",
+      "source_id": "S6",
       "query_id": "local_business_presence",
       "research_theme": "Web presence and trust for local service businesses",
       "title": "Naar Takes Indian Homegrown Brands Global Through Video-Led Social Commerce - Indian Startup Times",
@@ -136,7 +162,7 @@
       "geographic_scope": "india"
     },
     {
-      "source_id": "S6",
+      "source_id": "S7",
       "query_id": "local_business_presence",
       "research_theme": "Web presence and trust for local service businesses",
       "title": "Top 10 Website Builders for Small Businesses - Dailyhunt",
@@ -162,47 +188,47 @@
       "geographic_scope": "unclear"
     }
   ],
-  "filtered_source_count": 6,
+  "filtered_source_count": 7,
   "market_observations": [
     {
-      "observation": "Indian small businesses are increasingly adopting AI to improve productivity and customer acquisition.",
-      "source_ids": [
-        "S1"
-      ],
-      "evidence_scope": "published_discussion"
-    },
-    {
-      "observation": "Australian small businesses are saving time with AI but not necessarily making more money.",
-      "source_ids": [
-        "S4"
-      ],
-      "evidence_scope": "published_discussion"
-    },
-    {
-      "observation": "Grab is helping Singapore small businesses tackle automation barriers with an AI training programme.",
+      "observation": "Indian small businesses are increasingly adopting digital tools to strengthen their market presence, improve business capabilities, and reach customers beyond traditional networks.",
       "source_ids": [
         "S2"
       ],
       "evidence_scope": "published_discussion"
     },
     {
-      "observation": "Salesforce and AWS have unveiled new AI tools to streamline workflows and boost productivity for SMEs.",
+      "observation": "Digital marketing can help small, locally rooted businesses reach new customers and expand sales.",
+      "source_ids": [
+        "S2"
+      ],
+      "evidence_scope": "published_discussion"
+    },
+    {
+      "observation": "Moss is redefining financial operations for SMEs by automating spend management, expense tracking, and corporate card administration.",
       "source_ids": [
         "S3"
       ],
       "evidence_scope": "published_discussion"
     },
     {
-      "observation": "Naar is expanding its international presence with a video-led social commerce model to help Indian artisans and small businesses reach global consumers.",
+      "observation": "GrabAcademy and the Singapore University of Technology and Design launched an AI training programme for SMEs.",
       "source_ids": [
-        "S5"
+        "S4"
+      ],
+      "evidence_scope": "published_discussion"
+    },
+    {
+      "observation": "Naar, a story-led e-commerce and SME-enablement platform, is expanding its international presence with a video-led social commerce model designed to help Indian artisans, small businesses and homegrown brands reach global consumers.",
+      "source_ids": [
+        "S6"
       ],
       "evidence_scope": "published_discussion"
     },
     {
       "observation": "Wix offers an excellent all-round solution for small businesses that need flexible design and useful business tools.",
       "source_ids": [
-        "S6"
+        "S7"
       ],
       "evidence_scope": "published_discussion"
     }

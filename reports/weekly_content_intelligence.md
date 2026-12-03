@@ -1,6 +1,6 @@
 # Eryxion — Weekly Content Intelligence
 
-**Generated:** 2026-12-03T05:07:29.757682+00:00
+**Generated:** 2026-12-03T05:13:48.476938+00:00
 **Published posts in queue:** 1
 **Posts with usable Instagram Insights:** 0
 
