@@ -1,31 +1,29 @@
 {
-  "evidence_summary": "NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. Zero usable Instagram Insights records. Performance-based conclusions are not possible until Meta Insights access is restored.",
-  "what_is_working": [],
+  "evidence_summary": "NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. No usable Instagram Insights available. Performance-based conclusions are not possible until Meta Insights access is restored.",
+  "what_is_working": [
+    "Content mix: 6 categories are represented in the queue.",
+    "Strategy metadata: Campaign themes, strategic angles, target audiences, and funnel stages are specified for each post."
+  ],
   "risks_and_gaps": [
     "Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.",
     "Meta API error prevents access to Instagram Insights.",
-    "No usable performance records for any category, post, or format.",
-    "Insufficient data for performance analysis.",
-    "No measured posts in the report.",
-    "Only one published post, but it does not have usable insights."
+    "No measured posts available for performance analysis.",
+    "Only 1 published post exists, which does not provide enough evidence for reliable comparisons."
   ],
   "recommendations": [
     "Collect at least 3-5 measured posts before treating a pattern as a performance trend.",
     "Restore Meta Insights access to enable performance analysis.",
-    "Publish the pending review queue posts to collect more data.",
-    "Consider running experiments to test different content strategies and formats.",
-    "Review and refine the content mix and strategy metadata in the queue to ensure it aligns with business goals."
+    "Consider experimenting with different content formats, categories, and timing to gather more data."
   ],
   "experiments_for_next_week": [
-    "Test the impact of different campaign themes on post performance.",
-    "Analyze the effect of strategic angles on engagement rates.",
-    "Compare the performance of posts targeting different funnel stages.",
-    "Evaluate the influence of target audiences on post engagement."
+    "Experiment 1: Publish 3-5 posts across different categories to gather more data.",
+    "Experiment 2: Test different content formats (e.g., videos, carousels) to see their impact on engagement.",
+    "Experiment 3: Analyze the impact of scheduling posts at different times on engagement."
   ],
   "analysis_status": "cloudflare_workers_ai",
   "model": "@cf/meta/llama-3.1-8b-instruct",
   "human_review_required": true,
-  "generated_at": "2026-12-03T06:16:28.503956+00:00",
+  "generated_at": "2026-12-03T06:27:35.452814+00:00",
   "source_report": "reports/weekly_content_intelligence.json",
   "source_summary": {
     "queue_posts": 6,
