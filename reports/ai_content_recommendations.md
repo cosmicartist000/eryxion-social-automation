@@ -1,30 +1,36 @@
 # Eryxion — AI Content Performance Analysis
 
-**Generated:** 2026-12-03T04:58:58.298708+00:00
+**Generated:** 2026-12-03T05:07:31.576670+00:00
 **Analysis source:** cloudflare_workers_ai
 **Published posts:** 1
 **Posts with usable Insights:** 0
 
 ## Evidence summary
 
-NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. No usable Instagram Insights available. Queue contains 6 posts across 6 categories. Performance-based conclusions are not possible until Meta Insights access is restored.
+NO USABLE PERFORMANCE DATA. queue_posts_counted Performance-based conclusions are not possible until Meta Insights access is restored.
 
 ## What is working
 
-- Content mix and strategy metadata are available for analysis.
 
 ## Risks and gaps
 
 - Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.
-- Meta API error prevents access to Instagram Insights. No usable performance records available. Performance-based learning is blocked until Meta Insights access is restored.
+- There are zero usable performance records. Do not claim that any category, post, format or time performs better.
+- Meta API 400: Unsupported get request. Object with ID '18140216479653118' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api
 
 ## Recommendations for review
 
-- Collect at least 3-5 measured posts before treating a pattern as a performance trend. Ensure Meta API access is restored to obtain usable Instagram Insights. Consider experimenting with different content formats, categories, and timing to gather more data.
+- Collect at least 3-5 measured posts before treating a pattern as a performance trend.
+- Explicitly state that performance-based learning is blocked until Meta Insights access is restored.
+- Review and correct the Meta Ads post's headline and post ID to ensure accurate data collection.
 
 ## Experiments to consider next week
 
-- Experiment 1: Increase the number of measured posts by publishing 2-3 new posts per week. Monitor the queue's content mix and strategy metadata for any changes. Experiment 2: Test different content formats (e.g., videos, carousels) within the same categories to gather more data. Experiment 3: Analyze the impact of scheduling posts at different times on engagement and performance.
+- Publish the 'YOUR BUSINESS NEEDS MORE THAN SOCIAL MEDIA' post and collect its performance data.
+- Publish the 'VISIBILITY IS ONLY THE FIRST STEP' post and collect its performance data.
+- Publish the 'LET YOUR WORKFLOWS DO THE REPEATING' post and collect its performance data.
+- Publish the 'YOUR WEBSITE WORKS BEFORE YOU DO' post and collect its performance data.
+- Publish the 'BE RECOGNISABLE. BE REMEMBERED.' post and collect its performance data.
 
 ## Approval boundary
 

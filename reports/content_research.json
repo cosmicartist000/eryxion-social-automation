@@ -1,50 +1,38 @@
 {
-  "generated_at": "2026-12-03T04:59:04.665293+00:00",
+  "generated_at": "2026-12-03T05:07:44.533765+00:00",
   "status": "cloudflare_workers_ai",
   "model": "@cf/meta/llama-3.1-8b-instruct",
   "research_window_days": 45,
-  "source_count": 7,
+  "source_count": 6,
   "sources": [
     {
       "source_id": "S1",
       "query_id": "small_business_india",
       "research_theme": "Small-business digital adoption and customer acquisition",
-      "title": "India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026 - Indian Startup Times",
-      "publisher": "Indian Startup Times",
-      "publisher_url": "https://www.indianstartuptimes.com",
+      "title": "The Next AI Revolution May Come From Small Businesses, Not Just Tech Giants: Groww’s Harsh Jain - BW Disrupt",
+      "publisher": "BW Disrupt",
+      "publisher_url": "https://www.bwdisrupt.com",
       "publisher_tier": "unassessed",
-      "published_at": "2026-11-14T12:59:25+00:00",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZFpJcm5WazItYW9FeHNPV09xLWY5RXRFVDBWdm9XcDI0c3pHdDBaZ182anlIcGZzNnM4clpPWHhOQUxCTWgwYVAxd3lfRWtkX0ZVeUp3NzZJQVk3TmpVOWpXenNiaEtrYUtrdzZVZ192NmdLR2FJWFRMcl94b0ptQW9xbWZzYUptZ0U5cThuT3BkeC1rUlM3TlhhOTJVZFpRaFRjOHpwQkhsTkZwaWc?oc=5",
-      "snippet": "India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026 Indian Startup Times",
+      "published_at": "2026-11-30T04:50:01+00:00",
+      "url": "https://www.bwdisrupt.com/article/the-next-ai-revolution-may-come-from-small-businesses-not-just-tech-giants-groww-s-harsh-jain-635776",
+      "snippet": "The Next AI Revolution May Come From Small Businesses, Not Just Tech Giants: Groww’s Harsh Jain BW Disrupt",
       "relevance_score": 34,
-      "domain": "indianstartuptimes.com",
-      "evidence_type": "rss_title_and_snippet",
-      "verified_article": false,
-      "verification_status": "Resolved publisher URL is a homepage or section landing page.",
-      "article_access": "rss_snippet_only",
+      "domain": "bwdisrupt.com",
+      "evidence_type": "verified_public_article",
+      "google_news_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdHpTSnlqZ0J1dWRia0xNWEdobnJKMXdrRnI3aFNGMl9DMm1scU44LVR3UVRtQ0NHQVhsR3JsNUdveGstNWl0T2J1eFprbHlPZi1CQ3c4bFlEbVZ1bzY1TjlaTy1SNER3VVJ0Y2RKVzlzM3g0aGpJTURzX3FkSmhNZ3dfSnMwTUs4WWFDWFBOSHBjbDN6YXBMeGcwZV9jY2JZSmNZUnpfeHNUT1ZmWFEweWdxQ2twYzFYTWE3c1AyS3lPcXBseE53Y1ZHY2E3bmc?oc=5",
+      "resolved_article_url": "https://www.bwdisrupt.com/article/the-next-ai-revolution-may-come-from-small-businesses-not-just-tech-giants-groww-s-harsh-jain-635776",
+      "verified_article": true,
+      "verification_status": "verified_title_body_and_article_url",
+      "resolved_url": "https://www.bwdisrupt.com/article/the-next-ai-revolution-may-come-from-small-businesses-not-just-tech-giants-groww-s-harsh-jain-635776",
+      "article_title": "The Next AI Revolution May Come From Small Businesses, Not Just Tech Giants: Groww’s Harsh Jain - BW Disrupt",
+      "article_title_match_score": 1.0,
+      "article_description": "",
+      "article_excerpt": "Artificial intelligence is making technology more accessible, creating opportunities for businesses of all sizes to build products and adopt capabilities that were once largely limited to large organisations. As this shift gathers pace, the demand for software could also expand, rather than diminish. Illustrating how AI is changing the technology landscape, Jain shared the example of a neighbourhood laundromat that had built its own app using AI and was using a WhatsApp-based AI chatbot to manage customer orders. He said smaller merchants were increasingly adopting sophisticated tools, including customer relationship management systems and voice agents, which were traditionally associated with larger companies. According to Jain, this adoption is still at an early stage. Over the next decade, individuals and businesses of different sizes could have access to technology capabilities that were previously available only to large organisations. As more people look to build businesses and develop their own products, the volume of software being created could increase significantly. Addressing concerns about the future of engineering jobs, he said that while AI would help teams build more with fewer resources, the growing demand for software could create more opportunities for engineers in the long run. Jain also highlighted how AI was improving productivity within teams, allowing them to experiment faster and test more ideas. A team of six to ten people, he said, could potentially run up to three times as many experiments. However, he cautioned that building successful products involves much more than writing code. Understanding customers, spending time with them and identifying problems they may not articulate directly remain critical. Products often fail because businesses identify the wrong problem, rather than because they cannot build the technology. The conversation also explored how the three companies identified opportunities in markets where established players were already present. Chari said PhonePe's early conviction came from recognising that digital wallets were not addressing the fundamental problem of enabling people to make payments directly from their bank accounts. While wallets and prepaid instruments offered an alternative, cards were not accessible to everyone, and net banking was not convenient for everyday transactions. PhonePe saw an opportunity to make payments directly from the source of a customer's funds. Chari also spoke about the importance of maintaining organisational agility as companies grow. He said businesses should avoid reacting to every new entrant or market development, adding that entering a category later is not necessarily a disadvantage. At PhonePe, the approach has included creating cross-functional teams or pods around new opportunities, allowing them to operate like startups within the larger organisation. For Aatrey, Meesho's opportunity came from addressing the gap in online commerce for consumers in smaller towns and lower-income groups. When the company started in 2015, online shopping was not yet common among these audiences. Its ambition was to make commerce affordable and accessible to a billion people. He said the company's mission had remained consistent even as its business formats and products evolved, moving across hyperlocal commerce, social commerce and the marketplace model. Aatrey emphasised that businesses need to keep changing as customer needs, technology and platforms evolve. While the format and product may change, staying connected to the underlying customer problem is essential to delivering on the original mission. He also highlighted the significant opportunities that remain in serving India's underserved markets. These were among the key perspectives shared by Groww co-founder and COO Harsh Jain, PhonePe co-founder Rahul Chari and Meesho co-founder Vidit Aatrey during a panel discussion at Groww Next ’26. Scindia House, 74-75, Atul Grove Road, Janpath, Connaught Place, New Delhi, Delhi 110001",
+      "article_access": "verified_article_text",
       "geographic_scope": "india"
     },
     {
       "source_id": "S2",
-      "query_id": "small_business_india",
-      "research_theme": "Small-business digital adoption and customer acquisition",
-      "title": "Small businesses, bigger markets: How NI-MSME is helping India’s MSMEs go digital - ET Edge Insights",
-      "publisher": "ET Edge Insights",
-      "publisher_url": "https://etedge-insights.com",
-      "publisher_tier": "unassessed",
-      "published_at": "2026-10-22T07:00:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbGJlX1hudDk1anI1WUE3N1dBQXRjdG4tNnZxR01MbmFzLWNDaVNteGFuck1SajFRejR4XzhoWFY2ek9ReENFamJtNExiRVZ4b2Z5VjczZUxqbXlmS2o3LTVxZEFxc0xiTkd1bWRLaXlRN21fTFo0ejhsdUtGNEdfaG83eHFtYjlIcmF5LWxzV2hOR2VZRFZKM2tSNGxUdHBjRkpsaTA2STE4akZ1T0dGY055WVhuUWx6ZTQyYWdDLU5LMVNQYzJFcUN5eXJMaDBG?oc=5",
-      "snippet": "Small businesses, bigger markets: How NI-MSME is helping India’s MSMEs go digital ET Edge Insights",
-      "relevance_score": 85,
-      "domain": "etedge-insights.com",
-      "evidence_type": "rss_title_and_snippet",
-      "verified_article": false,
-      "verification_status": "Resolved publisher URL is a homepage or section landing page.",
-      "article_access": "rss_snippet_only",
-      "geographic_scope": "india"
-    },
-    {
-      "source_id": "S3",
       "query_id": "business_automation",
       "research_theme": "Practical AI and workflow automation for SMEs",
       "title": "Grab helps Singapore small businesses tackle automation barriers - Singapore Business Review",
@@ -52,18 +40,25 @@
       "publisher_url": "https://sbr.com.sg",
       "publisher_tier": "unassessed",
       "published_at": "2026-11-30T02:24:24+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcExGbWZGWEgwMTNsOGVET2M2SnVyWXRMa3pSd09zYl9HTGpoS18tWnBCcVdicTljaEhpT0psU0pDcnVDQWVVU3Uyc055S2pmZWZsVkl2cTJvMUdzcG92OE9KcGdrb1VBZlV3Mm93Mmo2eEdiTjVYSWNxdl9CUnh3MENvSjFfeUh2ZmxMZ2tjY2VJcHZoLWo4RVI0eC1ESmcxMTU4?oc=5",
+      "url": "https://sbr.com.sg/hr-education/news/grab-helps-singapore-small-businesses-tackle-automation-barriers",
       "snippet": "Grab helps Singapore small businesses tackle automation barriers Singapore Business Review",
       "relevance_score": 51,
       "domain": "sbr.com.sg",
-      "evidence_type": "rss_title_and_snippet",
-      "verified_article": false,
-      "verification_status": "Resolved publisher URL is a homepage or section landing page.",
-      "article_access": "rss_snippet_only",
+      "evidence_type": "verified_public_article",
+      "google_news_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcExGbWZGWEgwMTNsOGVET2M2SnVyWXRMa3pSd09zYl9HTGpoS18tWnBCcVdicTljaEhpT0psU0pDcnVDQWVVU3Uyc055S2pmZWZsVkl2cTJvMUdzcG92OE9KcGdrb1VBZlV3Mm93Mmo2eEdiTjVYSWNxdl9CUnh3MENvSjFfeUh2ZmxMZ2tjY2VJcHZoLWo4RVI0eC1ESmcxMTU4?oc=5",
+      "resolved_article_url": "https://sbr.com.sg/hr-education/news/grab-helps-singapore-small-businesses-tackle-automation-barriers",
+      "verified_article": true,
+      "verification_status": "verified_title_body_and_article_url",
+      "resolved_url": "https://sbr.com.sg/hr-education/news/grab-helps-singapore-small-businesses-tackle-automation-barriers",
+      "article_title": "Grab helps Singapore small businesses tackle automation barriers | Singapore Business Review",
+      "article_title_match_score": 1.0,
+      "article_description": "GrabAcademy and the Singapore University of Technology and Design launched an AI training programme for SMEs.",
+      "article_excerpt": "Singapore Business Review website works best with Javascript enabled. Please enable your javascript and reload the page. Participants will assess technology solutions and calculate projected investment returns. GrabAcademy and the Singapore University of Technology and Design (SUTD) have launched an artificial intelligence (AI) training programme for small and medium-sized enterprises (SMEs) in partnership with the Infocomm Media Development Authority (IMDA). The two-day programme aims to help business owners identify operational problems, select suitable AI tools, and develop implementation plans with projected returns on investment (ROI). SMEs account for 99% of all enterprises and employ nearly 70% of Singapore’s workforce, according to 2025 data from the Singapore Department of Statistics. Whilst many SME owners have experimented with consumer chatbots, applying AI to daily business operations remains a challenge. The programme is open to all SME leaders in Singapore and combines SUTD’s problem-solving methodology with practical AI applications developed by Grab. Participants will learn to identify areas where AI can improve productivity, establish performance targets, and train employees without technical backgrounds. They will also test and compare IMDA-approved AI solutions for workflow automation, predictive analytics, and customer engagement. Grab’s AI Centre of Excellence will share its experience applying AI across merchant operations, voice interfaces, and driver decision-making.",
+      "article_access": "verified_article_text",
       "geographic_scope": "international"
     },
     {
-      "source_id": "S4",
+      "source_id": "S3",
       "query_id": "business_automation",
       "research_theme": "Practical AI and workflow automation for SMEs",
       "title": "Salesforce and AWS Unveil New AI Tools to Streamline Workflows and Boost Productivity - Small Business Trends",
@@ -71,18 +66,25 @@
       "publisher_url": "https://smallbiztrends.com",
       "publisher_tier": "unassessed",
       "published_at": "2026-11-30T19:17:58+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTERmdGlQRnBXSzZpQmlyenBuM0RweUZ3MkRNcFgzUmNuUkdhTExmSFprUUI2RWo1dXYtNWxGbVVIRXRmcnpQcU5fekRjM0Q4Qk5tb0dITzZzTG44dVdGZFJsYmVuVnRiNGU4MUhuOGxMdEFWUlJPdmpxWWxwT3BSWmxmckZMcGZlY0RDTVZULUxNTVFCTE5qQk9pX2g0VTVDQlRkMjJMMGpycDNVY24ySHlONA?oc=5",
+      "url": "https://smallbiztrends.com/salesforce-and-aws-unveil-new-ai-tools-to-streamline-workflows-and-boost-productivity/",
       "snippet": "Salesforce and AWS Unveil New AI Tools to Streamline Workflows and Boost Productivity Small Business Trends",
       "relevance_score": 51,
       "domain": "smallbiztrends.com",
-      "evidence_type": "rss_title_and_snippet",
-      "verified_article": false,
-      "verification_status": "Resolved publisher URL is a homepage or section landing page.",
-      "article_access": "rss_snippet_only",
+      "evidence_type": "verified_public_article",
+      "google_news_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTERmdGlQRnBXSzZpQmlyenBuM0RweUZ3MkRNcFgzUmNuUkdhTExmSFprUUI2RWo1dXYtNWxGbVVIRXRmcnpQcU5fekRjM0Q4Qk5tb0dITzZzTG44dVdGZFJsYmVuVnRiNGU4MUhuOGxMdEFWUlJPdmpxWWxwT3BSWmxmckZMcGZlY0RDTVZULUxNTVFCTE5qQk9pX2g0VTVDQlRkMjJMMGpycDNVY24ySHlONA?oc=5",
+      "resolved_article_url": "https://smallbiztrends.com/salesforce-and-aws-unveil-new-ai-tools-to-streamline-workflows-and-boost-productivity/",
+      "verified_article": true,
+      "verification_status": "verified_title_body_and_article_url",
+      "resolved_url": "https://smallbiztrends.com/salesforce-and-aws-unveil-new-ai-tools-to-streamline-workflows-and-boost-productivity/",
+      "article_title": "Salesforce and AWS Unveil New AI Tools to Streamline Workflows and Boost Productivity",
+      "article_title_match_score": 0.75,
+      "article_description": "Salesforce and AWS introduce AI-powered plugins for Quick and Slack, helping SMEs automate workflows, access trusted data, and boost productivity.",
+      "article_excerpt": "Salesforce and Amazon Web Services (AWS) have unveiled a suite of tools designed to enhance workflow efficiency for businesses, particularly small and medium-sized enterprises (SMEs) navigating the complexities of operations in an increasingly digital landscape. The introduction of new plugins directly integrates Salesforce capabilities into AWS Quick and other collaborative environments, such as Slack, offering significant advantages that could revolutionize how SMEs operate. For many small business owners, the challenge of managing disparate systems can be overwhelming. Valuable information is often siloed across various applications, leading to time-consuming manual efforts to connect the dots. The new Salesforce plugins aim to streamline this by allowing seamless access to trusted Salesforce data, which can help automate routine tasks with just one request. This aims not only to save time but also to reduce the costs associated with managing multiple platforms. The joint efforts from Salesforce and AWS bolster the argument that “AI delivers the most when it meets people in the tools they already use every day,” as stated by Brian Bohan, AWS’s Director of Partner Strategy & Growth. For businesses that rely on Salesforce for customer relationship management, embedding these capabilities into familiar tools like AWS Quick means that teams won’t need to adapt to new systems; rather, they can leverage existing functionalities to maximize productivity. The Salesforce plugin for AWS Quick, powered by AIforce, allows users to operate within their usual environment while still connecting to valuable customer data and executing actions typically confined to the Salesforce platform. This integration enables sales personnel to transform customer calls into actionable summaries and updates, facilitating a more efficient workflow. For instance, sales leaders can inquire about account statuses while receiving context-rich insights without needing to develop custom reports. Additionally, the incorporation of Tableau and Informatica plugins deepens this functionality. Using Tableau’s live data capabilities, SMEs can analyze performance metrics and derive insights without the customary data manipulation headaches. Verified data from Informatica further assures that the metrics used are accurate and trustworthy, which is crucial for organizations aiming to mitigate risks in their operations. Despite these potential benefits, small business owners must consider possible challenges in adopting this new technology. Initial setup and integration may require technical expertise, and businesses may need to allocate resources towards training employees to maximize the capabilities of these tools. Additionally, while the promise of automation is enticing, there may be concerns about data security and regulatory compliance, especially for businesses operating in regulated industries. As organizations increasingly prefer to make purchases through AWS Marketplace, small business owners could benefit from simplified procurement processes. This shift aligns with broader trends where organizations leverage existing budgets with AWS, minimizing financial strain. Sameer Vuyyuru, Chief AI and Product Officer at Capita, highlights the importance of security and governance alongside speed, emphasizing that the integration has paved new paths for operational improvements. Salesforce’s Nick Johnston notes that streamlining workflows can lead to enhanced productivity: “We’re focused on eliminating friction across our surfaces so both humans and agents can work better across Salesforce, Slack, and AWS Services.” This holistic approach may prove especially beneficial for SMEs, many of which operate with lean staffing structures and limited capacities to handle operational complexities. The potential to access advanced AI-driven solutions in familiar platforms might help level the playing field for smaller businesses trying to compete with larger organizations. As these firms increasingly adopt digital solutions, they are finding that technology can serve as a catalyst for growth, enabling them to focus on strategic initiatives rather than day-to-day management challenges. As the Salesforce and AWS partnership evolves, the tools are set to be available as of November 30, 2026, with various features rolling out through beta phases. Keeping abreast of these advancements will be crucial for small business owners who want to harness this technology effectively",
+      "article_access": "verified_article_text",
       "geographic_scope": "unclear"
     },
     {
-      "source_id": "S5",
+      "source_id": "S4",
       "query_id": "business_automation",
       "research_theme": "Practical AI and workflow automation for SMEs",
       "title": "The AI productivity paradox: SMEs are saving time but not making more money - CFOtech Australia",
@@ -90,18 +92,25 @@
       "publisher_url": "https://cfotech.com.au",
       "publisher_tier": "unassessed",
       "published_at": "2026-12-03T04:05:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcVBsaGt6a3hPYndiclFMN3hNNVR6R1B4STE2NjlHa0FUZDRKaE9yTFdqZGdDQ0N5NFlYWllpUjNLd3RVNkZ3eWNZSVVHNDN2d1hlanpES3JIWHdfWFU5dWtKZ1RwYmhmQ19vT0ZZd1VZaUNhME1pZkdVeGpVRDdEb3BfaEdib0VxT3RkNzJuTUhibFdxd1R4Z3I4UjM4UFBnSzFQS0x3?oc=5",
+      "url": "https://cfotech.com.au/story/the-ai-productivity-paradox-smes-are-saving-time-but-not-making-more-money",
       "snippet": "The AI productivity paradox: SMEs are saving time but not making more money CFOtech Australia",
       "relevance_score": 34,
       "domain": "cfotech.com.au",
-      "evidence_type": "rss_title_and_snippet",
-      "verified_article": false,
-      "verification_status": "Resolved publisher URL is a homepage or section landing page.",
-      "article_access": "rss_snippet_only",
+      "evidence_type": "verified_public_article",
+      "google_news_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcVBsaGt6a3hPYndiclFMN3hNNVR6R1B4STE2NjlHa0FUZDRKaE9yTFdqZGdDQ0N5NFlYWllpUjNLd3RVNkZ3eWNZSVVHNDN2d1hlanpES3JIWHdfWFU5dWtKZ1RwYmhmQ19vT0ZZd1VZaUNhME1pZkdVeGpVRDdEb3BfaEdib0VxT3RkNzJuTUhibFdxd1R4Z3I4UjM4UFBnSzFQS0x3?oc=5",
+      "resolved_article_url": "https://cfotech.com.au/story/the-ai-productivity-paradox-smes-are-saving-time-but-not-making-more-money",
+      "verified_article": true,
+      "verification_status": "verified_title_body_and_article_url",
+      "resolved_url": "https://cfotech.com.au/story/the-ai-productivity-paradox-smes-are-saving-time-but-not-making-more-money",
+      "article_title": "The AI productivity paradox: SMEs are saving time but not making more money",
+      "article_title_match_score": 0.833,
+      "article_description": "For most Australian SMEs, AI is trimming admin and freeing staff time, but NAB data shows only 9% say it has lifted profitability.",
+      "article_excerpt": "Australian small businesses are increasingly turning to AI to improve productivity, reduce administrative work and make better use of limited resources. Yet there is a significant difference between making a business more efficient and making it more profitable. It's a distinction I believe deserves greater attention as AI adoption accelerates. According to NAB's 2026 SME research, 58% of AI-adopting SMEs report productivity improvements, with 22% describing those gains as transformational. Yet only 9% associate AI with improved profitability, while 7% connect it to revenue growth. These figures highlight an important challenge. Businesses may be getting work done faster, but that doesn't automatically mean they're generating stronger financial results. SME leaders should now be moving away from questioning how much time AI can save and focusing more on what the business and teams are doing with that saved time. Productivity gains are emerging, but financial returns tell a different story There is encouraging evidence that AI can make a meaningful difference to smaller businesses. NAB's research includes the example of a Queensland manufacturer that reduced the time required to prepare a quote from one week to ten minutes. That's a significant operational improvement, particularly for a smaller organisation where administrative work can take valuable time away from customer-facing activities. Research also suggests that deeper AI adoption is associated with stronger business performance. Deloitte Access Economics modelling of more than 1,000 Australian small and medium businesses, commissioned by Amazon in 2025, found profitability increases of 45% as businesses moved from basic to intermediate AI maturity, and 111% between intermediate and fully enabled adoption. However, these findings should not be interpreted as proof that AI alone caused those financial gains. The distinction I would make is between using AI to complete an individual task and embedding it into the way a business operates. Saving time on administration may create additional capacity. Whether that capacity contributes to improved customer service, more productive work or financial performance depends on the decisions that follow. Why adopting AI is not the same as integrating it One of the challenges facing Australian SMEs is that the headline adoption figures don't always tell us how extensively businesses are using AI.",
+      "article_access": "verified_article_text",
       "geographic_scope": "international"
     },
     {
-      "source_id": "S6",
+      "source_id": "S5",
       "query_id": "local_business_presence",
       "research_theme": "Web presence and trust for local service businesses",
       "title": "Naar Takes Indian Homegrown Brands Global Through Video-Led Social Commerce - Indian Startup Times",
@@ -109,18 +118,25 @@
       "publisher_url": "https://www.indianstartuptimes.com",
       "publisher_tier": "unassessed",
       "published_at": "2026-12-02T12:48:29+00:00",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWEFlRHBnVWNwTGFZVWZUd01lS0ZWSldZOGpWal90RjRzTmU3c2tXR1M3SEhvOEoycHZHdm85Y1pLNHhqQXZ2OHBaM1BKTnFBaFJKYXhha1c4UzJZdmFyOW9iVzVWM1FMVXd1UUx3alRTWUdUcm1WVzJiWmJnQmZJNTgxdjBqRzR6blBPc2hBTFRkVndQV0l2UU9SWHpZYy0xa1NTVW85NktWM1padTE3MXlyOEoyRGc?oc=5",
+      "url": "https://www.indianstartuptimes.com/news/naar-takes-indian-homegrown-brands-global-through-video-led-social-commerce/",
       "snippet": "Naar Takes Indian Homegrown Brands Global Through Video-Led Social Commerce Indian Startup Times",
       "relevance_score": 34,
       "domain": "indianstartuptimes.com",
-      "evidence_type": "rss_title_and_snippet",
-      "verified_article": false,
-      "verification_status": "Resolved publisher URL is a homepage or section landing page.",
-      "article_access": "rss_snippet_only",
+      "evidence_type": "verified_public_article",
+      "google_news_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWEFlRHBnVWNwTGFZVWZUd01lS0ZWSldZOGpWal90RjRzTmU3c2tXR1M3SEhvOEoycHZHdm85Y1pLNHhqQXZ2OHBaM1BKTnFBaFJKYXhha1c4UzJZdmFyOW9iVzVWM1FMVXd1UUx3alRTWUdUcm1WVzJiWmJnQmZJNTgxdjBqRzR6blBPc2hBTFRkVndQV0l2UU9SWHpZYy0xa1NTVW85NktWM1padTE3MXlyOEoyRGc?oc=5",
+      "resolved_article_url": "https://www.indianstartuptimes.com/news/naar-takes-indian-homegrown-brands-global-through-video-led-social-commerce/",
+      "verified_article": true,
+      "verification_status": "verified_title_body_and_article_url",
+      "resolved_url": "https://www.indianstartuptimes.com/news/naar-takes-indian-homegrown-brands-global-through-video-led-social-commerce/",
+      "article_title": "Naar Takes Indian Homegrown Brands Global Through Video-Led Social Commerce - Indian Startup Times",
+      "article_title_match_score": 1.0,
+      "article_description": "Naar, a story-led e-commerce and SME-enablement platform, is expanding its international presence with a video-led social commerce model designed to help",
+      "article_excerpt": "Naar, a story-led e-commerce and SME-enablement platform, is expanding its international presence with a video-led social commerce model designed to help Indian artisans, small businesses and homegrown brands reach global consumers. The platform combines video content, livestream shopping and in-app checkout to make online shopping more interactive. Its live shopping sessions have attracted more than 90,500 viewers, while its social media following has crossed 184,000. Beyond providing an online storefront, Naar supports sellers with photography, content creation, marketing, payments, logistics and customer service. Naar’s live shopping format allows sellers to demonstrate products, interact with potential buyers and accept orders in real time. The approach is designed to recreate aspects of the traditional shopping experience, where customers can understand a product through direct conversations with the seller. Speaking about the platform’s expansion, Deepak Selvaraj, Co-founder and Chief Executive of Naar, said the company aims to bring the human connection of traditional shopping into online commerce. He added that its international expansion would focus on helping grassroots businesses access new audiences and manage the complexities of cross-border trade. Naar has also extended its content-led commerce approach into physical marketplaces through ‘Santhai’, a travelling marketplace initiative. The initiative has conducted more than 50 editions and attracted over one lakh visitors, giving artisans and small businesses opportunities to showcase their products and interact directly with consumers. Seller verification and product demonstrations are central to Naar’s approach to building consumer trust. The platform verifies sellers before onboarding them and uses content to help customers understand the products and the people behind them. India remains Naar’s largest market, with more than 150 curated sellers, over 120,000 visitors and more than 30,000 registered users across its app and website. Its product categories include handwoven sarees, traditional crafts, organic foods and lifestyle products. The platform also uses content to highlight the makers, production processes and stories behind these offerings.",
+      "article_access": "verified_article_text",
       "geographic_scope": "india"
     },
     {
-      "source_id": "S7",
+      "source_id": "S6",
       "query_id": "local_business_presence",
       "research_theme": "Web presence and trust for local service businesses",
       "title": "Top 10 Website Builders for Small Businesses - Dailyhunt",
@@ -128,58 +144,65 @@
       "publisher_url": "http://m.dailyhunt.in",
       "publisher_tier": "unassessed",
       "published_at": "2026-12-02T20:58:38+00:00",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOWlZibWdZbnltQ1VQaXc0cDZoODhycERaMDFBUDRrbWxNR0kwNWszalNWUDMxaWVjM01Jd2NQTTMxdHRvTEtXM0RfY0tta3pmckt3V05NcGQxR285OEphQ0V6TmRZNzU4VFNGVElsRXg4Z01uTmNQdDZBQTM3OXRST01FWF9mSV9hUjV1a3FqRks5eWNHc2JpQVpNcDZLT01NR0NPYjNidWVCYm9uTUVUcllMQmdtRlNHYjBxQU10azJVZnV4bGt4c2ZSRjJGbTZLUldJ?oc=5",
+      "url": "http://m.dailyhunt.in/news/india/english/analytics+insight-epaper-anycinst/top+10+website+builders+for+small+businesses-newsid-n735693578",
       "snippet": "Top 10 Website Builders for Small Businesses Dailyhunt",
       "relevance_score": 34,
       "domain": "m.dailyhunt.in",
-      "evidence_type": "rss_title_and_snippet",
-      "verified_article": false,
-      "verification_status": "Resolved publisher URL is a homepage or section landing page.",
-      "article_access": "rss_snippet_only",
+      "evidence_type": "verified_public_article",
+      "google_news_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOWlZibWdZbnltQ1VQaXc0cDZoODhycERaMDFBUDRrbWxNR0kwNWszalNWUDMxaWVjM01Jd2NQTTMxdHRvTEtXM0RfY0tta3pmckt3V05NcGQxR285OEphQ0V6TmRZNzU4VFNGVElsRXg4Z01uTmNQdDZBQTM3OXRST01FWF9mSV9hUjV1a3FqRks5eWNHc2JpQVpNcDZLT01NR0NPYjNidWVCYm9uTUVUcllMQmdtRlNHYjBxQU10azJVZnV4bGt4c2ZSRjJGbTZLUldJ?oc=5",
+      "resolved_article_url": "http://m.dailyhunt.in/news/india/english/analytics+insight-epaper-anycinst/top+10+website+builders+for+small+businesses-newsid-n735693578",
+      "verified_article": true,
+      "verification_status": "verified_title_body_and_article_url",
+      "resolved_url": "https://m.dailyhunt.in/news/india/english/analytics+insight-epaper-anycinst/top+10+website+builders+for+small+businesses-newsid-n735693578",
+      "article_title": "Top 10 Website Builders for Small Businesses | Dailyhunt",
+      "article_title_match_score": 1.0,
+      "article_description": "Overview: Wix offers an excellent all-round solution for small businesses that need flexible design and useful business tools. Shopify stands out for online sto",
+      "article_excerpt": "Wix offers an excellent all-round solution for small businesses that need flexible design and useful business tools. Shopify stands out for online stores, while Squarespace suits brands that value professional website design. Hostinger offers an affordable starting point, but renewal costs and long-term needs deserve careful attention. A business website can pull in new customers, explain what a company does, show off products, and make it easy for people to get in touch. The wrong builder, though, can quietly add costs and hold things back down the road. Wix, Shopify, Squarespace and the rest all bring different tools to the table, and the right one depends on budget, goals, design needs and sales plans. Wix is a flexible choice for small businesses that want a professional-looking site without touching code. The drag-and-drop editor lets users move layouts, images, colors and text around freely. AI website creation, search engine optimization (SEO) tools , appointment bookings, ecommerce features and marketing tools are all part of the package. Restaurants, salons, consultants and local service companies tend to get the most out of it. Plans start at around USD 17 per month on annual billing. One catch is that moving a finished site to another platform can be a headache. Squarespace is for businesses where looks matter. Its templates give photographers, artists, boutiques and creative agencies clean, polished layouts straight away. Blogging tools , ecommerce features, analytics, appointment scheduling and Blueprint AI come included. Annual plans start at around USD 19 per month. The visual quality is hard to fault, but the editor gives less room to experiment than Wix, so businesses with complicated needs may feel boxed in. Shopify lives and breathes ecommerce. It covers product catalogs, inventory, payment processing, shipping and selling across several channels, which makes daily store management much easier for retail and direct-to-consumer brands. The Basic plan starts at around USD 29 per month on annual billing. The large app marketplace is a big plus, but paid apps and transaction fees can make the final bill higher than expected. For anyone serious about online sales, it's still a strong pick.",
+      "article_access": "verified_article_text",
       "geographic_scope": "unclear"
     }
   ],
-  "filtered_source_count": 7,
+  "filtered_source_count": 6,
   "market_observations": [
     {
-      "observation": "Indian small businesses are adopting digital marketing and AI automation",
+      "observation": "Indian small businesses are increasingly adopting AI to improve productivity and customer acquisition.",
       "source_ids": [
         "S1"
       ],
       "evidence_scope": "published_discussion"
     },
     {
-      "observation": "Indian small businesses are adopting digital marketing and AI automation",
+      "observation": "Australian small businesses are saving time with AI but not necessarily making more money.",
+      "source_ids": [
+        "S4"
+      ],
+      "evidence_scope": "published_discussion"
+    },
+    {
+      "observation": "Grab is helping Singapore small businesses tackle automation barriers with an AI training programme.",
       "source_ids": [
         "S2"
       ],
       "evidence_scope": "published_discussion"
     },
     {
-      "observation": "Indian small businesses are struggling to make more money despite saving time with AI automation",
-      "source_ids": [
-        "S5"
-      ],
-      "evidence_scope": "published_discussion"
-    },
-    {
-      "observation": "Indian homegrown brands are taking global presence through video-led social commerce",
-      "source_ids": [
-        "S6"
-      ],
-      "evidence_scope": "published_discussion"
-    },
-    {
-      "observation": "Grab is helping Singapore small businesses tackle automation barriers",
+      "observation": "Salesforce and AWS have unveiled new AI tools to streamline workflows and boost productivity for SMEs.",
       "source_ids": [
         "S3"
       ],
       "evidence_scope": "published_discussion"
     },
     {
-      "observation": "Salesforce and AWS have unveiled new AI tools to streamline workflows and boost productivity",
+      "observation": "Naar is expanding its international presence with a video-led social commerce model to help Indian artisans and small businesses reach global consumers.",
       "source_ids": [
-        "S4"
+        "S5"
+      ],
+      "evidence_scope": "published_discussion"
+    },
+    {
+      "observation": "Wix offers an excellent all-round solution for small businesses that need flexible design and useful business tools.",
+      "source_ids": [
+        "S6"
       ],
       "evidence_scope": "published_discussion"
     }
