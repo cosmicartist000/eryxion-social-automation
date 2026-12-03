@@ -112,14 +112,14 @@ This is advisory only. It never changes queue items, captions, images, approvals
 The content intelligence workflow runs `generator/content_research.py` to discover public articles relevant to Eryxion's Indian small-business audience and services.
 
 Version 3.4 fixes the research pipeline rather than loosening evidence thresholds:
-- Expands each research theme into three India-focused discovery queries to improve candidate coverage while keeping a fixed maximum candidate budget.
+- Expands each research theme into three concise India-focused discovery queries. RSS title/snippet keyword matches are used only to rank candidates, never to discard them before article verification; up to 12 candidates per theme and 64 overall can proceed to verification. The report distinguishes raw feed volume, recent unique candidates, selected candidates and verified articles.
 - Separates discovery screening from article-level relevance. Workers AI semantically classifies verified article text before synthesis. Every accepted classification must include a verbatim evidence quote checked against the fetched article body; unsupported model judgments are rejected. A clearly labelled deterministic concept-group fallback is used if the classifier is unavailable.
 - Requires both a local-service-business subject (such as clinics, dental practices, salons, coaching or repair providers) and an online-discovery/website mechanism for local-service website research. Product brands and social-commerce stories are classified separately and rejected from that theme.
 - Uses article-focused extraction through Trafilatura, with a conservative paragraph fallback, rather than relying only on the first few HTML paragraph tags.
 - Uses a bundled Public Suffix List via tldextract to identify registrable publisher domains correctly, including compound suffixes such as .com.sg, .co.za and .co.in.
 - Keeps article verification, semantic topical relevance, business-subject classification, geography and publisher credibility as separate dimensions.
 - Requires corroborating articles to match the same research theme and specific topic, and to come from distinct registrable publisher domains.
-- Adds a rejection register and research diagnostics so the next report explains candidate volume and why excluded candidates failed.
+- Adds per-query feed diagnostics, raw-versus-selected candidate counts, classifier assessment counts, article-level rejection reasons and evidence excerpts. Empty reports distinguish discovery failure, article-verification failure, relevance failure and AI unavailability.
 - Keeps the two-independent-source evidence rule. It does not manufacture opportunities to fill a quota; zero remains a valid result.
 It creates:
 - `reports/content_research.md` — readable research brief with evidence notes and source register.
