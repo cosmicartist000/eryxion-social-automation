@@ -189,13 +189,10 @@ def relevance_score(title, snippet, search):
 def canonical_domain(url):
     """Return the registrable publisher domain using the bundled Public Suffix List."""
     host = (urlparse(url or "").hostname or "").lower().rstrip(".")
-    while host.startswith(("www.", "m.", "amp.", "mobile.", "news.", "edition.", "feeds.", "rss.")):
-        host = host.split(".", 1)[1]
     if not host:
         return ""
     extracted = TLD_EXTRACT(host)
     return extracted.top_domain_under_public_suffix or host
-
 
 AGGREGATOR_DOMAINS = {
     "dailyhunt.in", "flipboard.com", "smartnews.com", "news.google.com",
@@ -1127,6 +1124,11 @@ def write_reports(report):
         lines.append(f"  - Discovery score: {source.get('relevance_score', 0)}/100; research theme: {source.get('research_theme', '')}")
         lines.append(f"  - Article theme score: {source.get('article_relevance_score', 0)}/100; matched concepts: {', '.join(source.get('article_relevance_groups_matched', []))}")
         lines.append(f"  - Subject classification: {source.get('article_subject_type', 'unclear')}")
+        lines.append(f"  - Relevance method: {source.get('article_relevance_method', 'unknown')}")
+        if source.get("article_relevance_reason"):
+            lines.append(f"  - Relevance rationale: {source.get('article_relevance_reason')}")
+        if source.get("article_relevance_evidence_quote"):
+            lines.append(f"  - Verbatim relevance evidence: “{source.get('article_relevance_evidence_quote')}”")
         lines.append(f"  - Evidence access: {source.get('article_access', 'RSS title/snippet only')}")
         lines.append(f"  - Article verification: {source.get('verification_status', 'not attempted')}")
         lines.append(f"  - Publisher link: {source.get('publisher_url') or 'not supplied in RSS metadata'}")
@@ -1141,6 +1143,7 @@ def write_reports(report):
     lines.append(f"- Rejection counts: {json.dumps(diagnostics.get('filter_counts', {}), ensure_ascii=False)}")
     if diagnostics.get("query_variant_count") is not None:
         lines.append(f"- Targeted query variants executed: {diagnostics.get('query_variant_count')}")
+    lines.append(f"- Article relevance classifier: {diagnostics.get('classifier_status', 'unknown')}")
     if report.get("rejected_sources"):
         lines += ["", "### Rejected candidates (diagnostic only)", ""]
         for rejected in report.get("rejected_sources", [])[:20]:

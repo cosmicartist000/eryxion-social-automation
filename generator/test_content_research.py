@@ -237,3 +237,8 @@ if __name__ == "__main__":
             {"resolved_url": "https://m.publisher.example.com/c", "domain": "m.publisher.example.com", "article_relevance_score": 80, "publisher_tier": "established_media"},
         ]
         self.assertEqual(research.confidence_from_evidence(sources), "low")
+
+
+    def test_registered_domain_is_not_destroyed_when_its_name_is_news(self):
+        self.assertEqual(research.canonical_domain("https://news.co.uk/article"), "news.co.uk")
+        self.assertEqual(research.canonical_domain("https://news.publisher.co.uk/article"), "publisher.co.uk")
