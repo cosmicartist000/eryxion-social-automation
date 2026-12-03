@@ -234,20 +234,58 @@ def geographic_scope_from_article(source):
 
 
 def classify_business_type(source):
-    """Classify article subject; this is separate from article verification."""
-    text = " ".join((source.get("article_title") or source.get("title", ""), source.get("article_excerpt", ""))).lower()
-    product_terms = ("e-commerce", "ecommerce", "product brand", "homegrown brand", "retail brand", "consumer brand", "livestream shopping", "social commerce", "fashion brand", "artisan", "online marketplace")
-    service_terms = ("clinic", "clinics", "dental", "dentist", "salon", "salons", "coaching centre", "coaching center", "repair service", "plumber", "electrician", "law firm", "accountant", "restaurant", "home services", "local service", "service provider", "medical practice", "physiotherapy")
-    technology_terms = ("software vendor", "technology vendor", "saas platform", "technology provider", "ai platform", "software company")
-    if any(term in text for term in product_terms):
+    """Classify the article's primary subject, prioritising its headline and opening context.
+
+    Incidental references to products, artisans or commerce must not override an
+    article whose actual subject is MSME adoption or a local service provider.
+    """
+    title = clean_text(source.get("article_title") or source.get("title", "")).lower()
+    body = clean_text(source.get("article_excerpt", "")).lower()
+    opening = body[:1800]
+    title_product = any(term in title for term in (
+        "e-commerce", "ecommerce", "social commerce", "livestream shopping",
+        "product brand", "homegrown brand", "retail brand", "consumer brand",
+        "fashion brand", "online marketplace",
+    ))
+    product_context = any(term in (title + " " + opening) for term in (
+        "e-commerce platform", "ecommerce platform", "social-commerce platform",
+        "social commerce platform", "product brands", "homegrown brands",
+        "retail brands", "consumer brands", "livestream shopping",
+        "online marketplace", "fashion brands",
+    ))
+    service_terms = (
+        "clinic", "clinics", "dental", "dentist", "salon", "salons",
+        "coaching centre", "coaching center", "repair service", "plumber",
+        "electrician", "law firm", "accountant", "restaurant", "home services",
+        "local service", "service provider", "medical practice", "physiotherapy",
+    )
+    technology_terms = (
+        "software vendor", "technology vendor", "saas platform",
+        "technology provider", "ai platform", "software company",
+    )
+    msme_terms = (
+        "msme", "small business", "small businesses", "sme",
+        "small enterprise", "small enterprises", "micro enterprise",
+        "micro-enterprise",
+    )
+    policy_terms = (
+        "ministry", "government scheme", "government programme",
+        "government program", "public initiative", "government policy",
+    )
+    # Headline subject wins over incidental terminology in the body.
+    if title_product or (product_context and not any(term in title for term in msme_terms + service_terms)):
         return "product_brand_or_ecommerce"
-    if any(term in text for term in service_terms):
+    if any(term in title for term in service_terms) or any(term in opening for term in service_terms):
         return "local_service_business"
-    if any(term in text for term in technology_terms):
+    if any(term in title for term in technology_terms):
         return "technology_vendor"
-    if any(term in text for term in ("msme", "small business", "small businesses", "sme", "small enterprise", "small enterprises")):
+    if any(term in title for term in policy_terms):
+        return "public_programme_or_policy"
+    if any(term in title for term in msme_terms) or any(term in opening[:900] for term in msme_terms):
         return "msme_or_small_business"
-    if any(term in text for term in ("ministry", "government scheme", "government programme", "government program", "public initiative")):
+    if any(term in opening for term in technology_terms):
+        return "technology_vendor"
+    if any(term in opening for term in policy_terms):
         return "public_programme_or_policy"
     return "unclear"
 
@@ -520,32 +558,53 @@ def enrich_article(source):
     return source
 
 def validate_ai_article_classification(source, assessment):
-    """Accept semantic relevance only when the model supplies a verbatim article quote."""
+    """Apply independent semantic, evidence and subject gates with explicit diagnostics."""
     excerpt = clean_text(source.get("article_excerpt", "")).lower()
     quote = clean_text(assessment.get("evidence_quote", ""))
     quote_valid = len(quote) >= 20 and quote.lower() in excerpt
-    relevance = assessment.get("relevance")
+    relevance = assessment.get("relevance", "uncertain")
     confidence = assessment.get("confidence", 0)
     subject_type = assessment.get("subject_type", "unclear")
     deterministic_type = classify_business_type(source)
-    subject_conflict = (
-        deterministic_type == "product_brand_or_ecommerce"
-        and subject_type == "local_service_business"
-    )
-    if source.get("query_id") == "local_business_presence":
-        subject_conflict = subject_conflict or subject_type != "local_service_business"
-    passed = (
-        relevance == "relevant" and isinstance(confidence, (int, float))
-        and confidence >= 70 and quote_valid and not subject_conflict
-    )
+    query_id = source.get("query_id")
+    reasons = []
+    if relevance != "relevant":
+        reasons.append("ai_relevance_not_relevant")
+    confidence_valid = isinstance(confidence, (int, float)) and not isinstance(confidence, bool) and confidence >= 70
+    if not confidence_valid:
+        reasons.append("ai_confidence_below_70_or_invalid")
+    if not quote_valid:
+        reasons.append("evidence_quote_missing_or_not_verbatim")
+    # The model's subject label is descriptive, not a universal relevance gate.
+    # For the local-service theme, use the independently derived article subject
+    # and concept evidence; an AI subject-label mismatch is retained for audit.
+    subject_conflict = False
+    if query_id == "local_business_presence":
+        subject_conflict = deterministic_type in (
+            "product_brand_or_ecommerce", "technology_vendor",
+            "msme_or_small_business", "public_programme_or_policy",
+        )
+        if subject_conflict:
+            reasons.append("deterministic_subject_not_local_service_business")
+    passed = relevance == "relevant" and confidence_valid and quote_valid and not subject_conflict
     return {
         "score": int(confidence) if passed else 0,
         "passes": passed,
         "method": "workers_ai_semantic_with_verbatim_quote_check",
-        "subject_type": deterministic_type if subject_conflict else subject_type,
+        "subject_type": deterministic_type if deterministic_type != "unclear" else subject_type,
+        "ai_subject_type": subject_type,
+        "deterministic_subject_type": deterministic_type,
+        "ai_relevance": relevance,
+        "ai_confidence": confidence if isinstance(confidence, (int, float)) else None,
+        "quote_valid": quote_valid,
+        "quote_failure_reason": "" if quote_valid else (
+            "quote shorter than 20 characters" if len(quote) < 20 else
+            "quote not found verbatim in the extracted article text"
+        ),
+        "subject_conflict": subject_conflict,
+        "failure_reasons": reasons,
         "reason": clean_text(assessment.get("rationale", ""))[:280],
         "evidence_quote": quote[:300] if quote_valid else "",
-        "quote_valid": quote_valid,
     }
 
 
@@ -598,7 +657,10 @@ def classify_sources_with_ai(sources):
                 "For business_automation, require an SME/small-business context AND a concrete workflow, process or operational automation subject.",
                 "For digital_advertising, require paid advertising/social campaign subject matter AND lead, acquisition or campaign-performance substance.",
                 "For small_business_india, require an SME/MSME subject AND substantive digital adoption, market access or customer acquisition content.",
-                "Classify the actual article subject, not incidental entities mentioned in passing.",
+                "Classify the article primary subject from the headline and article body; incidental mentions of products, ecommerce, brands, software or artisans must not override an MSME/local-service article.",
+                "Use msme_or_small_business for articles primarily about MSMEs, small businesses or their digital adoption, even if products or vendors are mentioned as examples.",
+                "Use local_service_business only when the primary subject is a local provider such as a clinic, dental practice, salon, repair provider or professional practice.",
+                "Use product_brand_or_ecommerce only when the primary subject is a product brand, retailer, marketplace or ecommerce/social-commerce business.",
                 "evidence_quote must be copied verbatim from the supplied article body, at least 20 characters. Do not paraphrase it.",
                 "If the article is ambiguous or only tangentially related, return uncertain or not_relevant.",
                 "Confidence is a relevance judgment, not publisher credibility or truth verification."
@@ -668,7 +730,7 @@ def collect_sources():
             try:
                 response = requests.get(
                     feed_url, timeout=25,
-                    headers={"User-Agent": "EryxionContentResearch/3.4"},
+                    headers={"User-Agent": "EryxionContentResearch/3.5"},
                 )
                 response.raise_for_status()
                 root = ET.fromstring(response.content)
@@ -822,6 +884,14 @@ def collect_sources():
                 item["article_relevance_reason"] = semantic["reason"]
                 item["article_relevance_evidence_quote"] = semantic["evidence_quote"]
                 item["article_subject_type"] = semantic["subject_type"]
+                item["ai_relevance"] = semantic.get("ai_relevance")
+                item["ai_confidence"] = semantic.get("ai_confidence")
+                item["ai_subject_type"] = semantic.get("ai_subject_type")
+                item["deterministic_subject_type"] = semantic.get("deterministic_subject_type")
+                item["evidence_quote_valid"] = semantic.get("quote_valid", False)
+                item["evidence_quote_failure_reason"] = semantic.get("quote_failure_reason", "")
+                item["subject_conflict"] = semantic.get("subject_conflict", False)
+                item["semantic_failure_reasons"] = semantic.get("failure_reasons", [])
                 relevance_pass = semantic["passes"]
                 if item.get("query_id") == "local_business_presence":
                     relevance_pass = relevance_pass and details["passes"]
@@ -865,8 +935,18 @@ def collect_sources():
                     "article_relevance_score": item.get("article_relevance_score"),
                     "article_relevance_method": item.get("article_relevance_method", "not_assessed"),
                     "article_relevance_reason": item.get("article_relevance_reason", ""),
+                    "ai_relevance": item.get("ai_relevance"),
+                    "ai_confidence": item.get("ai_confidence"),
+                    "ai_subject_type": item.get("ai_subject_type"),
+                    "deterministic_subject_type": item.get("deterministic_subject_type"),
+                    "evidence_quote_valid": item.get("evidence_quote_valid"),
+                    "evidence_quote_failure_reason": item.get("evidence_quote_failure_reason", ""),
+                    "subject_conflict": item.get("subject_conflict"),
+                    "semantic_failure_reasons": item.get("semantic_failure_reasons", []),
+                    "article_relevance_groups_matched": item.get("article_relevance_groups_matched", []),
+                    "article_relevance_groups_required": item.get("article_relevance_groups_required", []),
                     "article_relevance_evidence_quote": item.get("article_relevance_evidence_quote", ""),
-                    "article_excerpt": (item.get("article_excerpt") or item.get("snippet") or "")[:900],
+                    "article_excerpt": (item.get("article_excerpt") or item.get("snippet") or "")[:1800],
                     "canonical_domain": item.get("canonical_domain"),
                     "url": item.get("resolved_url") or item.get("url"),
                 })
