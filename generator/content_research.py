@@ -803,7 +803,7 @@ def fallback_report(sources, reason):
         "limitations": [
             reason or "No recent sources passed the relevance filters.",
             "No opportunity is promoted without source-grounded synthesis.",
-            "Publisher credibility remains unassessed unless a transparent domain rule applies; article-theme concept groups are screening rules, not independent fact checks.",
+            "Semantic relevance is assessed by Workers AI with verbatim quote validation; deterministic concept groups are the labelled fallback when the classifier is unavailable. Neither verifies factual truth or publisher credibility.",
             "This report does not use Eryxion customer DMs, lead records, or private analytics.",
         ],
     }
@@ -926,7 +926,7 @@ def analyse(sources):
         "sources": compact_sources,
         "rules": [
             "Use only supplied source IDs. Never invent a source or claim.",
-            "Only verified article text that passed all theme-specific relevance groups can support an opportunity. RSS titles/snippets are discovery signals, not verified article evidence.",
+            "Only verified article text with article_relevance_pass=true and article_relevance_score >= 60 can support an opportunity. Semantic classifications must carry a verbatim article quote; the deterministic fallback is explicitly labelled. RSS titles/snippets are discovery signals, not verified article evidence.",
             "Exclude known aggregators and syndicated surfaces from independent evidence.",
             "Do not infer India relevance from a .in domain; require India signals in the article content.",
             "At least two relevant sources must share the same research theme and a specific topic cluster; generic small-business keyword overlap is insufficient.",
@@ -1069,7 +1069,7 @@ def analyse(sources):
             "limitations": [
                 "Google News RSS is a discovery feed, not a representative market survey.",
                 "Public-page extraction is best-effort; inaccessible pages are labelled RSS-snippet-only.",
-                "Theme matching, publisher tiers, geographic classification and syndication detection are screening rules, not independent fact-checking. Article verification and topical relevance are separate checks.",
+                "Semantic theme matching uses Workers AI with a verbatim evidence-quote check; deterministic concept groups are the labelled fallback. Article verification, topical relevance, geography and publisher credibility remain separate dimensions.",
                 "Known aggregators and low-relevance articles are excluded from opportunity evidence.",
                 "Market observations require corroboration from independent publisher domains; single-source claims are omitted.",
                 "Confidence is assigned by transparent source-count, domain-diversity and relevance rules; it is not a prediction of content performance.",
