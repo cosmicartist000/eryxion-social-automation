@@ -92,7 +92,7 @@ class ArticleText(HTMLParser):
             self.in_title = False
         if tag == "p" and self.in_paragraph:
             value = clean_text(" ".join(self._paragraph))
-            if len(value) > 45:
+            if len(value) > 45 and not is_boilerplate(value):
                 self.paragraphs.append(value[:900])
             self.in_paragraph = False
             self._paragraph = []
@@ -102,6 +102,27 @@ class ArticleText(HTMLParser):
             self.title_parts.append(data)
         if self.in_paragraph:
             self._paragraph.append(data)
+
+def is_boilerplate(value):
+    """Reject common consent, JavaScript, navigation and generic page-status text."""
+    text = clean_text(value).lower()
+    patterns = (
+        r"website works best with javascript enabled",
+        r"please enable javascript and reload",
+        r"enable javascript to continue",
+        r"you need to enable javascript",
+        r"we use cookies to improve",
+        r"this site uses cookies",
+        r"accept all cookies",
+        r"cookie settings",
+        r"skip to content",
+        r"subscribe to our newsletter",
+        r"sign up for our newsletter",
+        r"all rights reserved",
+        r"access denied",
+        r"enable cookies",
+    )
+    return any(re.search(pattern, text) for pattern in patterns)
 
 def clean_text(value):
     value = html.unescape(re.sub(r"<[^>]+>", " ", value or ""))
@@ -298,7 +319,7 @@ def enrich_article(source):
             parser.feed(response.text[:750000])
             page_title = clean_text(" ".join(parser.title_parts))[:300]
             title_match, title_score = _article_title_matches(source.get("title", ""), page_title)
-            paragraphs = parser.paragraphs[:10]
+            paragraphs = [p for p in parser.paragraphs if not is_boilerplate(p)][:10]
             excerpt = " ".join(paragraphs)[:4500]
             if not title_match:
                 last_error = "Publisher page title does not sufficiently match the discovered RSS article."
