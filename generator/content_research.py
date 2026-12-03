@@ -124,43 +124,89 @@ def relevance_score(title, snippet, search):
     score = min(100, len(hits) * 17 + (18 if search["id"].replace("_", " ") in text else 0))
     return score, []
 
+def _title_tokens(value):
+    value = re.sub(r"\\s+[|–—-]\\s+[^|–—-]{2,60}$", "", clean_text(value).lower())
+    stop = {"the", "and", "for", "with", "from", "that", "this", "how", "why", "what", "when", "your", "into", "are", "its"}
+    return {x for x in re.findall(r"[a-z0-9]{3,}", value) if x not in stop}
+
+
+def _is_article_url(url):
+    parsed = urlparse(url or "")
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    if not parsed.scheme.startswith("http") or not host or host == "news.google.com":
+        return False
+    path = parsed.path.strip("/")
+    return len(path.split("/")) >= 2 or bool(parsed.query and len(path) > 8)
+
+
+def _article_title_matches(rss_title, page_title):
+    expected, actual = _title_tokens(rss_title), _title_tokens(page_title)
+    if len(expected) < 3 or len(actual) < 3:
+        return False, 0.0
+    overlap = len(expected & actual)
+    score = overlap / max(1, len(expected))
+    return score >= 0.55 or (overlap >= 4 and overlap / max(1, len(expected | actual)) >= 0.38), score
+
+
 def enrich_article(source):
-    """Fetch the publisher URL supplied by Google News RSS; retain RSS evidence on failure."""
+    """Resolve the Google News item to an article and verify its identity before accepting text."""
+    source["verified_article"] = False
+    source["verification_status"] = "unverified"
     candidates = []
-    for candidate in (source.get("publisher_url"), source.get("url")):
+    # The RSS item link is article-level. The <source url> is commonly only a publisher homepage.
+    for candidate in (source.get("url"), source.get("publisher_url")):
         if candidate and candidate not in candidates:
-            candidates.append(candidate)
-    last_error = ""
+            if candidate == source.get("url") or _is_article_url(candidate):
+                candidates.append(candidate)
+    last_error = "No article-level publisher URL could be resolved."
     for target_url in candidates:
         try:
-            response = requests.get(target_url, timeout=12, allow_redirects=True,
-                                    headers={"User-Agent": "Mozilla/5.0 (compatible; EryxionResearch/3.1)"})
+            response = requests.get(
+                target_url, timeout=15, allow_redirects=True,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; EryxionResearch/3.2)"}
+            )
             response.raise_for_status()
             content_type = response.headers.get("Content-Type", "").lower()
             if "html" not in content_type and "text/" not in content_type:
-                last_error = "Publisher link did not return an HTML page."
+                last_error = "Resolved link did not return an HTML page."
+                continue
+            resolved_url = response.url
+            if not _is_article_url(resolved_url):
+                last_error = "Resolved publisher URL is a homepage or section landing page."
                 continue
             parser = ArticleText()
-            parser.feed(response.text[:500000])
-            paragraphs = parser.paragraphs[:8]
-            resolved_url = response.url
-            resolved_host = (urlparse(resolved_url).hostname or "").lower().removeprefix("www.")
-            if resolved_host and resolved_host != "news.google.com":
-                source["domain"] = resolved_host
-            source["resolved_url"] = resolved_url
-            source["article_title"] = clean_text(" ".join(parser.title_parts))[:300]
-            source["article_description"] = clean_text(parser.meta_description)[:900]
-            source["article_excerpt"] = " ".join(paragraphs)[:3500]
-            source["article_access"] = "public_page_excerpt" if (paragraphs or parser.meta_description) else "rss_snippet_only"
-            if source["article_access"] == "public_page_excerpt":
-                break
-            last_error = "Publisher page returned HTML but no usable article text."
+            parser.feed(response.text[:750000])
+            page_title = clean_text(" ".join(parser.title_parts))[:300]
+            title_match, title_score = _article_title_matches(source.get("title", ""), page_title)
+            paragraphs = parser.paragraphs[:10]
+            excerpt = " ".join(paragraphs)[:4500]
+            if not title_match:
+                last_error = "Publisher page title does not sufficiently match the discovered RSS article."
+                continue
+            if len(paragraphs) < 2 or len(excerpt) < 250:
+                last_error = "Matching page did not contain enough article-body text."
+                continue
+            host = (urlparse(resolved_url).hostname or "").lower().removeprefix("www.")
+            source.update({
+                "domain": host,
+                "resolved_url": resolved_url,
+                "article_title": page_title,
+                "article_title_match_score": round(title_score, 3),
+                "article_description": clean_text(parser.meta_description)[:900],
+                "article_excerpt": excerpt,
+                "article_access": "verified_article_text",
+                "verified_article": True,
+                "verification_status": "verified_title_body_and_article_url",
+                "evidence_type": "verified_public_article",
+            })
+            break
         except Exception as exc:
             last_error = str(exc)[:180]
-    if source.get("article_access") != "public_page_excerpt":
+    if not source.get("verified_article"):
         source["article_access"] = "rss_snippet_only"
-        if last_error:
-            source["fetch_note"] = last_error
+        source["verification_status"] = last_error
+        for key in ("article_excerpt", "article_description", "article_title", "resolved_url"):
+            source.pop(key, None)
     evidence = " ".join([source.get(k, "") for k in ("title", "snippet", "article_title", "article_description", "article_excerpt", "publisher", "publisher_url")]).lower()
     india_terms = ("india", "indian", "bharat", "rupee", "inr", "msme.gov.in", ".in/")
     other_terms = ("singapore", "malaysia", "united states", " u.s. ", "america", "united kingdom", " uk ", "australia", "canada", "europe", "germany", "france", "japan", "south korea")
@@ -222,13 +268,8 @@ def collect_sources():
         if len(items) >= MAX_SOURCES:
             break
 
-    # Enrich a bounded sample so one weekly run does not make excessive requests.
-    enriched = [enrich_article(item) for item in items[:16]]
-    enriched.extend(items[16:])
-    for item in enriched:
-        if item.get("article_excerpt") or item.get("article_description"):
-            item["evidence_type"] = "public_page_excerpt"
-    return enriched
+    # Verify every retained candidate; only verified article pages can support opportunities.
+    return [enrich_article(item) for item in items]
 
 def fallback_report(sources, reason):
     return {
@@ -285,7 +326,7 @@ def analyse(sources):
                     "evidence_scope": {"type": "string", "enum": ["published_discussion", "specific_report_or_study"]}
                 }, "required": ["observation", "source_ids", "evidence_scope"], "additionalProperties": False
             }},
-            "opportunities": {"type": "array", "maxItems": 6, "items": {
+            "opportunities": {"type": "array", "maxItems": 5, "items": {
                 "type": "object", "properties": {
                     "topic": {"type": "string"},
                     "audience_segment": {"type": "string"},
@@ -312,7 +353,9 @@ def analyse(sources):
         "sources": compact_sources,
         "rules": [
             "Use only supplied source IDs. Never invent a source or claim.",
-            "Use article excerpts when available; otherwise describe evidence as RSS title/snippet only.",
+            "Only verified article text can support an opportunity. RSS titles/snippets are discovery signals, not verified article evidence.",
+            "Each opportunity must be supported by at least two distinct verified articles from at least two independent publisher domains.",
+            "Require India-relevant evidence for every opportunity; if fewer than two independent verified India-relevant articles exist, return no opportunity.",
             "Every observation and opportunity must cite source IDs that directly support its specific subject.",
             "Do not combine unrelated sources merely to increase source count.",
             "For India-focused recommendations, never present international-only evidence as proof of Indian market behaviour; label international examples and do not target them as India market findings.",
@@ -358,7 +401,11 @@ def analyse(sources):
                 overlap = subject_terms.intersection(source_terms)
                 if len(overlap) >= 2 or (len(subject_terms) == 1 and len(overlap) == 1):
                     relevant.append(source)
-            if not relevant:
+            relevant = [s for s in relevant if s.get("verified_article") and s.get("article_access") == "verified_article_text"]
+            independent_urls = {s.get("resolved_url") for s in relevant if s.get("resolved_url")}
+            independent_domains = {s.get("domain") for s in relevant if s.get("domain") and s.get("domain") != "news.google.com"}
+            india_sources = [s for s in relevant if s.get("geographic_scope") == "india"]
+            if len(independent_urls) < 2 or len(independent_domains) < 2 or len(india_sources) < 2:
                 continue
             # Do not allow unsupported source IDs to inflate confidence.
             ids = [s["source_id"] for s in relevant]
@@ -369,16 +416,14 @@ def analyse(sources):
             clean = dict(item)
             clean["source_ids"] = ids
             scopes = {s.get("geographic_scope", "unclear") for s in relevant}
-            if scopes == {"international"}:
+            if "india" not in scopes:
                 continue
             clean["problem_basis"] = "reasonable_hypothesis"
             clean["evidence_count"] = len(relevant)
             clean["independent_domains"] = len({s.get("domain") for s in relevant if s.get("domain") and s.get("domain") != "news.google.com"})
-            clean["geographic_scope"] = "india" if "india" in scopes else "unclear"
+            clean["geographic_scope"] = "india"
             clean["confidence"] = confidence_from_evidence(relevant)
-            if clean["geographic_scope"] == "unclear":
-                clean["confidence"] = "low"
-            clean["evidence_note"] = "Based on public article excerpts" if any(s.get("article_excerpt") for s in relevant) else "Based on RSS titles/snippets only"
+            clean["evidence_note"] = "Verified article text from at least two independent India-relevant publisher domains"
             opportunities.append(clean)
 
         unique_opportunities = []
@@ -425,7 +470,7 @@ def analyse(sources):
             "sources": sources,
             "filtered_source_count": len(sources),
             "market_observations": observations,
-            "opportunities": opportunities[:6],
+            "opportunities": opportunities[:5],
             "limitations": [
                 "Google News RSS is a discovery feed, not a representative market survey.",
                 "Public-page extraction is best-effort; inaccessible pages are labelled RSS-snippet-only.",
@@ -444,7 +489,7 @@ def write_reports(report):
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     lines = [
-        "# Eryxion Weekly Content Research — v3.1", "",
+        "# Eryxion Weekly Content Research — v3.2", "",
         f"- Generated: {report.get('generated_at', 'unknown')}",
         f"- Status: {report.get('status', 'unknown')}",
         f"- Research window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
@@ -481,6 +526,7 @@ def write_reports(report):
         lines.append(f"  - Publisher tier: {source.get('publisher_tier', 'unassessed')} (heuristic)")
         lines.append(f"  - Relevance score: {source.get('relevance_score', 0)}/100; query: {source.get('query_id', '')}")
         lines.append(f"  - Evidence access: {source.get('article_access', 'RSS title/snippet only')}")
+        lines.append(f"  - Article verification: {source.get('verification_status', 'not attempted')}")
         lines.append(f"  - Publisher link: {source.get('publisher_url') or 'not supplied in RSS metadata'}")
         lines.append(f"  - Article link: {source.get('resolved_url') or source['url']}")
         excerpt = source.get("article_excerpt") or source.get("article_description") or source.get("snippet", "")
@@ -495,7 +541,7 @@ def main():
     sources = collect_sources()
     report = analyse(sources)
     write_reports(report)
-    print(f"CONTENT RESEARCH V3: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
+    print(f"CONTENT RESEARCH V3.2: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
 
 if __name__ == "__main__":
     main()
