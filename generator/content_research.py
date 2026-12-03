@@ -24,6 +24,8 @@ OUTPUT_MD = "reports/content_research.md"
 MAX_AGE_DAYS = 45
 MAX_SOURCES = 24
 MIN_RELEVANCE = 32
+MIN_ARTICLE_RELEVANCE = 48
+MIN_OBSERVATION_DOMAINS = 2
 
 SEARCHES = [
     {
@@ -145,6 +147,75 @@ def relevance_score(title, snippet, search):
     # Phrase hits count once; score is capped to avoid keyword stuffing.
     score = min(100, len(hits) * 17 + (18 if search["id"].replace("_", " ") in text else 0))
     return score, []
+
+
+def canonical_domain(url):
+    """Normalize common subdomains so mirrors do not count as independent publishers."""
+    host = (urlparse(url or "").hostname or "").lower().removeprefix("www.")
+    labels = [part for part in host.split(".") if part]
+    while labels and labels[0] in {"m", "amp", "mobile", "news", "edition", "feeds", "rss"}:
+        labels.pop(0)
+    if len(labels) <= 2:
+        return ".".join(labels)
+    compound_suffixes = {"co.in", "com.in", "org.in", "gov.in", "ac.in", "co.uk", "com.au", "co.nz"}
+    suffix = ".".join(labels[-2:])
+    return ".".join(labels[-3:]) if suffix in compound_suffixes else ".".join(labels[-2:])
+
+
+AGGREGATOR_DOMAINS = {
+    "dailyhunt.in", "flipboard.com", "smartnews.com", "news.google.com",
+    "newsbreak.com", "feedly.com",
+}
+
+
+def is_aggregator_source(source):
+    """Flag known aggregators and republishing surfaces; do not treat them as primary evidence."""
+    host = canonical_domain(source.get("resolved_url") or source.get("url") or source.get("publisher_url"))
+    publisher = (source.get("publisher") or "").lower()
+    title = (source.get("title") or "").lower()
+    return host in AGGREGATOR_DOMAINS or (
+        "dailyhunt" in publisher or "epaper" in title or "syndicated" in title
+    )
+
+
+def topic_terms(value):
+    stop = {
+        "with", "from", "that", "this", "their", "your", "about", "into", "more",
+        "than", "when", "what", "how", "business", "small", "local", "owners",
+        "customers", "content", "india", "indian", "using", "helps", "helping",
+        "across", "through", "based", "while", "could", "would", "should",
+    }
+    return set(re.findall(r"[a-z]{4,}", (value or "").lower())) - stop
+
+
+def article_relevance_score(source, search):
+    """Score the actual article body against its discovery theme, not just the RSS headline."""
+    title = source.get("article_title") or source.get("title", "")
+    body = source.get("article_excerpt") or source.get("article_description") or ""
+    text = (title + " " + body).lower()
+    phrases = [term for term in search["include"] if term in text]
+    title_hits = [term for term in search["include"] if term in title.lower()]
+    score = min(100, len(set(phrases)) * 12 + len(set(title_hits)) * 7)
+    return score
+
+
+def sources_share_topic(first, second, minimum_shared=2):
+    """Require a meaningful subject overlap; generic small-business terms do not count."""
+    a = topic_terms(" ".join((first.get("title", ""), first.get("article_excerpt", ""))))
+    b = topic_terms(" ".join((second.get("title", ""), second.get("article_excerpt", ""))))
+    shared = a & b
+    union = a | b
+    return len(shared) >= minimum_shared and len(shared) / max(1, len(union)) >= 0.08
+
+
+def has_independent_evidence(source_list, minimum_domains=2):
+    domains = {
+        canonical_domain(s.get("resolved_url") or s.get("url"))
+        for s in source_list
+        if s.get("verified_article") and s.get("resolved_url") and not is_aggregator_source(s)
+    }
+    return len(domains) >= minimum_domains
+
 
 def _title_tokens(value):
     value = re.sub(r"\s+[|–—-]\\s+[^|–—-]{2,60}$", "", clean_text(value).lower())
@@ -348,10 +419,13 @@ def enrich_article(source):
         source["verification_status"] = last_error
         for key in ("article_excerpt", "article_description", "article_title", "resolved_url"):
             source.pop(key, None)
-    evidence = " ".join([source.get(k, "") for k in ("title", "snippet", "article_title", "article_description", "article_excerpt", "publisher", "publisher_url")]).lower()
-    india_terms = ("india", "indian", "bharat", "rupee", "inr", "msme.gov.in", ".in/")
+    # Geography is derived from article content, never inferred from a .in host alone.
+    evidence = " ".join([source.get(k, "") for k in ("title", "article_title", "article_description", "article_excerpt")]).lower()
+    india_terms = ("india", "indian", "bharat", "rupee", "inr", "msme.gov.in", "indian rupees")
     other_terms = ("singapore", "malaysia", "united states", " u.s. ", "america", "united kingdom", " uk ", "australia", "canada", "europe", "germany", "france", "japan", "south korea")
-    source["geographic_scope"] = "india" if any(x in evidence for x in india_terms) else ("international" if any(x in evidence for x in other_terms) else "unclear")
+    has_india = any(x in evidence for x in india_terms)
+    has_other = any(x in evidence for x in other_terms)
+    source["geographic_scope"] = "mixed" if has_india and has_other else ("india" if has_india else ("international" if has_other else "unclear"))
     return source
 
 def collect_sources():
@@ -421,7 +495,35 @@ def collect_sources():
             host = (urlparse(publisher_article_url).hostname or "").lower().removeprefix("www.")
             item["domain"] = host
     # Only resolved publisher article pages can be fetched and verified as evidence.
-    return [enrich_article(item) for item in items]
+    enriched = [enrich_article(item) for item in items]
+    searches_by_id = {search["id"]: search for search in SEARCHES}
+    retained = []
+    seen_articles = set()
+    for item in enriched:
+        if not item.get("verified_article") or not item.get("resolved_url"):
+            item["research_filter_status"] = "excluded_unverified_article"
+            continue
+        search = searches_by_id.get(item.get("query_id"))
+        item["article_relevance_score"] = article_relevance_score(item, search) if search else 0
+        item["canonical_domain"] = canonical_domain(item.get("resolved_url"))
+        if item["article_relevance_score"] < MIN_ARTICLE_RELEVANCE:
+            item["research_filter_status"] = "excluded_low_article_relevance"
+            continue
+        if is_aggregator_source(item):
+            item["publisher_independence"] = "aggregator_or_syndication_surface"
+            item["research_filter_status"] = "excluded_aggregator"
+            continue
+        fingerprint = (item["canonical_domain"], re.sub(r"[^a-z0-9]+", " ", (item.get("article_title") or item["title"]).lower()).strip())
+        if fingerprint in seen_articles:
+            item["research_filter_status"] = "excluded_duplicate_article"
+            continue
+        seen_articles.add(fingerprint)
+        item["publisher_independence"] = "publisher_domain"
+        item["research_filter_status"] = "retained"
+        retained.append(item)
+    # Exact mirrors and repeat copies are removed; unique articles from the same publisher
+    # may remain visible but can never count as independent publisher evidence.
+    return retained
 
 def fallback_report(sources, reason):
     return {
@@ -505,13 +607,16 @@ def analyse(sources):
         "sources": compact_sources,
         "rules": [
             "Use only supplied source IDs. Never invent a source or claim.",
-            "Only verified article text can support an opportunity. RSS titles/snippets are discovery signals, not verified article evidence.",
+            "Only verified article text with article_relevance_score >= 48 can support an opportunity. RSS titles/snippets are discovery signals, not verified article evidence.",
+            "Exclude known aggregators and syndicated surfaces from independent evidence.",
+            "Do not infer India relevance from a .in domain; require India signals in the article content.",
+            "At least two relevant sources must share a specific topic cluster; generic small-business keyword overlap is insufficient.",
             "Each opportunity must be supported by at least two distinct verified articles from at least two independent publisher domains.",
-            "Require India-relevant evidence for every opportunity; if fewer than two independent verified India-relevant articles exist, return no opportunity.",
+            "Require at least two independent verified articles with article relevance >= 48 and India-specific article evidence for every opportunity; otherwise return no opportunity.",
             "Every observation and opportunity must cite source IDs that directly support its specific subject.",
             "Do not combine unrelated sources merely to increase source count.",
             "For India-focused recommendations, never present international-only evidence as proof of Indian market behaviour; label international examples and do not target them as India market findings.",
-            "Use resolved publisher domains, not news.google.com, for independent-source diversity.",
+            "Use normalized canonical publisher domains, not mirrors, aggregators, or news.google.com, for independent-source diversity.",
             "Avoid duplicate or near-duplicate opportunities with the same audience problem and content angle.",
             "Audience problems are hypotheses unless the supplied source explicitly documents the problem.",
             "Do not claim a trend, widespread behaviour, market size, demand, results or causation from a few articles.",
@@ -553,11 +658,24 @@ def analyse(sources):
                 overlap = subject_terms.intersection(source_terms)
                 if len(overlap) >= 2 or (len(subject_terms) == 1 and len(overlap) == 1):
                     relevant.append(source)
-            relevant = [s for s in relevant if s.get("verified_article") and s.get("article_access") == "verified_article_text"]
+            relevant = [
+                s for s in relevant
+                if s.get("verified_article")
+                and s.get("article_access") == "verified_article_text"
+                and s.get("article_relevance_score", 0) >= MIN_ARTICLE_RELEVANCE
+                and not is_aggregator_source(s)
+                and s.get("geographic_scope") == "india"
+            ]
+            # The supporting articles must corroborate the same specific subject,
+            # not merely share broad words such as "business" or "customers".
+            if len(relevant) < 2 or not any(
+                sources_share_topic(relevant[i], relevant[j])
+                for i in range(len(relevant)) for j in range(i + 1, len(relevant))
+            ):
+                continue
             independent_urls = {s.get("resolved_url") for s in relevant if s.get("resolved_url")}
-            independent_domains = {s.get("domain") for s in relevant if s.get("domain") and s.get("domain") != "news.google.com"}
-            india_sources = [s for s in relevant if s.get("geographic_scope") == "india"]
-            if len(independent_urls) < 2 or len(independent_domains) < 2 or len(india_sources) < 2:
+            independent_domains = {canonical_domain(s.get("resolved_url")) for s in relevant if s.get("resolved_url")}
+            if len(independent_urls) < 2 or len(independent_domains) < 2 or not has_independent_evidence(relevant):
                 continue
             # Do not allow unsupported source IDs to inflate confidence.
             ids = [s["source_id"] for s in relevant]
@@ -608,13 +726,21 @@ def analyse(sources):
                 source_terms = set(re.findall(r"[a-z]{4,}", source_text))
                 if len(obs_terms.intersection(source_terms)) >= 2:
                     supported_sources.append(source_id)
-            # Keep observations narrow and source-specific; do not merge unrelated articles.
-            for source_id in supported_sources:
-                observations.append({
-                    "observation": observation,
-                    "source_ids": [source_id],
-                    "evidence_scope": "published_discussion"
-                })
+            # A market observation requires corroboration from independent publishers
+            # covering the same subject. Single-article claims are omitted, not generalized.
+            supported = [source_by_id[sid] for sid in supported_sources]
+            if len(supported) < 2 or not has_independent_evidence(supported):
+                continue
+            if not any(
+                sources_share_topic(supported[i], supported[j])
+                for i in range(len(supported)) for j in range(i + 1, len(supported))
+            ):
+                continue
+            observations.append({
+                "observation": observation,
+                "source_ids": [s["source_id"] for s in supported],
+                "evidence_scope": "corroborated_published_discussion"
+            })
         return {
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "status": "cloudflare_workers_ai",
@@ -628,7 +754,9 @@ def analyse(sources):
             "limitations": [
                 "Google News RSS is a discovery feed, not a representative market survey.",
                 "Public-page extraction is best-effort; inaccessible pages are labelled RSS-snippet-only.",
-                "Keyword relevance and publisher tiers are heuristics, not independent fact-checking.",
+                "Article relevance, publisher tiers, geographic classification and syndication detection are heuristics, not independent fact-checking.",
+                "Known aggregators and low-relevance articles are excluded from opportunity evidence.",
+                "Market observations require corroboration from independent publisher domains; single-source claims are omitted.",
                 "Confidence is assigned by transparent source-count, domain-diversity and relevance rules; it is not a prediction of content performance.",
                 "Audience problems marked as hypotheses are not verified customer research.",
                 "A human must open and review cited sources before using any idea."
@@ -643,7 +771,7 @@ def write_reports(report):
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     lines = [
-        "# Eryxion Weekly Content Research — v3.2", "",
+        "# Eryxion Weekly Content Research — v3.3", "",
         f"- Generated: {report.get('generated_at', 'unknown')}",
         f"- Status: {report.get('status', 'unknown')}",
         f"- Research window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
@@ -695,7 +823,7 @@ def main():
     sources = collect_sources()
     report = analyse(sources)
     write_reports(report)
-    print(f"CONTENT RESEARCH V3.2: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
+    print(f"CONTENT RESEARCH V3.3: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
 
 if __name__ == "__main__":
     main()
