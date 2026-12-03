@@ -188,6 +188,19 @@ def topic_terms(value):
     return set(re.findall(r"[a-z]{4,}", (value or "").lower())) - stop
 
 
+def geographic_scope_from_article(source):
+    """Classify geography from article text only; publisher TLD is not evidence."""
+    evidence = " ".join([
+        source.get(k, "") for k in
+        ("title", "article_title", "article_description", "article_excerpt")
+    ]).lower()
+    india_terms = ("india", "indian", "bharat", "rupee", "inr", "msme.gov.in", "indian rupees")
+    other_terms = ("singapore", "malaysia", "united states", " u.s. ", "america", "united kingdom", " uk ", "australia", "canada", "europe", "germany", "france", "japan", "south korea")
+    has_india = any(term in evidence for term in india_terms)
+    has_other = any(term in evidence for term in other_terms)
+    return "mixed" if has_india and has_other else ("india" if has_india else ("international" if has_other else "unclear"))
+
+
 def article_relevance_score(source, search):
     """Score the actual article body against its discovery theme, not just the RSS headline."""
     title = source.get("article_title") or source.get("title", "")
@@ -419,13 +432,7 @@ def enrich_article(source):
         source["verification_status"] = last_error
         for key in ("article_excerpt", "article_description", "article_title", "resolved_url"):
             source.pop(key, None)
-    # Geography is derived from article content, never inferred from a .in host alone.
-    evidence = " ".join([source.get(k, "") for k in ("title", "article_title", "article_description", "article_excerpt")]).lower()
-    india_terms = ("india", "indian", "bharat", "rupee", "inr", "msme.gov.in", "indian rupees")
-    other_terms = ("singapore", "malaysia", "united states", " u.s. ", "america", "united kingdom", " uk ", "australia", "canada", "europe", "germany", "france", "japan", "south korea")
-    has_india = any(x in evidence for x in india_terms)
-    has_other = any(x in evidence for x in other_terms)
-    source["geographic_scope"] = "mixed" if has_india and has_other else ("india" if has_india else ("international" if has_other else "unclear"))
+    source["geographic_scope"] = geographic_scope_from_article(source)
     return source
 
 def collect_sources():
@@ -544,7 +551,7 @@ def fallback_report(sources, reason):
 
 def confidence_from_evidence(source_list):
     domains = {s.get("domain") for s in source_list if s.get("domain") and s.get("domain") != "news.google.com"}
-    avg_relevance = sum(s.get("relevance_score", 0) for s in source_list) / max(1, len(source_list))
+    avg_relevance = sum(s.get("article_relevance_score", s.get("relevance_score", 0)) for s in source_list) / max(1, len(source_list))
     strong_publishers = sum(s.get("publisher_tier") in ("official", "research", "established_media") for s in source_list)
     if len(source_list) >= 3 and len(domains) >= 2 and avg_relevance >= 55 and strong_publishers >= 2:
         return "high"
@@ -567,7 +574,9 @@ def analyse(sources):
         "article_excerpt": s.get("article_excerpt", ""),
         "article_description": s.get("article_description", ""),
         "article_access": s.get("article_access", "not_fetched"),
-        "relevance_score": s["relevance_score"], "domain": s["domain"],
+        "relevance_score": s["relevance_score"], "article_relevance_score": s.get("article_relevance_score", 0),
+        "canonical_domain": s.get("canonical_domain", ""), "publisher_independence": s.get("publisher_independence", ""),
+        "domain": s["domain"],
         "geographic_scope": s.get("geographic_scope", "unclear"),
     } for s in sources]
     schema = {
