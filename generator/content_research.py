@@ -929,10 +929,10 @@ def collect_sources():
                 item["article_relevance_score"] = details["score"]
                 item["article_relevance_method"] = "deterministic_concept_groups_fallback"
                 item["article_relevance_reason"] = "Semantic classifier did not return an assessment; deterministic concept groups used."
-                quote = deterministic_evidence_quote(item)
-                item["article_relevance_evidence_quote"] = quote
-                item["evidence_quote_valid"] = bool(quote)
-                item["evidence_quote_failure_reason"] = "" if quote else "no article sentence of at least 20 characters available"
+                fallback_quote = deterministic_evidence_quote(item)
+                item["article_relevance_evidence_quote"] = fallback_quote
+                item["evidence_quote_valid"] = bool(fallback_quote)
+                item["evidence_quote_failure_reason"] = "" if fallback_quote else "no article sentence of at least 20 characters available"
                 item["article_subject_type"] = details["article_subject_type"]
                 quality = source_quality_assessment(item)
                 item["source_quality"] = quality["label"]
@@ -940,14 +940,14 @@ def collect_sources():
                 item["semantic_failure_reasons"] = []
                 if not details["passes"]:
                     item["semantic_failure_reasons"].append("article_theme_evidence_incomplete")
-                if not quote:
+                if not fallback_quote:
                     item["semantic_failure_reasons"].append("evidence_quote_missing_or_not_verbatim")
                 if item["geographic_scope"] != "india":
                     item["semantic_failure_reasons"].append("out_of_scope_geography")
                 if quality["excluded"]:
                     item["semantic_failure_reasons"].append("promotional_or_low_quality_source")
-                item["semantic_evidence_score"] = 100 if details["passes"] and quote else 0
-                relevance_pass = details["passes"] and bool(quote) and item["geographic_scope"] == "india" and not quality["excluded"]
+                item["semantic_evidence_score"] = 100 if details["passes"] and fallback_quote else 0
+                relevance_pass = details["passes"] and bool(fallback_quote) and item["geographic_scope"] == "india" and not quality["excluded"]
             item["article_relevance_groups_matched"] = details["matched_groups"]
             item["article_relevance_groups_required"] = details["required_groups"]
             item["article_relevance_pass"] = relevance_pass
