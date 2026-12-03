@@ -125,7 +125,7 @@ def relevance_score(title, snippet, search):
     return score, []
 
 def _title_tokens(value):
-    value = re.sub(r"\\s+[|–—-]\\s+[^|–—-]{2,60}$", "", clean_text(value).lower())
+    value = re.sub(r"\s+[|–—-]\\s+[^|–—-]{2,60}$", "", clean_text(value).lower())
     stop = {"the", "and", "for", "with", "from", "that", "this", "how", "why", "what", "when", "your", "into", "are", "its"}
     return {x for x in re.findall(r"[a-z0-9]{3,}", value) if x not in stop}
 
