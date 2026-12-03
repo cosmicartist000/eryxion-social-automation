@@ -112,11 +112,13 @@ This is advisory only. It never changes queue items, captions, images, approvals
 The content intelligence workflow runs `generator/content_research.py` to discover public articles relevant to Eryxion's Indian small-business audience and services.
 
 Version 3.2 strengthens article-level verification:
-- Treats the Google News RSS item link as the article-level redirect and attempts it before any publisher URL.
-- Does not use publisher homepage URLs as article evidence.
+- Resolves modern opaque Google News RSS article IDs through Google's signature-plus-batched-RPC flow; ordinary HTTP redirects and base64 decoding are not treated as reliable resolvers.
+- Supports an optional GOOGLE_NEWS_SOCS_COOKIE Actions secret override for environments where Google's consent response changes.
+- Fetches the resolved publisher article URL, never the Google News wrapper or publisher homepage as a substitute article.
 - Rejects resolved homepages and section landing pages.
 - Requires the resolved page title to match the RSS-discovered article title and requires substantive article-body text before marking a source as verified.
 - Keeps unverified sources as RSS-discovery evidence only; they cannot support a content opportunity.
+- Runs offline unit tests for URL extraction, batched RPC parsing and homepage rejection before the research job.
 - Requires at least two distinct verified article URLs from at least two independent publisher domains, with India-relevant evidence, before an opportunity can pass.
 - Deduplicates opportunities and limits the report to a maximum of five supported opportunities; zero is valid when evidence is insufficient.
 
