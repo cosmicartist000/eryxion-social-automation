@@ -560,7 +560,7 @@ def enrich_article(source):
 def deterministic_evidence_quote(source):
     """Select an exact sentence from verified article text for classifier-unavailable fallback."""
     excerpt = clean_text(source.get("article_excerpt", ""))
-    for sentence in re.split(r"(?<=[.!?])\\s+", excerpt):
+    for sentence in re.split(r"(?<=[.!?])\s+", excerpt):
         quote = clean_text(sentence)
         if len(quote) >= 20 and quote.lower() in excerpt.lower():
             return quote[:300]
