@@ -137,7 +137,19 @@ def _is_article_url(url):
     if not parsed.scheme.startswith("http") or not host or host == "news.google.com":
         return False
     path = parsed.path.strip("/")
-    return len(path.split("/")) >= 2 or bool(parsed.query and len(path) > 8)
+    if not path:
+        return False
+    parts = [part for part in path.split("/") if part]
+    section_only = {
+        "news", "business", "technology", "tech", "markets", "world", "india",
+        "latest", "category", "categories", "tag", "tags", "topics", "search",
+        "blog", "insights", "media", "press", "about", "contact",
+    }
+    # A one-segment slug can be a valid article. Let title/body verification
+    # decide, but reject common section and utility landing paths up front.
+    if len(parts) == 1 and parts[0].lower() in section_only:
+        return False
+    return True
 
 
 def _article_title_matches(rss_title, page_title):
@@ -569,6 +581,8 @@ def analyse(sources):
             supported_sources = []
             for source_id in dict.fromkeys(str(x) for x in obs.get("source_ids", []) if str(x) in source_by_id):
                 source = source_by_id[source_id]
+                if not source.get("verified_article") or not source.get("resolved_url"):
+                    continue
                 source_text = " ".join(source.get(k, "") for k in ("title", "snippet", "article_title", "article_description", "article_excerpt")).lower()
                 source_terms = set(re.findall(r"[a-z]{4,}", source_text))
                 if len(obs_terms.intersection(source_terms)) >= 2:
