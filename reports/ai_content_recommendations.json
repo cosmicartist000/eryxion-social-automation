@@ -1,28 +1,31 @@
 {
-  "evidence_summary": "NO USABLE PERFORMANCE DATA. There are no usable performance records. Performance-based learning is blocked until Meta Insights access is restored. Performance-based conclusions are not possible until Meta Insights access is restored.",
+  "evidence_summary": "NO USABLE PERFORMANCE DATA. There are 6 queued posts and 1 published post. However, no measured posts are available, and only 0 published post(s) returned usable Instagram Insights. The sample size is inadequate for reliable performance comparisons. Performance-based conclusions are not possible until Meta Insights access is restored.",
   "what_is_working": [
-    "Content mix and strategy metadata are available for analysis."
+    "Content mix: The queue has a diverse mix of categories, including AI & Automation, Branding, Business Education, Digital Marketing, Meta Ads, and Web Design.",
+    "Strategy metadata: The queue has a mix of campaign themes, strategic angles, target audiences, and funnel stages."
   ],
   "risks_and_gaps": [
     "Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.",
-    "Insufficient data for performance comparisons.",
-    "Meta Insights access is currently blocked.",
-    "Only 1 published post exists, which is insufficient for reliable analysis."
+    "Inadequate sample size: There are no measured posts, and only 0 published post(s) returned usable Instagram Insights. This prevents reliable performance comparisons.",
+    "Insights access: Meta Insights access is currently blocked, preventing performance-based learning.",
+    "Content quality: The quality of the content mix and strategy metadata is not evaluated in this report.",
+    "Approval status: Some posts are pending review, while others are approved. This may indicate a need for review and approval processes."
   ],
   "recommendations": [
     "Collect at least 3-5 measured posts before treating a pattern as a performance trend.",
     "Restore Meta Insights access to enable performance-based learning.",
-    "Publish more posts to increase the sample size for analysis."
+    "Review and evaluate the content mix and strategy metadata to ensure quality and alignment with business goals.",
+    "Implement a review and approval process to ensure that all posts meet quality and approval standards."
   ],
   "experiments_for_next_week": [
-    "Publish 2-3 new posts across different categories.",
-    "Collect and analyze the performance data for these new posts.",
-    "Compare the performance of the new posts with the existing published post."
+    "A/B testing of different content formats (e.g., image, video, or carousel) to evaluate their performance.",
+    "Experimentation with different scheduling times to optimize post visibility and engagement.",
+    "Testing of different target audiences to evaluate their response to specific content and messaging."
   ],
   "analysis_status": "cloudflare_workers_ai",
   "model": "@cf/meta/llama-3.1-8b-instruct",
   "human_review_required": true,
-  "generated_at": "2026-12-03T05:13:49.613566+00:00",
+  "generated_at": "2026-12-03T05:28:18.308597+00:00",
   "source_report": "reports/weekly_content_intelligence.json",
   "source_summary": {
     "queue_posts": 6,
