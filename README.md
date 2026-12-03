@@ -107,28 +107,24 @@ The analyst reviews available metrics, campaign metadata and the content queue. 
 
 This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
 
-## 10. AI content research agent (v3.5)
+## 10. AI content research agent (v3.6)
 
 The content intelligence workflow runs `generator/content_research.py` to discover public articles relevant to Eryxion's Indian small-business audience and services.
 
-Version 3.4 fixes the research pipeline rather than loosening evidence thresholds:
-- Expands each research theme into three concise India-focused discovery queries. RSS title/snippet keyword matches are used only to rank candidates, never to discard them before article verification; up to 12 candidates per theme and 64 overall can proceed to verification. The report distinguishes raw feed volume, recent unique candidates, selected candidates and verified articles.
-- Separates discovery screening from article-level relevance. Workers AI semantically classifies verified article text before synthesis. Every accepted classification must include a verbatim evidence quote checked against the fetched article body; unsupported model judgments are rejected. A clearly labelled deterministic concept-group fallback is used if the classifier is unavailable.
-- Requires both a local-service-business subject (such as clinics, dental practices, salons, coaching or repair providers) and an online-discovery/website mechanism for local-service website research. Product brands and social-commerce stories are classified separately and rejected from that theme.
-- Uses article-focused extraction through Trafilatura, with a conservative paragraph fallback, rather than relying only on the first few HTML paragraph tags.
-- Uses a bundled Public Suffix List via tldextract to identify registrable publisher domains correctly, including compound suffixes such as .com.sg, .co.za and .co.in.
-- Keeps article verification, semantic topical relevance, business-subject classification, geography and publisher credibility as separate dimensions.
-- Classifies the primary article subject using headline and opening context; incidental mentions of products, ecommerce or vendors must not override an MSME/local-service article.
-- Treats the AI subject label as an auditable classification rather than a universal relevance gate. Local-service research still requires an independently classified local service provider plus deterministic website/discovery evidence.
-- Records the AI relevance label, confidence, AI and deterministic subject types, verbatim-quote validation, quote failure reason, subject conflict, matched/required evidence groups and explicit semantic rejection reasons for every rejected article.
-- Includes a larger rejected-article excerpt to make quote and subject decisions easier to audit.
-- Requires corroborating articles to match the same research theme and specific topic, and to come from distinct registrable publisher domains.
-- Adds per-query feed diagnostics, raw-versus-selected candidate counts, classifier assessment counts, article-level rejection reasons and evidence excerpts. Empty reports distinguish discovery failure, article-verification failure, relevance failure and AI unavailability.
-- Keeps the two-independent-source evidence rule. It does not manufacture opportunities to fill a quota; zero remains a valid result.
+Version 3.6 corrects the semantic false-negative problem without relaxing evidence requirements:
+- Removes the Workers AI confidence number from the acceptance gate. The raw model value is retained only as an audit diagnostic; a zero or missing value cannot independently reject an otherwise supported article.
+- Requires the model to classify the article as relevant, a verbatim quote of at least 20 characters from the fetched article body, and every deterministic concept group required by that article's research theme.
+- Computes an evidence-completeness score from explicit checks. This score is not a measure of publisher credibility, factual truth, or predicted content performance.
+- Keeps local-service research strict: the deterministic primary subject must be a real local service provider, and both service-provider and online-presence evidence groups must match.
+- Excludes sources without India-specific article evidence, international/mixed-geography stories, known promotional press-release surfaces and agency announcement placements, plus obvious agency-directory/listicle results. These exclusions are recorded with explicit reasons.
+- Preserves article URL/title/body verification, aggregator and syndication checks, distinct registrable publisher domains, topic-level corroboration and the minimum of two independent credible sources before a market observation or opportunity can be promoted.
+- Records AI relevance, raw AI confidence, matched and required evidence groups, quote validation, source-quality label, geographic scope and rejection reasons for audit.
+- Keeps discovery broad: RSS title/snippet matches rank candidates but do not replace article-level verification and evidence gates. No opportunity is fabricated to fill a quota; zero remains a valid result.
+
 It creates:
 - `reports/content_research.md` — readable research brief with evidence notes and source register.
 - `reports/content_research.json` — structured source and opportunity data.
 
-Important limitations: Google News RSS is a discovery feed, not a representative market survey. Public-page extraction is best-effort and does not bypass paywalls or access controls. Semantic relevance uses Workers AI with verbatim quote validation and explicit gate diagnostics; deterministic concept groups are the fallback when the classifier is unavailable. Neither verifies factual truth or publisher credibility. Publisher credibility remains unassessed unless a transparent rule applies. Evidence confidence is not a prediction of post performance. Review each linked source before using an idea.
+Important limitations: Google News RSS is a discovery feed, not a representative market survey. Public-page extraction is best-effort and does not bypass paywalls or access controls. Semantic relevance does not verify factual truth; publisher/source-quality exclusions are transparent heuristics, not a universal credibility ranking. Review each linked source before using an idea.
 
 This remains a research-only workflow. It does not change topics.json, the publishing queue, captions, images, approval states, schedules or Meta publishing. Eryxion's publishing cadence remains exactly three posts per week; research opportunities are suggestions, not extra posts. A human must review and approve ideas before they are used.
