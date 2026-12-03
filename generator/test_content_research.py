@@ -245,7 +245,7 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         self.assertFalse(result["quote_valid"])
         self.assertEqual(
             set(result["failure_reasons"]),
-            {"ai_relevance_not_relevant", "ai_confidence_below_70_or_invalid", "evidence_quote_missing_or_not_verbatim"},
+            {"ai_relevance_not_relevant", "evidence_quote_missing_or_not_verbatim"},
         )
         self.assertIn("not found verbatim", result["quote_failure_reason"])
 
@@ -333,6 +333,80 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         self.assertEqual(research.COLLECTION_DIAGNOSTICS["selected_count"], 1)
         self.assertEqual(research.COLLECTION_DIAGNOSTICS["filter_counts"]["excluded_unverified_article"], 1)
 
+
+
+    def test_zero_ai_confidence_does_not_reject_complete_evidence(self):
+        source = {
+            "query_id": "business_automation",
+            "title": "Indian MSMEs adopt workflow automation for invoice processing",
+            "article_title": "Indian MSMEs adopt workflow automation for invoice processing",
+            "article_excerpt": "Indian MSMEs are adopting workflow automation and AI tools to reduce manual invoice processing and improve operations.",
+        }
+        assessment = {
+            "relevance": "relevant", "subject_type": "msme_or_small_business",
+            "confidence": 0, "rationale": "Complete evidence.",
+            "evidence_quote": "workflow automation and AI tools to reduce manual invoice processing",
+        }
+        result = research.validate_ai_article_classification(source, assessment)
+        self.assertTrue(result["passes"])
+        self.assertEqual(result["ai_confidence"], 0)
+        self.assertEqual(result["evidence_score"], 100)
+        self.assertEqual(set(result["matched_groups"]), {"sme_context", "automation_problem"})
+
+    def test_missing_theme_evidence_group_still_fails_with_valid_quote(self):
+        source = {
+            "query_id": "small_business_india",
+            "title": "Jacinth Finvest discusses India's MSME credit gap",
+            "article_title": "Jacinth Finvest discusses India's MSME credit gap",
+            "article_excerpt": "India's MSME credit gap requires better access to finance. The company provides technology-enabled lending and trust.",
+        }
+        assessment = {
+            "relevance": "relevant", "subject_type": "msme_or_small_business",
+            "confidence": 99, "rationale": "SME context only.",
+            "evidence_quote": "India's MSME credit gap requires better access to finance",
+        }
+        result = research.validate_ai_article_classification(source, assessment)
+        self.assertFalse(result["passes"])
+        self.assertIn("article_theme_evidence_incomplete", result["failure_reasons"])
+        self.assertEqual(result["matched_groups"], ["sme_context"])
+
+    def test_promotional_press_release_is_excluded(self):
+        source = {
+            "query_id": "local_business_presence",
+            "title": "Bangalore Healthcare Marketing Agency Studio Hap",
+            "article_title": "Bangalore Healthcare Marketing Agency Studio Hap",
+            "resolved_url": "https://businessnewsthisweek.com/story/agency",
+            "article_excerpt": "Indian dental clinics use websites and online booking to attract patients. This press release announces the agency's services.",
+        }
+        result = research.source_quality_assessment(source)
+        self.assertTrue(result["excluded"])
+        self.assertEqual(result["label"], "promotional_press_release")
+
+    def test_issuewire_brand_announcement_is_excluded(self):
+        source = {
+            "query_id": "local_business_presence",
+            "title": "Onyx Growth Labs Helping Brands to Get Found in Google and AI Search Results",
+            "resolved_url": "https://www.issuewire.com/onyx-growth-labs",
+            "article_excerpt": "Indian local service businesses use websites and local search. The agency announces its search services.",
+        }
+        self.assertTrue(research.source_quality_assessment(source)["excluded"])
+
+    def test_india_and_dubai_export_story_is_not_india_only_evidence(self):
+        source = {
+            "query_id": "business_automation",
+            "title": "How Indian IT Companies Can Win AI and Software Projects in Dubai",
+            "article_title": "How Indian IT Companies Can Win AI and Software Projects in Dubai",
+            "article_excerpt": "Indian IT companies are pursuing software projects in Dubai and the UAE.",
+        }
+        assessment = {
+            "relevance": "relevant", "subject_type": "technology_vendor",
+            "confidence": 100, "rationale": "Export market story.",
+            "evidence_quote": "Indian IT companies are pursuing software projects in Dubai",
+        }
+        result = research.validate_ai_article_classification(source, assessment)
+        self.assertFalse(result["passes"])
+        self.assertEqual(result["geographic_scope"], "mixed")
+        self.assertIn("out_of_scope_geography", result["failure_reasons"])
 
 
 if __name__ == "__main__":
