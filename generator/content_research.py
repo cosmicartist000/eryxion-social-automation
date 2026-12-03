@@ -24,8 +24,8 @@ MODEL = "@cf/meta/llama-3.1-8b-instruct"
 OUTPUT_JSON = "reports/content_research.json"
 OUTPUT_MD = "reports/content_research.md"
 MAX_AGE_DAYS = 45
-MAX_SOURCES = 48
-MAX_CANDIDATES_PER_QUERY = 8
+MAX_SOURCES = 64
+MAX_CANDIDATES_PER_THEME = 12
 MIN_RELEVANCE = 32
 MIN_ARTICLE_RELEVANCE = 60
 TLD_EXTRACT = tldextract.TLDExtract(suffix_list_urls=())
@@ -37,9 +37,9 @@ SEARCHES = [
         "id": "small_business_india",
         "theme": "Small-business digital adoption and customer acquisition",
         "queries": [
-            "India MSME digital adoption small business customer acquisition case study",
-            "India small business online customer acquisition digital tools survey report",
-            "Indian MSME digital transformation market access website marketing report",
+            '"India MSME" ("digital adoption" OR "online presence" OR "customer acquisition")',
+            'India ("small business" OR MSME) (website OR "digital tools" OR "online sales")',
+            '"Indian entrepreneurs" small business customer acquisition digital marketing',
         ],
         "include": ["small business", "small businesses", "msme", "sme", "small enterprise", "entrepreneur", "digital adoption", "digital transformation", "customer acquisition", "online presence", "market access"],
         "exclude": ["credit card", "banking", "loan", "furniture market", "real estate market", "stock market", "crypto", "black friday", "consumer electronics"],
@@ -52,9 +52,9 @@ SEARCHES = [
         "id": "local_business_presence",
         "theme": "Web presence and customer acquisition for local service businesses",
         "queries": [
-            "India local service businesses website online presence customer enquiries clinic dental salon",
-            "India clinics dentists salons Google Business Profile website local search customer acquisition",
-            "Indian local businesses websites online booking trust service providers",
+            '"dental clinics" India (website OR "online booking" OR "Google Business Profile")',
+            'India (dentists OR salons OR clinics) ("local search" OR website OR "online booking")',
+            '"local service businesses" India (website OR leads OR enquiries)',
         ],
         "include": ["local business", "small business", "service business", "website", "web presence", "online presence", "google business profile", "local search", "customer trust", "digital presence", "india", "indian"],
         "exclude": ["e-commerce brand launch", "fashion collection", "furniture market", "real estate market", "consumer electronics", "black friday"],
@@ -67,9 +67,9 @@ SEARCHES = [
         "id": "business_automation",
         "theme": "Practical AI and workflow automation for Indian SMEs",
         "queries": [
-            "India MSME small business workflow automation AI operations case study",
-            "Indian SMEs automation business process productivity AI adoption survey",
-            "India small business AI automation accounting customer support operations",
+            'India MSME ("workflow automation" OR automation) (AI OR operations OR productivity)',
+            'India "small business" (automate OR automation) (invoices OR support OR inventory)',
+            'Indian SMEs "business process automation" case study',
         ],
         "include": ["workflow", "automation", "small business", "small businesses", "sme", "msme", "business process", "operations", "artificial intelligence", "generative ai", "agentic ai", "productivity"],
         "exclude": ["enterprise cybersecurity", "military", "weapons", "consumer gadget", "stock market", "crypto", "job opening"],
@@ -82,9 +82,9 @@ SEARCHES = [
         "id": "digital_advertising",
         "theme": "Paid social advertising and lead generation for Indian small businesses",
         "queries": [
-            "India small business Meta Facebook Instagram ads lead generation case study",
-            "Indian local businesses paid social advertising customer acquisition leads",
-            "India SME digital advertising campaign measurement conversion tracking",
+            'India "Meta ads" small business leads case study',
+            'India ("Facebook ads" OR "Instagram ads") (SME OR "small business") leads',
+            'India small business "paid social" advertising customers',
         ],
         "include": ["small business", "small businesses", "local business", "meta ads", "facebook ads", "instagram ads", "paid social", "lead generation", "digital advertising", "campaign measurement", "conversion tracking", "advertising"],
         "exclude": ["black friday", "retail sales", "election campaign", "political advertising", "stock market", "crypto"],
@@ -643,41 +643,68 @@ def classify_sources_with_ai(sources):
 
 
 def collect_sources():
-    items, seen = [], set()
+    """Discover broadly, rank candidates softly, then verify and classify article bodies."""
+    items, selected_by_url = [], {}
     cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
     feed_errors = []
+    query_diagnostics = []
+    raw_feed_items = 0
+    recent_feed_items = 0
+    stale_feed_items = 0
+    malformed_feed_items = 0
+
     for search in SEARCHES:
+        theme_candidates = {}
         for variant_index, query_text in enumerate(search.get("queries", [search.get("query", "")]), 1):
-            url = "https://news.google.com/rss/search?q=" + quote(query_text) + "&hl=en-IN&gl=IN&ceid=IN:en"
+            feed_url = (
+                "https://news.google.com/rss/search?q=" + quote(query_text)
+                + "&hl=en-IN&gl=IN&ceid=IN:en"
+            )
+            variant_items = {}
+            raw_count = recent_count = stale_count = malformed_count = 0
             try:
-                response = requests.get(url, timeout=25, headers={"User-Agent": "EryxionContentResearch/3.4"})
+                response = requests.get(
+                    feed_url, timeout=25,
+                    headers={"User-Agent": "EryxionContentResearch/3.4"},
+                )
                 response.raise_for_status()
                 root = ET.fromstring(response.content)
-                accepted_for_query = 0
-                for node in root.findall("./channel/item"):
+                nodes = root.findall("./channel/item")
+                raw_count = len(nodes)
+                raw_feed_items += raw_count
+                for node in nodes:
                     title = clean_text(node.findtext("title") or "")
                     link = (node.findtext("link") or "").strip()
                     snippet = clean_text(node.findtext("description") or "")
                     pub = (node.findtext("pubDate") or "").strip()
                     source_node = node.find("source")
                     publisher = clean_text(source_node.text if source_node is not None else "")
-                    publisher_url = (source_node.attrib.get("url", "").strip()
-                                     if source_node is not None else "")
-                    if not title or not link or link in seen:
+                    publisher_url = (
+                        source_node.attrib.get("url", "").strip()
+                        if source_node is not None else ""
+                    )
+                    if not title or not link:
+                        malformed_count += 1
+                        malformed_feed_items += 1
                         continue
                     try:
                         published = parsedate_to_datetime(pub).astimezone(timezone.utc)
                     except Exception:
+                        malformed_count += 1
+                        malformed_feed_items += 1
                         continue
                     if published < cutoff:
+                        stale_count += 1
+                        stale_feed_items += 1
                         continue
-                    score, excluded = relevance_score(title, snippet, search)
-                    if score < MIN_RELEVANCE or excluded:
-                        continue
-                    seen.add(link)
-                    host = urlparse(link).hostname or ""
-                    items.append({
-                        "source_id": f"S{len(items)+1}",
+                    recent_count += 1
+                    recent_feed_items += 1
+
+                    # Discovery relevance is a ranking signal, never a hard exclusion.
+                    # The article-level verifier and semantic classifier make the actual
+                    # keep/reject decision after the publisher article body is fetched.
+                    score, excluded_terms = relevance_score(title, snippet, search)
+                    candidate = {
                         "query_id": search["id"],
                         "query_variant": variant_index,
                         "research_theme": search["theme"],
@@ -689,20 +716,72 @@ def collect_sources():
                         "url": link,
                         "snippet": snippet[:900],
                         "relevance_score": score,
-                        "domain": ((urlparse(publisher_url).hostname if publisher_url else None) or host).lower().removeprefix("www."),
+                        "prefilter_excluded_terms": excluded_terms,
+                        "domain": (
+                            (urlparse(publisher_url).hostname if publisher_url else None)
+                            or (urlparse(link).hostname or "")
+                        ).lower().removeprefix("www."),
                         "evidence_type": "rss_title_and_snippet",
-                    })
-                    accepted_for_query += 1
-                    if accepted_for_query >= MAX_CANDIDATES_PER_QUERY or len(items) >= MAX_SOURCES:
-                        break
+                    }
+                    prior = variant_items.get(link)
+                    if prior is None or candidate["relevance_score"] > prior["relevance_score"]:
+                        variant_items[link] = candidate
             except Exception as exc:
                 message = f"{search['id']} variant {variant_index}: {str(exc)[:180]}"
                 feed_errors.append(message)
                 print(f"RESEARCH WARNING: feed {message}")
-            if len(items) >= MAX_SOURCES:
-                break
-        if len(items) >= MAX_SOURCES:
-            break
+
+            # Keep a small ranked slice from each query variant so one prolific
+            # feed cannot consume the entire research budget.
+            ranked_variant = sorted(
+                variant_items.values(),
+                key=lambda x: (x["relevance_score"], x["published_at"]),
+                reverse=True,
+            )[:8]
+            for candidate in ranked_variant:
+                link = candidate["url"]
+                prior = theme_candidates.get(link)
+                if prior is None or (
+                    candidate["relevance_score"], candidate["published_at"]
+                ) > (
+                    prior["relevance_score"], prior["published_at"]
+                ):
+                    theme_candidates[link] = candidate
+
+            query_diagnostics.append({
+                "theme_id": search["id"],
+                "variant": variant_index,
+                "query": query_text,
+                "feed_items_returned": raw_count,
+                "recent_items": recent_count,
+                "stale_items": stale_count,
+                "malformed_items": malformed_count,
+                "ranked_candidates": len(ranked_variant),
+                "top_discovery_score": max(
+                    (x["relevance_score"] for x in ranked_variant), default=0
+                ),
+            })
+
+        ranked_theme = sorted(
+            theme_candidates.values(),
+            key=lambda x: (x["relevance_score"], x["published_at"]),
+            reverse=True,
+        )[:MAX_CANDIDATES_PER_THEME]
+        for candidate in ranked_theme:
+            link = candidate["url"]
+            prior = selected_by_url.get(link)
+            if prior is None or candidate["relevance_score"] > prior["relevance_score"]:
+                selected_by_url[link] = candidate
+
+    # Deduplicate the same publisher article across themes and cap total work.
+    selected = sorted(
+        selected_by_url.values(),
+        key=lambda x: (x["relevance_score"], x["published_at"]),
+        reverse=True,
+    )[:MAX_SOURCES]
+    for index, candidate in enumerate(selected, 1):
+        candidate["source_id"] = f"S{index}"
+        items.append(candidate)
 
     resolved = resolve_google_news_urls([item["url"] for item in items])
     for item in items:
@@ -717,16 +796,21 @@ def collect_sources():
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         enriched = list(pool.map(enrich_article, items))
-    ai_assessments, classifier_status = classify_sources_with_ai([item for item in enriched if item.get('verified_article')])
+    verified = [item for item in enriched if item.get("verified_article")]
+    ai_assessments, classifier_status = classify_sources_with_ai(verified)
     searches_by_id = {search["id"]: search for search in SEARCHES}
     retained, rejected = [], []
     filter_counts = Counter()
+
     for item in enriched:
         if not item.get("verified_article") or not item.get("resolved_url"):
             reason = "excluded_unverified_article"
         else:
             search = searches_by_id.get(item.get("query_id"))
-            details = article_relevance_details(item, search) if search else {"score": 0, "matched_groups": [], "required_groups": [], "article_subject_type": "unclear", "passes": False}
+            details = article_relevance_details(item, search) if search else {
+                "score": 0, "matched_groups": [], "required_groups": [],
+                "article_subject_type": "unclear", "passes": False,
+            }
             semantic = ai_assessments.get(item.get("source_id"))
             if semantic:
                 item["article_relevance_score"] = semantic["score"]
@@ -740,7 +824,7 @@ def collect_sources():
             else:
                 item["article_relevance_score"] = details["score"]
                 item["article_relevance_method"] = "deterministic_concept_groups_fallback"
-                item["article_relevance_reason"] = "Semantic classifier unavailable; deterministic concept groups used."
+                item["article_relevance_reason"] = "Semantic classifier did not return an assessment; deterministic concept groups used."
                 item["article_relevance_evidence_quote"] = ""
                 item["article_subject_type"] = details["article_subject_type"]
                 relevance_pass = details["passes"]
@@ -758,17 +842,27 @@ def collect_sources():
                 reason = "excluded_duplicate_or_syndicated_article"
             else:
                 reason = ""
+
         if reason:
             item["research_filter_status"] = reason
             filter_counts[reason] += 1
-            if len(rejected) < 40:
+            if len(rejected) < 60:
                 rejected.append({
-                    "source_id": item.get("source_id"), "title": item.get("title"),
-                    "publisher": item.get("publisher"), "query_id": item.get("query_id"),
+                    "source_id": item.get("source_id"),
+                    "title": item.get("title"),
+                    "publisher": item.get("publisher"),
+                    "query_id": item.get("query_id"),
                     "query_variant": item.get("query_variant"),
-                    "filter_status": reason, "verification_status": item.get("verification_status"),
+                    "discovery_score": item.get("relevance_score", 0),
+                    "prefilter_excluded_terms": item.get("prefilter_excluded_terms", []),
+                    "filter_status": reason,
+                    "verification_status": item.get("verification_status"),
                     "article_subject_type": item.get("article_subject_type"),
                     "article_relevance_score": item.get("article_relevance_score"),
+                    "article_relevance_method": item.get("article_relevance_method", "not_assessed"),
+                    "article_relevance_reason": item.get("article_relevance_reason", ""),
+                    "article_relevance_evidence_quote": item.get("article_relevance_evidence_quote", ""),
+                    "article_excerpt": (item.get("article_excerpt") or item.get("snippet") or "")[:900],
                     "canonical_domain": item.get("canonical_domain"),
                     "url": item.get("resolved_url") or item.get("url"),
                 })
@@ -778,21 +872,35 @@ def collect_sources():
         item["research_filter_status"] = "retained"
         retained.append(item)
 
+    COLLECTION_DIAGNOSTICS.clear()
     COLLECTION_DIAGNOSTICS.update({
-        "candidate_count": len(items),
+        "feed_items_returned": raw_feed_items,
+        "recent_feed_items": recent_feed_items,
+        "stale_feed_items": stale_feed_items,
+        "malformed_feed_items": malformed_feed_items,
+        "candidate_count": len({item["url"] for item in selected_by_url.values()}),
+        "selected_count": len(items),
+        "prefilter_discarded_count": max(
+            0, len({item["url"] for item in selected_by_url.values()}) - len(items)
+        ),
         "retained_count": len(retained),
         "filter_counts": dict(filter_counts),
         "rejected_sources": rejected,
         "feed_errors": feed_errors,
+        "query_diagnostics": query_diagnostics,
+        "verified_article_count": len(verified),
         "classifier_status": classifier_status,
+        "classifier_assessment_count": len(ai_assessments),
         "query_variant_count": sum(len(s.get("queries", [])) for s in SEARCHES),
     })
     return retained
 
-def fallback_report(sources, reason):
+def fallback_report(sources, reason, status=None):
+    if status is None:
+        status = "ai_unavailable" if "AI" in reason or "Cloudflare" in reason else "no_relevant_sources"
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "status": "fallback_no_ai" if reason else "no_sources",
+        "status": status,
         "research_window_days": MAX_AGE_DAYS,
         "source_count": len(sources),
         "sources": sources,
@@ -866,9 +974,19 @@ def confidence_from_evidence(source_list):
 def analyse(sources):
     account, token = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
     if not sources:
-        return fallback_report([], "No recent sources passed the relevance filters.")
+        diagnostics = COLLECTION_DIAGNOSTICS
+        if diagnostics.get("selected_count", 0) == 0:
+            reason = "No recent publisher candidates were selected from the discovery feeds."
+            status = "no_discovery_candidates"
+        elif diagnostics.get("verified_article_count", 0) == 0:
+            reason = "Discovery returned candidates, but no publisher article passed title, URL and body verification."
+            status = "no_verified_articles"
+        else:
+            reason = "Verified articles were found, but none passed the article-level relevance and source-quality gates."
+            status = "no_relevant_articles"
+        return fallback_report([], reason, status)
     if not account or not token:
-        return fallback_report(sources, "Cloudflare Workers AI credentials are unavailable.")
+        return fallback_report(sources, "Cloudflare Workers AI credentials are unavailable.", "ai_unavailable")
 
     source_by_id = {s["source_id"]: s for s in sources}
     compact_sources = [{
@@ -1070,7 +1188,7 @@ def analyse(sources):
                 "Google News RSS is a discovery feed, not a representative market survey.",
                 "Public-page extraction is best-effort; inaccessible pages are labelled RSS-snippet-only.",
                 "Semantic theme matching uses Workers AI with a verbatim evidence-quote check; deterministic concept groups are the labelled fallback. Article verification, topical relevance, geography and publisher credibility remain separate dimensions.",
-                "Known aggregators and low-relevance articles are excluded from opportunity evidence.",
+                "Discovery relevance is a ranking signal only; article-level verification and semantic relevance decide whether an article can support research.",
                 "Market observations require corroboration from independent publisher domains; single-source claims are omitted.",
                 "Confidence is assigned by transparent source-count, domain-diversity and relevance rules; it is not a prediction of content performance.",
                 "Audience problems marked as hypotheses are not verified customer research.",
@@ -1079,7 +1197,7 @@ def analyse(sources):
         }
     except Exception as exc:
         print(f"RESEARCH WARNING: AI synthesis failed: {str(exc)[:350]}")
-        return fallback_report(sources, f"AI synthesis unavailable: {str(exc)[:250]}")
+        return fallback_report(sources, f"AI synthesis unavailable: {str(exc)[:250]}", "ai_unavailable")
 
 def write_reports(report):
     os.makedirs("reports", exist_ok=True)
@@ -1138,7 +1256,13 @@ def write_reports(report):
             lines.append(f"  - Evidence excerpt: {excerpt[:1200]}")
     lines += ["", "## Research diagnostics", ""]
     diagnostics = report.get("research_diagnostics", {})
-    lines.append(f"- Discovery candidates fetched: {diagnostics.get('candidate_count', 0)}")
+    lines.append(f"- RSS feed items returned across queries: {diagnostics.get('feed_items_returned', 0)}")
+    lines.append(f"- Recent feed items before ranking: {diagnostics.get('recent_feed_items', 0)}")
+    lines.append(f"- Unique recent discovery candidates: {diagnostics.get('candidate_count', 0)}")
+    lines.append(f"- Candidates selected for article verification: {diagnostics.get('selected_count', 0)}")
+    lines.append(f"- Candidates omitted by research budget: {diagnostics.get('prefilter_discarded_count', 0)}")
+    lines.append(f"- Publisher articles successfully verified: {diagnostics.get('verified_article_count', 0)}")
+    lines.append(f"- Semantic relevance assessments returned: {diagnostics.get('classifier_assessment_count', 0)}")
     lines.append(f"- Articles retained after verification and theme checks: {diagnostics.get('retained_count', report.get('source_count', 0))}")
     lines.append(f"- Rejection counts: {json.dumps(diagnostics.get('filter_counts', {}), ensure_ascii=False)}")
     if diagnostics.get("query_variant_count") is not None:
@@ -1147,7 +1271,16 @@ def write_reports(report):
     if report.get("rejected_sources"):
         lines += ["", "### Rejected candidates (diagnostic only)", ""]
         for rejected in report.get("rejected_sources", [])[:20]:
-            lines.append(f"- {rejected.get('source_id')} — {rejected.get('title', 'Untitled')} ({rejected.get('publisher', 'unknown publisher')}): {rejected.get('filter_status')}")
+            lines.append(f"- {rejected.get('source_id')} — {rejected.get('title', 'Untitled')} ({rejected.get('publisher', 'unknown publisher')}): {rejected.get('filter_status')} | {rejected.get('verification_status', rejected.get('article_relevance_reason', ''))}")
+    if diagnostics.get("query_diagnostics"):
+        lines += ["", "### Per-query discovery diagnostics", ""]
+        for item in diagnostics["query_diagnostics"]:
+            lines.append(
+                f"- {item['theme_id']} / query {item['variant']}: "
+                f"{item['feed_items_returned']} returned, {item['recent_items']} recent, "
+                f"{item['ranked_candidates']} selected for theme ranking; "
+                f"top discovery score {item['top_discovery_score']}"
+            )
     if diagnostics.get("feed_errors"):
         lines.append(f"- Feed errors: {'; '.join(diagnostics.get('feed_errors', []))}")
     lines += ["", "## Limitations", ""]

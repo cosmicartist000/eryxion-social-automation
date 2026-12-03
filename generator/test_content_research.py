@@ -204,10 +204,6 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         self.assertFalse(research.validate_ai_article_classification(source, assessment)["passes"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
     def test_topic_cluster_excludes_unrelated_articles_from_same_theme(self):
         shared_a = {
             "query_id": "local_business_presence", "verified_article": True,
@@ -238,7 +234,46 @@ if __name__ == "__main__":
         ]
         self.assertEqual(research.confidence_from_evidence(sources), "low")
 
-
     def test_registered_domain_is_not_destroyed_when_its_name_is_news(self):
         self.assertEqual(research.canonical_domain("https://news.co.uk/article"), "news.co.uk")
         self.assertEqual(research.canonical_domain("https://news.publisher.co.uk/article"), "publisher.co.uk")
+
+    @patch.object(research, "resolve_google_news_urls", return_value={})
+    @patch.object(research, "enrich_article", side_effect=lambda item: {
+        **item, "verified_article": False, "resolved_url": None,
+        "verification_status": "test_unverified",
+    })
+    @patch.object(research.requests, "get")
+    def test_discovery_prefilter_ranks_instead_of_discarding_low_keyword_match(
+        self, mock_get, _mock_enrich, _mock_resolve
+    ):
+        from email.utils import format_datetime
+        from datetime import datetime, timezone
+        item = (
+            "<item><title>Independent dental practice adds online appointment booking</title>"
+            "<link>https://news.google.com/rss/articles/CBMiTestToken</link>"
+            "<description>Patients can request appointments online.</description>"
+            f"<pubDate>{format_datetime(datetime.now(timezone.utc))}</pubDate>"
+            "<source url='https://publisher.example.com'>Publisher</source></item>"
+        )
+        populated = Mock()
+        populated.content = f"<rss><channel>{item}</channel></rss>".encode()
+        populated.raise_for_status.return_value = None
+        empty = Mock()
+        empty.content = b"<rss><channel></channel></rss>"
+        empty.raise_for_status.return_value = None
+        mock_get.side_effect = [populated] + [empty] * 11
+
+        research.COLLECTION_DIAGNOSTICS.clear()
+        result = research.collect_sources()
+
+        self.assertEqual(len(result), 0)  # Article is unverified, not silently lost at discovery.
+        self.assertEqual(research.COLLECTION_DIAGNOSTICS["feed_items_returned"], 1)
+        self.assertEqual(research.COLLECTION_DIAGNOSTICS["candidate_count"], 1)
+        self.assertEqual(research.COLLECTION_DIAGNOSTICS["selected_count"], 1)
+        self.assertEqual(research.COLLECTION_DIAGNOSTICS["filter_counts"]["excluded_unverified_article"], 1)
+
+
+
+if __name__ == "__main__":
+    unittest.main()
