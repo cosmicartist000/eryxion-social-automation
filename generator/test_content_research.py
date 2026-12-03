@@ -216,7 +216,7 @@ class ResearchQualityRegressionTests(unittest.TestCase):
             "query_id": "small_business_india",
             "title": "What a small business should expect from its website in the age of AI search",
             "article_title": "What a small business should expect from its website in the age of AI search",
-            "article_excerpt": "A business website helps customers discover services, evaluate providers and make enquiries with confidence.",
+            "article_excerpt": "Indian small businesses need a website that helps customers discover services, evaluate providers and make enquiries with confidence.",
         }
         assessment = {
             "relevance": "relevant", "subject_type": "local_service_business",
