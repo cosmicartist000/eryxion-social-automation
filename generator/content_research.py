@@ -557,6 +557,16 @@ def enrich_article(source):
     source["geographic_scope"] = geographic_scope_from_article(source)
     return source
 
+def deterministic_evidence_quote(source):
+    """Select an exact sentence from verified article text for classifier-unavailable fallback."""
+    excerpt = clean_text(source.get("article_excerpt", ""))
+    for sentence in re.split(r"(?<=[.!?])\\s+", excerpt):
+        quote = clean_text(sentence)
+        if len(quote) >= 20 and quote.lower() in excerpt.lower():
+            return quote[:300]
+    return ""
+
+
 def source_quality_assessment(source):
     """Apply narrow, auditable exclusions for PR placements and directory/listicle noise."""
     host = canonical_domain(source.get("resolved_url") or source.get("url") or "")
@@ -919,7 +929,10 @@ def collect_sources():
                 item["article_relevance_score"] = details["score"]
                 item["article_relevance_method"] = "deterministic_concept_groups_fallback"
                 item["article_relevance_reason"] = "Semantic classifier did not return an assessment; deterministic concept groups used."
-                item["article_relevance_evidence_quote"] = ""
+                quote = deterministic_evidence_quote(item)
+                item["article_relevance_evidence_quote"] = quote
+                item["evidence_quote_valid"] = bool(quote)
+                item["evidence_quote_failure_reason"] = "" if quote else "no article sentence of at least 20 characters available"
                 item["article_subject_type"] = details["article_subject_type"]
                 quality = source_quality_assessment(item)
                 item["source_quality"] = quality["label"]
@@ -927,11 +940,14 @@ def collect_sources():
                 item["semantic_failure_reasons"] = []
                 if not details["passes"]:
                     item["semantic_failure_reasons"].append("article_theme_evidence_incomplete")
-                if item["geographic_scope"] == "international":
+                if not quote:
+                    item["semantic_failure_reasons"].append("evidence_quote_missing_or_not_verbatim")
+                if item["geographic_scope"] != "india":
                     item["semantic_failure_reasons"].append("out_of_scope_geography")
                 if quality["excluded"]:
                     item["semantic_failure_reasons"].append("promotional_or_low_quality_source")
-                relevance_pass = details["passes"] and item["geographic_scope"] == "india" and not quality["excluded"]
+                item["semantic_evidence_score"] = 100 if details["passes"] and quote else 0
+                relevance_pass = details["passes"] and bool(quote) and item["geographic_scope"] == "india" and not quality["excluded"]
             item["article_relevance_groups_matched"] = details["matched_groups"]
             item["article_relevance_groups_required"] = details["required_groups"]
             item["article_relevance_pass"] = relevance_pass
@@ -1014,6 +1030,7 @@ def fallback_report(sources, reason, status=None):
     if status is None:
         status = "ai_unavailable" if "AI" in reason or "Cloudflare" in reason else "no_relevant_sources"
     return {
+        "agent_version": "3.6",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "status": status,
         "research_window_days": MAX_AGE_DAYS,
@@ -1293,6 +1310,7 @@ def analyse(sources):
                 "evidence_scope": "corroborated_published_discussion"
             })
         return {
+            "agent_version": "3.6",
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "status": "cloudflare_workers_ai",
             "model": MODEL,
@@ -1324,7 +1342,7 @@ def write_reports(report):
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     lines = [
-        "# Eryxion Weekly Content Research — v3.6", "",
+        f"# Eryxion Weekly Content Research — v{report.get('agent_version', '3.6')}", "",
         f"- Generated: {report.get('generated_at', 'unknown')}",
         f"- Status: {report.get('status', 'unknown')}",
         f"- Research window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
