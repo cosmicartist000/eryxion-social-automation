@@ -17,6 +17,12 @@ class GoogleNewsResolverTests(unittest.TestCase):
     def test_ignores_non_google_urls(self):
         self.assertIsNone(research._google_news_article_id("https://publisher.example/story/article"))
 
+    def test_accepts_single_segment_article_slug(self):
+        self.assertTrue(research._is_article_url("https://publisher.example/a-real-article-slug"))
+
+    def test_rejects_common_section_landing_page(self):
+        self.assertFalse(research._is_article_url("https://publisher.example/business"))
+
     @patch.object(research, "_google_news_signature", return_value=("1760000000", "signature"))
     @patch.object(research.requests, "post")
     def test_resolves_google_link_from_batched_rpc(self, mock_post, _mock_signature):
