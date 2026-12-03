@@ -67,9 +67,6 @@ class GoogleNewsResolverTests(unittest.TestCase):
         self.assertEqual(result["article_access"], "rss_snippet_only")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_canonical_domain_collapses_mobile_mirror(self):
         self.assertEqual(research.canonical_domain("https://m.dailyhunt.in/story/one"), "dailyhunt.in")
         self.assertEqual(research.canonical_domain("https://www.example.co.in/story"), "example.co.in")
@@ -85,11 +82,7 @@ if __name__ == "__main__":
             "article_excerpt": "Companies are adopting workflow tools to reduce manual work.",
             "resolved_url": "https://publisher.in/story/automation",
         }
-        # Exercise the geography classifier through article enrichment's deterministic
-        # post-fetch fields by checking the helper's underlying rule explicitly.
-        evidence = " ".join(source.get(k, "") for k in ("title", "article_title", "article_excerpt")).lower()
-        self.assertNotIn("india", evidence)
-        self.assertNotIn(".in/", evidence)
+        self.assertEqual(research.geographic_scope_from_article(source), "unclear")
 
     def test_sources_need_specific_topic_overlap(self):
         first = {"title": "Indian clinics automate appointment booking", "article_excerpt": "Clinics use online booking systems to reduce missed appointments."}
@@ -104,3 +97,7 @@ if __name__ == "__main__":
         another = {"verified_article": True, "resolved_url": "https://publisher.co.in/story"}
         self.assertFalse(research.has_independent_evidence([one, mirror]))
         self.assertTrue(research.has_independent_evidence([one, another]))
+
+
+if __name__ == "__main__":
+    unittest.main()
