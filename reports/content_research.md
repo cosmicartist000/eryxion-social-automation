@@ -1,6 +1,6 @@
 # Eryxion Weekly Content Research — v3.2
 
-- Generated: 2026-12-03T04:50:29.681159+00:00
+- Generated: 2026-12-03T04:59:04.665293+00:00
 - Status: cloudflare_workers_ai
 - Research window: last 45 days
 - Relevant public sources retained: 7
@@ -11,12 +11,12 @@
 
 ## Market observations
 
-- Indian small businesses are adopting digital marketing and AI automation to improve customer acquisition and workflow efficiency. (Evidence scope: published_discussion; sources: S1)
-- Indian small businesses are adopting digital marketing and AI automation to improve customer acquisition and workflow efficiency. (Evidence scope: published_discussion; sources: S2)
-- Grab is helping Singapore small businesses tackle automation barriers. (Evidence scope: published_discussion; sources: S4)
-- Salesforce and AWS have unveiled new AI tools to streamline workflows and boost productivity. (Evidence scope: published_discussion; sources: S5)
-- Naar is taking Indian homegrown brands global through video-led social commerce. (Evidence scope: published_discussion; sources: S6)
-- Dailyhunt has listed top 10 website builders for small businesses. (Evidence scope: published_discussion; sources: S7)
+- Indian small businesses are adopting digital marketing and AI automation (Evidence scope: published_discussion; sources: S1)
+- Indian small businesses are adopting digital marketing and AI automation (Evidence scope: published_discussion; sources: S2)
+- Indian small businesses are struggling to make more money despite saving time with AI automation (Evidence scope: published_discussion; sources: S5)
+- Indian homegrown brands are taking global presence through video-led social commerce (Evidence scope: published_discussion; sources: S6)
+- Grab is helping Singapore small businesses tackle automation barriers (Evidence scope: published_discussion; sources: S3)
+- Salesforce and AWS have unveiled new AI tools to streamline workflows and boost productivity (Evidence scope: published_discussion; sources: S4)
 
 ## Proposed content opportunities
 
@@ -38,15 +38,7 @@
   - Publisher link: https://etedge-insights.com
   - Article link: https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbGJlX1hudDk1anI1WUE3N1dBQXRjdG4tNnZxR01MbmFzLWNDaVNteGFuck1SajFRejR4XzhoWFY2ek9ReENFamJtNExiRVZ4b2Z5VjczZUxqbXlmS2o3LTVxZEFxc0xiTkd1bWRLaXlRN21fTFo0ejhsdUtGNEdfaG83eHFtYjlIcmF5LWxzV2hOR2VZRFZKM2tSNGxUdHBjRkpsaTA2STE4akZ1T0dGY055WVhuUWx6ZTQyYWdDLU5LMVNQYzJFcUN5eXJMaDBG?oc=5
   - Evidence excerpt: Small businesses, bigger markets: How NI-MSME is helping India’s MSMEs go digital ET Edge Insights
-- **S3 — Finance Automation for SMEs: Moss’s Journey - Startuprad.io** (Startuprad.io, 2026-11-20T08:00:00+00:00)
-  - Publisher tier: unassessed (heuristic)
-  - Relevance score: 34/100; query: business_automation
-  - Evidence access: rss_snippet_only
-  - Article verification: Resolved publisher URL is a homepage or section landing page.
-  - Publisher link: https://www.startuprad.io
-  - Article link: https://news.google.com/rss/articles/CBMipAFBVV95cUxOdHladEc0M0dqSUU1WlNxNHpTS3pLMHVqN01xS2xldjRsWjgtUnlvcjJPei1IQ3Y2NEI0ZW9aZFl5Qy1hcFNwejNOaDZIRjE2RktvU2wxNDEzRVBvbjE5SjZib3BxMWc5Wlc0OXFFQ3c4OFVWRnl2UWx2bjNJSXhaVmZoQm5DQ3pvZzdBQVpjaTB3X01BQm1SZ1U4UDVjT0NmaVBfcw?oc=5
-  - Evidence excerpt: Finance Automation for SMEs: Moss’s Journey Startuprad.io
-- **S4 — Grab helps Singapore small businesses tackle automation barriers - Singapore Business Review** (Singapore Business Review, 2026-11-30T02:24:24+00:00)
+- **S3 — Grab helps Singapore small businesses tackle automation barriers - Singapore Business Review** (Singapore Business Review, 2026-11-30T02:24:24+00:00)
   - Publisher tier: unassessed (heuristic)
   - Relevance score: 51/100; query: business_automation
   - Evidence access: rss_snippet_only
@@ -54,7 +46,7 @@
   - Publisher link: https://sbr.com.sg
   - Article link: https://news.google.com/rss/articles/CBMiowFBVV95cUxPcExGbWZGWEgwMTNsOGVET2M2SnVyWXRMa3pSd09zYl9HTGpoS18tWnBCcVdicTljaEhpT0psU0pDcnVDQWVVU3Uyc055S2pmZWZsVkl2cTJvMUdzcG92OE9KcGdrb1VBZlV3Mm93Mmo2eEdiTjVYSWNxdl9CUnh3MENvSjFfeUh2ZmxMZ2tjY2VJcHZoLWo4RVI0eC1ESmcxMTU4?oc=5
   - Evidence excerpt: Grab helps Singapore small businesses tackle automation barriers Singapore Business Review
-- **S5 — Salesforce and AWS Unveil New AI Tools to Streamline Workflows and Boost Productivity - Small Business Trends** (Small Business Trends, 2026-11-30T19:17:58+00:00)
+- **S4 — Salesforce and AWS Unveil New AI Tools to Streamline Workflows and Boost Productivity - Small Business Trends** (Small Business Trends, 2026-11-30T19:17:58+00:00)
   - Publisher tier: unassessed (heuristic)
   - Relevance score: 51/100; query: business_automation
   - Evidence access: rss_snippet_only
@@ -62,6 +54,14 @@
   - Publisher link: https://smallbiztrends.com
   - Article link: https://news.google.com/rss/articles/CBMiswFBVV95cUxPTERmdGlQRnBXSzZpQmlyenBuM0RweUZ3MkRNcFgzUmNuUkdhTExmSFprUUI2RWo1dXYtNWxGbVVIRXRmcnpQcU5fekRjM0Q4Qk5tb0dITzZzTG44dVdGZFJsYmVuVnRiNGU4MUhuOGxMdEFWUlJPdmpxWWxwT3BSWmxmckZMcGZlY0RDTVZULUxNTVFCTE5qQk9pX2g0VTVDQlRkMjJMMGpycDNVY24ySHlONA?oc=5
   - Evidence excerpt: Salesforce and AWS Unveil New AI Tools to Streamline Workflows and Boost Productivity Small Business Trends
+- **S5 — The AI productivity paradox: SMEs are saving time but not making more money - CFOtech Australia** (CFOtech Australia, 2026-12-03T04:05:00+00:00)
+  - Publisher tier: unassessed (heuristic)
+  - Relevance score: 34/100; query: business_automation
+  - Evidence access: rss_snippet_only
+  - Article verification: Resolved publisher URL is a homepage or section landing page.
+  - Publisher link: https://cfotech.com.au
+  - Article link: https://news.google.com/rss/articles/CBMipgFBVV95cUxQcVBsaGt6a3hPYndiclFMN3hNNVR6R1B4STE2NjlHa0FUZDRKaE9yTFdqZGdDQ0N5NFlYWllpUjNLd3RVNkZ3eWNZSVVHNDN2d1hlanpES3JIWHdfWFU5dWtKZ1RwYmhmQ19vT0ZZd1VZaUNhME1pZkdVeGpVRDdEb3BfaEdib0VxT3RkNzJuTUhibFdxd1R4Z3I4UjM4UFBnSzFQS0x3?oc=5
+  - Evidence excerpt: The AI productivity paradox: SMEs are saving time but not making more money CFOtech Australia
 - **S6 — Naar Takes Indian Homegrown Brands Global Through Video-Led Social Commerce - Indian Startup Times** (Indian Startup Times, 2026-12-02T12:48:29+00:00)
   - Publisher tier: unassessed (heuristic)
   - Relevance score: 34/100; query: local_business_presence

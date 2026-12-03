@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T04:50:29.681159+00:00",
+  "generated_at": "2026-12-03T04:59:04.665293+00:00",
   "status": "cloudflare_workers_ai",
   "model": "@cf/meta/llama-3.1-8b-instruct",
   "research_window_days": 45,
@@ -47,25 +47,6 @@
       "source_id": "S3",
       "query_id": "business_automation",
       "research_theme": "Practical AI and workflow automation for SMEs",
-      "title": "Finance Automation for SMEs: Moss’s Journey - Startuprad.io",
-      "publisher": "Startuprad.io",
-      "publisher_url": "https://www.startuprad.io",
-      "publisher_tier": "unassessed",
-      "published_at": "2026-11-20T08:00:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdHladEc0M0dqSUU1WlNxNHpTS3pLMHVqN01xS2xldjRsWjgtUnlvcjJPei1IQ3Y2NEI0ZW9aZFl5Qy1hcFNwejNOaDZIRjE2RktvU2wxNDEzRVBvbjE5SjZib3BxMWc5Wlc0OXFFQ3c4OFVWRnl2UWx2bjNJSXhaVmZoQm5DQ3pvZzdBQVpjaTB3X01BQm1SZ1U4UDVjT0NmaVBfcw?oc=5",
-      "snippet": "Finance Automation for SMEs: Moss’s Journey Startuprad.io",
-      "relevance_score": 34,
-      "domain": "startuprad.io",
-      "evidence_type": "rss_title_and_snippet",
-      "verified_article": false,
-      "verification_status": "Resolved publisher URL is a homepage or section landing page.",
-      "article_access": "rss_snippet_only",
-      "geographic_scope": "unclear"
-    },
-    {
-      "source_id": "S4",
-      "query_id": "business_automation",
-      "research_theme": "Practical AI and workflow automation for SMEs",
       "title": "Grab helps Singapore small businesses tackle automation barriers - Singapore Business Review",
       "publisher": "Singapore Business Review",
       "publisher_url": "https://sbr.com.sg",
@@ -82,7 +63,7 @@
       "geographic_scope": "international"
     },
     {
-      "source_id": "S5",
+      "source_id": "S4",
       "query_id": "business_automation",
       "research_theme": "Practical AI and workflow automation for SMEs",
       "title": "Salesforce and AWS Unveil New AI Tools to Streamline Workflows and Boost Productivity - Small Business Trends",
@@ -99,6 +80,25 @@
       "verification_status": "Resolved publisher URL is a homepage or section landing page.",
       "article_access": "rss_snippet_only",
       "geographic_scope": "unclear"
+    },
+    {
+      "source_id": "S5",
+      "query_id": "business_automation",
+      "research_theme": "Practical AI and workflow automation for SMEs",
+      "title": "The AI productivity paradox: SMEs are saving time but not making more money - CFOtech Australia",
+      "publisher": "CFOtech Australia",
+      "publisher_url": "https://cfotech.com.au",
+      "publisher_tier": "unassessed",
+      "published_at": "2026-12-03T04:05:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcVBsaGt6a3hPYndiclFMN3hNNVR6R1B4STE2NjlHa0FUZDRKaE9yTFdqZGdDQ0N5NFlYWllpUjNLd3RVNkZ3eWNZSVVHNDN2d1hlanpES3JIWHdfWFU5dWtKZ1RwYmhmQ19vT0ZZd1VZaUNhME1pZkdVeGpVRDdEb3BfaEdib0VxT3RkNzJuTUhibFdxd1R4Z3I4UjM4UFBnSzFQS0x3?oc=5",
+      "snippet": "The AI productivity paradox: SMEs are saving time but not making more money CFOtech Australia",
+      "relevance_score": 34,
+      "domain": "cfotech.com.au",
+      "evidence_type": "rss_title_and_snippet",
+      "verified_article": false,
+      "verification_status": "Resolved publisher URL is a homepage or section landing page.",
+      "article_access": "rss_snippet_only",
+      "geographic_scope": "international"
     },
     {
       "source_id": "S6",
@@ -142,44 +142,44 @@
   "filtered_source_count": 7,
   "market_observations": [
     {
-      "observation": "Indian small businesses are adopting digital marketing and AI automation to improve customer acquisition and workflow efficiency.",
+      "observation": "Indian small businesses are adopting digital marketing and AI automation",
       "source_ids": [
         "S1"
       ],
       "evidence_scope": "published_discussion"
     },
     {
-      "observation": "Indian small businesses are adopting digital marketing and AI automation to improve customer acquisition and workflow efficiency.",
+      "observation": "Indian small businesses are adopting digital marketing and AI automation",
       "source_ids": [
         "S2"
       ],
       "evidence_scope": "published_discussion"
     },
     {
-      "observation": "Grab is helping Singapore small businesses tackle automation barriers.",
-      "source_ids": [
-        "S4"
-      ],
-      "evidence_scope": "published_discussion"
-    },
-    {
-      "observation": "Salesforce and AWS have unveiled new AI tools to streamline workflows and boost productivity.",
+      "observation": "Indian small businesses are struggling to make more money despite saving time with AI automation",
       "source_ids": [
         "S5"
       ],
       "evidence_scope": "published_discussion"
     },
     {
-      "observation": "Naar is taking Indian homegrown brands global through video-led social commerce.",
+      "observation": "Indian homegrown brands are taking global presence through video-led social commerce",
       "source_ids": [
         "S6"
       ],
       "evidence_scope": "published_discussion"
     },
     {
-      "observation": "Dailyhunt has listed top 10 website builders for small businesses.",
+      "observation": "Grab is helping Singapore small businesses tackle automation barriers",
       "source_ids": [
-        "S7"
+        "S3"
+      ],
+      "evidence_scope": "published_discussion"
+    },
+    {
+      "observation": "Salesforce and AWS have unveiled new AI tools to streamline workflows and boost productivity",
+      "source_ids": [
+        "S4"
       ],
       "evidence_scope": "published_discussion"
     }
