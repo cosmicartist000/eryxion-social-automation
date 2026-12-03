@@ -409,5 +409,15 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         self.assertIn("out_of_scope_geography", result["failure_reasons"])
 
 
+    def test_deterministic_fallback_quote_is_verbatim_and_minimum_length(self):
+        source = {
+            "article_excerpt": "Indian MSMEs are adopting workflow automation to reduce manual invoice processing. More evidence follows.",
+        }
+        quote = research.deterministic_evidence_quote(source)
+        self.assertEqual(quote, "Indian MSMEs are adopting workflow automation to reduce manual invoice processing.")
+        self.assertGreaterEqual(len(quote), 20)
+        self.assertIn(quote, source["article_excerpt"])
+
+
 if __name__ == "__main__":
     unittest.main()
