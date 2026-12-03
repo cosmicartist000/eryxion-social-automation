@@ -23,6 +23,17 @@ class GoogleNewsResolverTests(unittest.TestCase):
     def test_rejects_common_section_landing_page(self):
         self.assertFalse(research._is_article_url("https://publisher.example/business"))
 
+    def test_filters_javascript_and_cookie_boilerplate(self):
+        self.assertTrue(research.is_boilerplate("This website works best with Javascript enabled. Please enable Javascript and reload."))
+        self.assertTrue(research.is_boilerplate("We use cookies to improve your experience."))
+        self.assertFalse(research.is_boilerplate("Indian small businesses are adopting AI tools to automate customer support."))
+
+    def test_article_parser_drops_boilerplate_paragraphs(self):
+        parser = research.ArticleText()
+        parser.feed("<p>This website works best with Javascript enabled. Please enable Javascript and reload.</p><p>Small businesses are adopting AI tools to improve customer service and reduce repetitive work.</p>")
+        self.assertEqual(len(parser.paragraphs), 1)
+        self.assertIn("Small businesses", parser.paragraphs[0])
+
     @patch.object(research, "_google_news_signature", return_value=("1760000000", "signature"))
     @patch.object(research.requests, "post")
     def test_resolves_google_link_from_batched_rpc(self, mock_post, _mock_signature):
