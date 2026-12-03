@@ -2,8 +2,8 @@
 
 Collects recent public RSS discovery results, filters them for topical relevance,
 optionally retrieves public article metadata/text, and asks Workers AI for
-source-linked ideas. Confidence and evidence labels are assigned by code, not
-by the language model. Report-only: never touches publishing or creative files.
+source-linked ideas. Theme evidence and quote checks determine acceptance;
+model confidence is diagnostic only. Report-only; never touches publishing or creative files.
 """
 import json
 import os
