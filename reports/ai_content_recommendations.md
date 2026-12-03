@@ -1,39 +1,39 @@
 # Eryxion — AI Content Performance Analysis
 
-**Generated:** 2026-12-03T05:28:18.308896+00:00
+**Generated:** 2026-12-03T06:03:50.194998+00:00
 **Analysis source:** cloudflare_workers_ai
 **Published posts:** 1
 **Posts with usable Insights:** 0
 
 ## Evidence summary
 
-NO USABLE PERFORMANCE DATA. There are 6 queued posts and 1 published post. However, no measured posts are available, and only 0 published post(s) returned usable Instagram Insights. The sample size is inadequate for reliable performance comparisons. Performance-based conclusions are not possible until Meta Insights access is restored.
+NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. No usable Instagram Insights available. Performance-based conclusions are not possible until Meta Insights access is restored.
 
 ## What is working
 
-- Content mix: The queue has a diverse mix of categories, including AI & Automation, Branding, Business Education, Digital Marketing, Meta Ads, and Web Design.
-- Strategy metadata: The queue has a mix of campaign themes, strategic angles, target audiences, and funnel stages.
+- Content mix: 6 categories are represented in the queue.
+- Strategy metadata: Campaign themes, strategic angles, target audiences, and funnel stages are specified for each post.
 
 ## Risks and gaps
 
 - Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.
-- Inadequate sample size: There are no measured posts, and only 0 published post(s) returned usable Instagram Insights. This prevents reliable performance comparisons.
-- Insights access: Meta Insights access is currently blocked, preventing performance-based learning.
-- Content quality: The quality of the content mix and strategy metadata is not evaluated in this report.
-- Approval status: Some posts are pending review, while others are approved. This may indicate a need for review and approval processes.
+- Performance-based learning is blocked due to lack of usable Instagram Insights.
+- No reliable category, format, or timing comparisons can be made with the current data.
+- Sample size is inadequate for meaningful analysis.
+- Meta API error prevents access to Instagram Insights for the published post.
 
 ## Recommendations for review
 
 - Collect at least 3-5 measured posts before treating a pattern as a performance trend.
 - Restore Meta Insights access to enable performance-based learning.
-- Review and evaluate the content mix and strategy metadata to ensure quality and alignment with business goals.
-- Implement a review and approval process to ensure that all posts meet quality and approval standards.
+- Consider experimenting with different content formats, categories, and timing to gather more data.
+- Review and refine strategy metadata to ensure consistency and relevance.
 
 ## Experiments to consider next week
 
-- A/B testing of different content formats (e.g., image, video, or carousel) to evaluate their performance.
-- Experimentation with different scheduling times to optimize post visibility and engagement.
-- Testing of different target audiences to evaluate their response to specific content and messaging.
+- Experiment with a new content format (e.g., video, carousel) to gather more data.
+- Test a different category or theme to expand the content mix.
+- Adjust the timing of posts to optimize engagement and reach.
 
 ## Approval boundary
 
