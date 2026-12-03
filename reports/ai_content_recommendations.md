@@ -1,39 +1,40 @@
 # Eryxion — AI Content Performance Analysis
 
-**Generated:** 2026-12-03T06:03:50.194998+00:00
+**Generated:** 2026-12-03T06:16:28.504266+00:00
 **Analysis source:** cloudflare_workers_ai
 **Published posts:** 1
 **Posts with usable Insights:** 0
 
 ## Evidence summary
 
-NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. No usable Instagram Insights available. Performance-based conclusions are not possible until Meta Insights access is restored.
+NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. Zero usable Instagram Insights records. Performance-based conclusions are not possible until Meta Insights access is restored.
 
 ## What is working
 
-- Content mix: 6 categories are represented in the queue.
-- Strategy metadata: Campaign themes, strategic angles, target audiences, and funnel stages are specified for each post.
 
 ## Risks and gaps
 
 - Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.
-- Performance-based learning is blocked due to lack of usable Instagram Insights.
-- No reliable category, format, or timing comparisons can be made with the current data.
-- Sample size is inadequate for meaningful analysis.
-- Meta API error prevents access to Instagram Insights for the published post.
+- Meta API error prevents access to Instagram Insights.
+- No usable performance records for any category, post, or format.
+- Insufficient data for performance analysis.
+- No measured posts in the report.
+- Only one published post, but it does not have usable insights.
 
 ## Recommendations for review
 
 - Collect at least 3-5 measured posts before treating a pattern as a performance trend.
-- Restore Meta Insights access to enable performance-based learning.
-- Consider experimenting with different content formats, categories, and timing to gather more data.
-- Review and refine strategy metadata to ensure consistency and relevance.
+- Restore Meta Insights access to enable performance analysis.
+- Publish the pending review queue posts to collect more data.
+- Consider running experiments to test different content strategies and formats.
+- Review and refine the content mix and strategy metadata in the queue to ensure it aligns with business goals.
 
 ## Experiments to consider next week
 
-- Experiment with a new content format (e.g., video, carousel) to gather more data.
-- Test a different category or theme to expand the content mix.
-- Adjust the timing of posts to optimize engagement and reach.
+- Test the impact of different campaign themes on post performance.
+- Analyze the effect of strategic angles on engagement rates.
+- Compare the performance of posts targeting different funnel stages.
+- Evaluate the influence of target audiences on post engagement.
 
 ## Approval boundary
 
