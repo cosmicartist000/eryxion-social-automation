@@ -206,3 +206,34 @@ class ResearchQualityRegressionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_topic_cluster_excludes_unrelated_articles_from_same_theme(self):
+        shared_a = {
+            "query_id": "local_business_presence", "verified_article": True,
+            "resolved_url": "https://clinicnews.example.com/a",
+            "title": "Dental clinics improve appointment booking",
+            "article_excerpt": "Clinics use online appointment booking and websites to reduce missed visits.",
+        }
+        shared_b = {
+            "query_id": "local_business_presence", "verified_article": True,
+            "resolved_url": "https://healthreport.example.org/b",
+            "title": "Hospitals improve patient appointment scheduling",
+            "article_excerpt": "Healthcare providers use digital booking to reduce missed appointments and visits.",
+        }
+        unrelated = {
+            "query_id": "local_business_presence", "verified_article": True,
+            "resolved_url": "https://marketing.example.net/c",
+            "title": "Retail brands expand video commerce",
+            "article_excerpt": "Product brands use livestream shopping and social commerce to sell products.",
+        }
+        cluster = research.corroborated_source_cluster([shared_a, shared_b, unrelated])
+        self.assertEqual({s["title"] for s in cluster}, {shared_a["title"], shared_b["title"]})
+
+    def test_subdomains_do_not_inflate_confidence_domain_count(self):
+        sources = [
+            {"resolved_url": "https://www.publisher.example.com/a", "domain": "www.publisher.example.com", "article_relevance_score": 80, "publisher_tier": "established_media"},
+            {"resolved_url": "https://news.publisher.example.com/b", "domain": "news.publisher.example.com", "article_relevance_score": 80, "publisher_tier": "established_media"},
+            {"resolved_url": "https://m.publisher.example.com/c", "domain": "m.publisher.example.com", "article_relevance_score": 80, "publisher_tier": "established_media"},
+        ]
+        self.assertEqual(research.confidence_from_evidence(sources), "low")

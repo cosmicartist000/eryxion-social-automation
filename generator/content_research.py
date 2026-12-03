@@ -811,8 +811,53 @@ def fallback_report(sources, reason):
         ],
     }
 
+def corroborated_source_cluster(source_list):
+    """Return only the largest same-theme topic cluster with independent publisher domains."""
+    eligible = [
+        s for s in source_list
+        if s.get("verified_article") and s.get("resolved_url") and not is_aggregator_source(s)
+    ]
+    themes = {}
+    for source in eligible:
+        themes.setdefault(source.get("query_id"), []).append(source)
+    clusters = []
+    for theme_sources in themes.values():
+        adjacency = {i: set() for i in range(len(theme_sources))}
+        for i in range(len(theme_sources)):
+            for j in range(i + 1, len(theme_sources)):
+                if sources_share_topic(theme_sources[i], theme_sources[j]):
+                    adjacency[i].add(j)
+                    adjacency[j].add(i)
+        visited = set()
+        for start in adjacency:
+            if start in visited:
+                continue
+            stack, component = [start], []
+            visited.add(start)
+            while stack:
+                current = stack.pop()
+                component.append(theme_sources[current])
+                for neighbor in adjacency[current]:
+                    if neighbor not in visited:
+                        visited.add(neighbor)
+                        stack.append(neighbor)
+            domains = {canonical_domain(s.get("resolved_url")) for s in component}
+            if len(component) >= 2 and len(domains) >= 2:
+                clusters.append(component)
+    if not clusters:
+        return []
+    return max(
+        clusters,
+        key=lambda group: (
+            len(group),
+            len({canonical_domain(s.get("resolved_url")) for s in group}),
+            sum(s.get("article_relevance_score", 0) for s in group) / len(group),
+        ),
+    )
+
+
 def confidence_from_evidence(source_list):
-    domains = {s.get("domain") for s in source_list if s.get("domain") and s.get("domain") != "news.google.com"}
+    domains = {canonical_domain(s.get("resolved_url")) for s in source_list if s.get("resolved_url")}
     avg_relevance = sum(s.get("article_relevance_score", s.get("relevance_score", 0)) for s in source_list) / max(1, len(source_list))
     strong_publishers = sum(s.get("publisher_tier") in ("official", "research", "established_media") for s in source_list)
     if len(source_list) >= 3 and len(domains) >= 2 and avg_relevance >= 55 and strong_publishers >= 2:
@@ -944,13 +989,10 @@ def analyse(sources):
                 and not is_aggregator_source(s)
                 and s.get("geographic_scope") == "india"
             ]
-            # The supporting articles must corroborate the same specific subject,
-            # not merely share broad words such as "business" or "customers".
-            if len(relevant) < 2 or not any(
-                relevant[i].get("query_id") == relevant[j].get("query_id")
-                and sources_share_topic(relevant[i], relevant[j])
-                for i in range(len(relevant)) for j in range(i + 1, len(relevant))
-            ):
+            # Keep only sources in the corroborating topic cluster; discard unrelated
+            # articles even if the model attached them to the same proposed opportunity.
+            relevant = corroborated_source_cluster(relevant)
+            if len(relevant) < 2:
                 continue
             independent_urls = {s.get("resolved_url") for s in relevant if s.get("resolved_url")}
             independent_domains = {canonical_domain(s.get("resolved_url")) for s in relevant if s.get("resolved_url")}
@@ -969,7 +1011,7 @@ def analyse(sources):
                 continue
             clean["problem_basis"] = "reasonable_hypothesis"
             clean["evidence_count"] = len(relevant)
-            clean["independent_domains"] = len({s.get("domain") for s in relevant if s.get("domain") and s.get("domain") != "news.google.com"})
+            clean["independent_domains"] = len({canonical_domain(s.get("resolved_url")) for s in relevant if s.get("resolved_url")})
             clean["geographic_scope"] = "india"
             clean["confidence"] = confidence_from_evidence(relevant)
             clean["evidence_note"] = "Verified article text from at least two independent India-relevant publisher domains"
@@ -1007,13 +1049,8 @@ def analyse(sources):
                     supported_sources.append(source_id)
             # A market observation requires corroboration from independent publishers
             # covering the same subject. Single-article claims are omitted, not generalized.
-            supported = [source_by_id[sid] for sid in supported_sources]
-            if len(supported) < 2 or len({s.get("query_id") for s in supported}) != 1 or not has_independent_evidence(supported):
-                continue
-            if not any(
-                sources_share_topic(supported[i], supported[j])
-                for i in range(len(supported)) for j in range(i + 1, len(supported))
-            ):
+            supported = corroborated_source_cluster([source_by_id[sid] for sid in supported_sources])
+            if len(supported) < 2 or not has_independent_evidence(supported):
                 continue
             observations.append({
                 "observation": observation,
