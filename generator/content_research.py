@@ -720,7 +720,7 @@ def collect_sources():
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         enriched = list(pool.map(enrich_article, items))
-    ai_assessments, classifier_status = classify_sources_with_ai(enriched)
+    ai_assessments, classifier_status = classify_sources_with_ai([item for item in enriched if item.get('verified_article')])
     searches_by_id = {search["id"]: search for search in SEARCHES}
     retained, rejected = [], []
     filter_counts = Counter()
