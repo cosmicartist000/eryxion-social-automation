@@ -227,7 +227,7 @@ def geographic_scope_from_article(source):
         ("title", "article_title", "article_description", "article_excerpt")
     ]).lower()
     india_terms = ("india", "indian", "bharat", "rupee", "inr", "msme.gov.in", "indian rupees")
-    other_terms = ("singapore", "malaysia", "united states", " u.s. ", "america", "united kingdom", " uk ", "australia", "canada", "europe", "germany", "france", "japan", "south korea")
+    other_terms = ("singapore", "malaysia", "united states", " u.s. ", "america", "united kingdom", " uk ", "australia", "canada", "europe", "germany", "france", "japan", "south korea", "dubai", "uae", "united arab emirates", "saudi arabia", "qatar")
     has_india = any(term in evidence for term in india_terms)
     has_other = any(term in evidence for term in other_terms)
     return "mixed" if has_india and has_other else ("india" if has_india else ("international" if has_other else "unclear"))
@@ -569,9 +569,10 @@ def source_quality_assessment(source):
     pr_signals = ("press release", "for immediate release", "media contact:", "prnewswire", "globenewswire", "business wire")
     promotional_title_signals = ("helping brands to", "helping businesses to", "agency announces", "announces expansion", "announces new services")
     directory_signals = ("top 10", "top 15", "top 20", "best agencies", "best agency", "best companies", "directory of", "ranked list")
+    agency_roundup = re.search(r"\\b(?:top|best)\\s+\\d*\\s*(?:(?:digital marketing|marketing|seo|web design)\\s+)?(?:agency|agencies|company|companies)\\b", title)
     if host in promotional_domains or any(term in body for term in pr_signals) or any(term in title for term in promotional_title_signals):
         return {"label": "promotional_press_release", "excluded": True}
-    if any(term in title for term in directory_signals):
+    if any(term in title for term in directory_signals) or agency_roundup:
         return {"label": "directory_or_listicle", "excluded": True}
     return {"label": "editorial_or_primary_unassessed", "excluded": False}
 
@@ -600,14 +601,14 @@ def validate_ai_article_classification(source, assessment):
         reasons.append("article_theme_evidence_incomplete")
     if not quote_valid:
         reasons.append("evidence_quote_missing_or_not_verbatim")
-    if geography == "international":
+    if geography != "india":
         reasons.append("out_of_scope_geography")
     if quality["excluded"]:
         reasons.append("promotional_or_low_quality_source")
     subject_conflict = query_id == "local_business_presence" and deterministic_type != "local_service_business"
     if subject_conflict and "article_theme_evidence_incomplete" not in reasons:
         reasons.append("deterministic_subject_not_local_service_business")
-    passed = relevance == "relevant" and evidence["passes"] and quote_valid and geography != "international" and not quality["excluded"] and not subject_conflict
+    passed = relevance == "relevant" and evidence["passes"] and quote_valid and geography == "india" and not quality["excluded"] and not subject_conflict
     evidence_score = 100 if passed else round(20 * (relevance == "relevant") + 50 * bool(evidence["passes"]) + 30 * bool(quote_valid))
     return {
         "score": evidence_score, "evidence_score": evidence_score, "passes": passed,
@@ -930,7 +931,7 @@ def collect_sources():
                     item["semantic_failure_reasons"].append("out_of_scope_geography")
                 if quality["excluded"]:
                     item["semantic_failure_reasons"].append("promotional_or_low_quality_source")
-                relevance_pass = details["passes"] and item["geographic_scope"] != "international" and not quality["excluded"]
+                relevance_pass = details["passes"] and item["geographic_scope"] == "india" and not quality["excluded"]
             item["article_relevance_groups_matched"] = details["matched_groups"]
             item["article_relevance_groups_required"] = details["required_groups"]
             item["article_relevance_pass"] = relevance_pass
