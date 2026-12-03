@@ -212,13 +212,19 @@ def article_relevance_score(source, search):
     return score
 
 
+def article_title_similarity(first, second):
+    a = topic_terms(first.get("article_title") or first.get("title", ""))
+    b = topic_terms(second.get("article_title") or second.get("title", ""))
+    return len(a & b) / max(1, len(a | b))
+
+
 def sources_share_topic(first, second, minimum_shared=2):
     """Require a meaningful subject overlap; generic small-business terms do not count."""
     a = topic_terms(" ".join((first.get("title", ""), first.get("article_excerpt", ""))))
     b = topic_terms(" ".join((second.get("title", ""), second.get("article_excerpt", ""))))
     shared = a & b
     union = a | b
-    return len(shared) >= minimum_shared and len(shared) / max(1, len(union)) >= 0.08
+    return len(shared) >= minimum_shared and len(shared) / max(1, min(len(a), len(b))) >= 0.12
 
 
 def has_independent_evidence(source_list, minimum_domains=2):
@@ -505,7 +511,6 @@ def collect_sources():
     enriched = [enrich_article(item) for item in items]
     searches_by_id = {search["id"]: search for search in SEARCHES}
     retained = []
-    seen_articles = set()
     for item in enriched:
         if not item.get("verified_article") or not item.get("resolved_url"):
             item["research_filter_status"] = "excluded_unverified_article"
@@ -520,11 +525,10 @@ def collect_sources():
             item["publisher_independence"] = "aggregator_or_syndication_surface"
             item["research_filter_status"] = "excluded_aggregator"
             continue
-        fingerprint = (item["canonical_domain"], re.sub(r"[^a-z0-9]+", " ", (item.get("article_title") or item["title"]).lower()).strip())
-        if fingerprint in seen_articles:
-            item["research_filter_status"] = "excluded_duplicate_article"
+        if any(article_title_similarity(item, prior) >= 0.85 for prior in retained):
+            item["publisher_independence"] = "likely_syndicated_duplicate"
+            item["research_filter_status"] = "excluded_duplicate_or_syndicated_article"
             continue
-        seen_articles.add(fingerprint)
         item["publisher_independence"] = "publisher_domain"
         item["research_filter_status"] = "retained"
         retained.append(item)
