@@ -107,29 +107,24 @@ The analyst reviews available metrics, campaign metadata and the content queue. 
 
 This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
 
-## 10. AI content research agent (v3.3)
+## 10. AI content research agent (v3.4)
 
 The content intelligence workflow runs `generator/content_research.py` to discover public articles relevant to Eryxion's Indian small-business audience and services.
 
-Version 3.3 strengthens article-level verification and research quality:
-- Resolves modern opaque Google News RSS article IDs through Google's signature-plus-batched-RPC flow; ordinary HTTP redirects and base64 decoding are not treated as reliable resolvers.
-- Supports an optional GOOGLE_NEWS_SOCS_COOKIE Actions secret override for environments where Google's consent response changes.
-- Fetches the resolved publisher article URL, never the Google News wrapper or publisher homepage as a substitute article.
-- Rejects resolved homepages and section landing pages.
-- Requires the resolved page title to match the RSS-discovered article title and requires substantive article-body text before marking a source as verified.
-- Keeps unverified sources as RSS-discovery evidence only; they cannot support a content opportunity.
-- Runs offline unit tests for URL extraction, batched RPC parsing and homepage rejection before the research job.
-- Scores the fetched article body against its research theme and excludes low-relevance articles before synthesis.
-- Detects known aggregators and syndication surfaces, normalizes publisher domains, and prevents mirrors or duplicate copies from counting as independent evidence.
-- Derives India relevance from article content rather than assuming a `.in` domain proves India relevance.
-- Requires at least two relevant, verified India-relevant articles from distinct canonical publisher domains that corroborate the same specific topic before an opportunity can pass.
-- Requires independent corroboration for market observations; single-source observations are omitted rather than presented as market trends.
-- Deduplicates opportunities and limits the report to a maximum of five supported opportunities; zero is valid when evidence is insufficient.
-
+Version 3.4 fixes the research pipeline rather than loosening evidence thresholds:
+- Expands each research theme into three India-focused discovery queries to improve candidate coverage while keeping a fixed maximum candidate budget.
+- Separates discovery screening from article-level relevance. An article must match every distinct concept group for its assigned theme; generic mentions of India, small business or AI cannot pass by themselves.
+- Requires both a local-service-business subject (such as clinics, dental practices, salons, coaching or repair providers) and an online-discovery/website mechanism for local-service website research. Product brands and social-commerce stories are classified separately and rejected from that theme.
+- Uses article-focused extraction through Trafilatura, with a conservative paragraph fallback, rather than relying only on the first few HTML paragraph tags.
+- Uses a bundled Public Suffix List via tldextract to identify registrable publisher domains correctly, including compound suffixes such as .com.sg, .co.za and .co.in.
+- Keeps article verification, topical relevance, business-subject classification, geography and publisher credibility as separate dimensions.
+- Requires corroborating articles to match the same research theme and specific topic, and to come from distinct registrable publisher domains.
+- Adds a rejection register and research diagnostics so the next report explains candidate volume and why excluded candidates failed.
+- Keeps the two-independent-source evidence rule. It does not manufacture opportunities to fill a quota; zero remains a valid result.
 It creates:
 - `reports/content_research.md` — readable research brief with evidence notes and source register.
 - `reports/content_research.json` — structured source and opportunity data.
 
-Important limitations: Google News RSS is a discovery feed, not a representative market survey. Public-page extraction is best-effort and does not bypass paywalls or access controls. Article-title matching, article relevance, syndication detection, geographic classification and publisher tiers are heuristics, not independent fact-checking. Evidence confidence is not a prediction of post performance. Review each linked source before using an idea.
+Important limitations: Google News RSS is a discovery feed, not a representative market survey. Public-page extraction is best-effort and does not bypass paywalls or access controls. Article-title matching, deterministic theme concept groups, syndication detection and geographic classification are screening rules, not independent fact-checking. Publisher credibility remains unassessed unless a transparent rule applies. Evidence confidence is not a prediction of post performance. Review each linked source before using an idea.
 
 This remains a research-only workflow. It does not change topics.json, the publishing queue, captions, images, approval states, schedules or Meta publishing. Eryxion's publishing cadence remains exactly three posts per week; research opportunities are suggestions, not extra posts. A human must review and approve ideas before they are used.

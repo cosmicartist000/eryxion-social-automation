@@ -17,44 +17,81 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from urllib.parse import quote, urlparse
 import requests
+import tldextract
+import trafilatura
 
 MODEL = "@cf/meta/llama-3.1-8b-instruct"
 OUTPUT_JSON = "reports/content_research.json"
 OUTPUT_MD = "reports/content_research.md"
 MAX_AGE_DAYS = 45
-MAX_SOURCES = 24
+MAX_SOURCES = 48
+MAX_CANDIDATES_PER_QUERY = 8
 MIN_RELEVANCE = 32
-MIN_ARTICLE_RELEVANCE = 48
+MIN_ARTICLE_RELEVANCE = 60
+TLD_EXTRACT = tldextract.TLDExtract(suffix_list_urls=())
+COLLECTION_DIAGNOSTICS = {"candidate_count": 0, "filter_counts": {}, "rejected_sources": [], "feed_errors": []}
 MIN_OBSERVATION_DOMAINS = 2
 
 SEARCHES = [
     {
         "id": "small_business_india",
-        "query": '"small businesses" India digital adoption customers online',
         "theme": "Small-business digital adoption and customer acquisition",
-        "include": ["small business", "small businesses", "msme", "sme", "local business", "business owner", "small company", "entrepreneur", "india", "indian", "digital adoption", "customer acquisition", "online presence"],
+        "queries": [
+            "India MSME digital adoption small business customer acquisition case study",
+            "India small business online customer acquisition digital tools survey report",
+            "Indian MSME digital transformation market access website marketing report",
+        ],
+        "include": ["small business", "small businesses", "msme", "sme", "small enterprise", "entrepreneur", "digital adoption", "digital transformation", "customer acquisition", "online presence", "market access"],
         "exclude": ["credit card", "banking", "loan", "furniture market", "real estate market", "stock market", "crypto", "black friday", "consumer electronics"],
-    },
-    {
-        "id": "business_automation",
-        "query": "SME business workflow automation AI operations small business",
-        "theme": "Practical AI and workflow automation for SMEs",
-        "include": ["workflow", "automation", "small business", "small businesses", "sme", "msme", "business process", "operations", "artificial intelligence", "generative ai", "agentic ai", "productivity"],
-        "exclude": ["enterprise cybersecurity", "military", "weapons", "consumer gadget", "stock market", "crypto", "job opening"],
+        "relevance_groups": {
+            "sme_context": ["msme", "micro small medium", "small business", "small businesses", "sme", "small enterprise", "small enterprises", "microenterprise", "entrepreneur"],
+            "digital_growth": ["digital adoption", "digital transformation", "online presence", "digital marketing", "e-commerce", "market access", "customer acquisition", "digital tools", "website", "online sales"],
+        },
     },
     {
         "id": "local_business_presence",
-        "query": 'local businesses website online presence customer trust India',
-        "theme": "Web presence and trust for local service businesses",
+        "theme": "Web presence and customer acquisition for local service businesses",
+        "queries": [
+            "India local service businesses website online presence customer enquiries clinic dental salon",
+            "India clinics dentists salons Google Business Profile website local search customer acquisition",
+            "Indian local businesses websites online booking trust service providers",
+        ],
         "include": ["local business", "small business", "service business", "website", "web presence", "online presence", "google business profile", "local search", "customer trust", "digital presence", "india", "indian"],
         "exclude": ["e-commerce brand launch", "fashion collection", "furniture market", "real estate market", "consumer electronics", "black friday"],
+        "relevance_groups": {
+            "service_business": ["clinic", "clinics", "dental", "dentist", "salon", "salons", "coaching centre", "coaching center", "repair service", "plumber", "electrician", "law firm", "accountant", "restaurant", "restaurants", "home services", "local service", "service provider", "healthcare provider", "medical practice", "physiotherapy"],
+            "online_presence": ["website", "web presence", "online presence", "google business profile", "local search", "search visibility", "online booking", "website design", "digital presence", "customer enquiries", "customer inquiries", "lead generation", "maps listing"],
+        },
+    },
+    {
+        "id": "business_automation",
+        "theme": "Practical AI and workflow automation for Indian SMEs",
+        "queries": [
+            "India MSME small business workflow automation AI operations case study",
+            "Indian SMEs automation business process productivity AI adoption survey",
+            "India small business AI automation accounting customer support operations",
+        ],
+        "include": ["workflow", "automation", "small business", "small businesses", "sme", "msme", "business process", "operations", "artificial intelligence", "generative ai", "agentic ai", "productivity"],
+        "exclude": ["enterprise cybersecurity", "military", "weapons", "consumer gadget", "stock market", "crypto", "job opening"],
+        "relevance_groups": {
+            "sme_context": ["msme", "micro small medium", "small business", "small businesses", "sme", "small enterprise", "small enterprises", "microenterprise", "entrepreneur"],
+            "automation_problem": ["workflow automation", "business process automation", "automate", "automation", "artificial intelligence", "generative ai", "ai tools", "chatbot", "customer support", "invoice processing", "appointment scheduling", "inventory management", "operations"],
+        },
     },
     {
         "id": "digital_advertising",
-        "query": '"small business" Meta advertising lead generation measurement',
-        "theme": "Paid social advertising and lead-generation practices",
+        "theme": "Paid social advertising and lead generation for Indian small businesses",
+        "queries": [
+            "India small business Meta Facebook Instagram ads lead generation case study",
+            "Indian local businesses paid social advertising customer acquisition leads",
+            "India SME digital advertising campaign measurement conversion tracking",
+        ],
         "include": ["small business", "small businesses", "local business", "meta ads", "facebook ads", "instagram ads", "paid social", "lead generation", "digital advertising", "campaign measurement", "conversion tracking", "advertising"],
         "exclude": ["black friday", "retail sales", "election campaign", "political advertising", "stock market", "crypto"],
+        "relevance_groups": {
+            "paid_media": ["meta ads", "facebook ads", "instagram ads", "paid social", "paid advertising", "social media ads", "digital advertising", "advertising campaign"],
+            "lead_performance": ["lead generation", "leads", "customer acquisition", "conversion tracking", "cost per lead", "campaign performance", "return on ad spend", "roas", "customer enquiries", "customer inquiries"],
+        },
     },
 ]
 
@@ -150,16 +187,14 @@ def relevance_score(title, snippet, search):
 
 
 def canonical_domain(url):
-    """Normalize common subdomains so mirrors do not count as independent publishers."""
-    host = (urlparse(url or "").hostname or "").lower().removeprefix("www.")
-    labels = [part for part in host.split(".") if part]
-    while labels and labels[0] in {"m", "amp", "mobile", "news", "edition", "feeds", "rss"}:
-        labels.pop(0)
-    if len(labels) <= 2:
-        return ".".join(labels)
-    compound_suffixes = {"co.in", "com.in", "org.in", "gov.in", "ac.in", "co.uk", "com.au", "co.nz"}
-    suffix = ".".join(labels[-2:])
-    return ".".join(labels[-3:]) if suffix in compound_suffixes else ".".join(labels[-2:])
+    """Return the registrable publisher domain using the bundled Public Suffix List."""
+    host = (urlparse(url or "").hostname or "").lower().rstrip(".")
+    while host.startswith(("www.", "m.", "amp.", "mobile.", "news.", "edition.", "feeds.", "rss.")):
+        host = host.split(".", 1)[1]
+    if not host:
+        return ""
+    extracted = TLD_EXTRACT(host)
+    return extracted.top_domain_under_public_suffix or host
 
 
 AGGREGATOR_DOMAINS = {
@@ -201,15 +236,48 @@ def geographic_scope_from_article(source):
     return "mixed" if has_india and has_other else ("india" if has_india else ("international" if has_other else "unclear"))
 
 
-def article_relevance_score(source, search):
-    """Score the actual article body against its discovery theme, not just the RSS headline."""
+def classify_business_type(source):
+    """Classify article subject; this is separate from article verification."""
+    text = " ".join((source.get("article_title") or source.get("title", ""), source.get("article_excerpt", ""))).lower()
+    product_terms = ("e-commerce", "ecommerce", "product brand", "homegrown brand", "retail brand", "consumer brand", "livestream shopping", "social commerce", "fashion brand", "artisan", "online marketplace")
+    service_terms = ("clinic", "clinics", "dental", "dentist", "salon", "salons", "coaching centre", "coaching center", "repair service", "plumber", "electrician", "law firm", "accountant", "restaurant", "home services", "local service", "service provider", "medical practice", "physiotherapy")
+    technology_terms = ("software vendor", "technology vendor", "saas platform", "technology provider", "ai platform", "software company")
+    if any(term in text for term in product_terms):
+        return "product_brand_or_ecommerce"
+    if any(term in text for term in service_terms):
+        return "local_service_business"
+    if any(term in text for term in technology_terms):
+        return "technology_vendor"
+    if any(term in text for term in ("msme", "small business", "small businesses", "sme", "small enterprise", "small enterprises")):
+        return "msme_or_small_business"
+    if any(term in text for term in ("ministry", "government scheme", "government programme", "government program", "public initiative")):
+        return "public_programme_or_policy"
+    return "unclear"
+
+
+def article_relevance_details(source, search):
+    """Require evidence for distinct concepts; generic keyword volume cannot pass."""
     title = source.get("article_title") or source.get("title", "")
     body = source.get("article_excerpt") or source.get("article_description") or ""
     text = (title + " " + body).lower()
-    phrases = [term for term in search["include"] if term in text]
-    title_hits = [term for term in search["include"] if term in title.lower()]
-    score = min(100, len(set(phrases)) * 12 + len(set(title_hits)) * 7)
-    return score
+    groups = search.get("relevance_groups", {})
+    matched = [name for name, phrases in groups.items() if any(phrase in text for phrase in phrases)]
+    score = round(100 * len(matched) / max(1, len(groups)))
+    article_type = classify_business_type(source)
+    if search.get("id") == "local_business_presence" and article_type != "local_service_business":
+        score = min(score, 40)
+    return {
+        "score": score,
+        "matched_groups": matched,
+        "required_groups": list(groups.keys()),
+        "article_subject_type": article_type,
+        "passes": bool(groups) and len(matched) == len(groups) and score >= MIN_ARTICLE_RELEVANCE,
+    }
+
+
+def article_relevance_score(source, search):
+    """Compatibility wrapper returning the evidence-group score, not keyword frequency."""
+    return article_relevance_details(source, search)["score"]
 
 
 def article_title_similarity(first, second):
@@ -406,15 +474,27 @@ def enrich_article(source):
                 last_error = "Resolved publisher URL is a homepage or section landing page."
                 continue
             parser = ArticleText()
-            parser.feed(response.text[:750000])
+            parser.feed(response.text[:1000000])
             page_title = clean_text(" ".join(parser.title_parts))[:300]
+            if not page_title:
+                metadata = trafilatura.extract_metadata(response.text[:1000000])
+                page_title = clean_text(getattr(metadata, "title", "") or "")[:300]
             title_match, title_score = _article_title_matches(source.get("title", ""), page_title)
-            paragraphs = [p for p in parser.paragraphs if not is_boilerplate(p)][:10]
-            excerpt = " ".join(paragraphs)[:4500]
+            extracted_body = trafilatura.extract(
+                response.text[:1000000], include_comments=False, include_tables=False,
+                favor_precision=True, output_format="txt"
+            ) or ""
+            excerpt = clean_text(extracted_body)
+            if len(excerpt) < 250:
+                paragraphs = [p for p in parser.paragraphs if not is_boilerplate(p)]
+                fallback_text = " ".join(paragraphs)
+                if len(fallback_text) > len(excerpt):
+                    excerpt = fallback_text
+            excerpt = excerpt[:6000]
             if not title_match:
                 last_error = "Publisher page title does not sufficiently match the discovered RSS article."
                 continue
-            if len(paragraphs) < 2 or len(excerpt) < 250:
+            if len(excerpt) < 250:
                 last_error = "Matching page did not contain enough article-body text."
                 continue
             host = (urlparse(resolved_url).hostname or "").lower().removeprefix("www.")
@@ -425,6 +505,7 @@ def enrich_article(source):
                 "article_title_match_score": round(title_score, 3),
                 "article_description": clean_text(parser.meta_description)[:900],
                 "article_excerpt": excerpt,
+                "article_extractor": "trafilatura_with_paragraph_fallback",
                 "article_access": "verified_article_text",
                 "verified_article": True,
                 "verification_status": "verified_title_body_and_article_url",
@@ -444,59 +525,65 @@ def enrich_article(source):
 def collect_sources():
     items, seen = [], set()
     cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
+    feed_errors = []
     for search in SEARCHES:
-        url = "https://news.google.com/rss/search?q=" + quote(search["query"]) + "&hl=en-IN&gl=IN&ceid=IN:en"
-        try:
-            response = requests.get(url, timeout=25, headers={"User-Agent": "EryxionContentResearch/2.0"})
-            response.raise_for_status()
-            root = ET.fromstring(response.content)
-            accepted_for_query = 0
-            for node in root.findall("./channel/item"):
-                title = clean_text(node.findtext("title") or "")
-                link = (node.findtext("link") or "").strip()
-                snippet = clean_text(node.findtext("description") or "")
-                pub = (node.findtext("pubDate") or "").strip()
-                source_node = node.find("source")
-                publisher = clean_text(source_node.text if source_node is not None else "")
-                publisher_url = (source_node.attrib.get("url", "").strip()
-                                 if source_node is not None else "")
-                if not title or not link or link in seen:
-                    continue
-                try:
-                    published = parsedate_to_datetime(pub).astimezone(timezone.utc)
-                except Exception:
-                    continue
-                if published < cutoff:
-                    continue
-                score, excluded = relevance_score(title, snippet, search)
-                if score < MIN_RELEVANCE or excluded:
-                    continue
-                seen.add(link)
-                host = urlparse(link).hostname or ""
-                items.append({
-                    "source_id": f"S{len(items)+1}",
-                    "query_id": search["id"],
-                    "research_theme": search["theme"],
-                    "title": title[:300],
-                    "publisher": publisher[:120],
-                    "publisher_url": publisher_url,
-                    "publisher_tier": publisher_tier(publisher_url or link, publisher),
-                    "published_at": published.isoformat(),
-                    "url": link,
-                    "snippet": snippet[:900],
-                    "relevance_score": score,
-                    "domain": ((urlparse(publisher_url).hostname if publisher_url else None) or host).lower().removeprefix("www."),
-                    "evidence_type": "rss_title_and_snippet",
-                })
-                accepted_for_query += 1
-                if accepted_for_query >= 8 or len(items) >= MAX_SOURCES:
-                    break
-        except Exception as exc:
-            print(f"RESEARCH WARNING: feed {search['id']} unavailable: {str(exc)[:220]}")
+        for variant_index, query_text in enumerate(search.get("queries", [search.get("query", "")]), 1):
+            url = "https://news.google.com/rss/search?q=" + quote(query_text) + "&hl=en-IN&gl=IN&ceid=IN:en"
+            try:
+                response = requests.get(url, timeout=25, headers={"User-Agent": "EryxionContentResearch/3.4"})
+                response.raise_for_status()
+                root = ET.fromstring(response.content)
+                accepted_for_query = 0
+                for node in root.findall("./channel/item"):
+                    title = clean_text(node.findtext("title") or "")
+                    link = (node.findtext("link") or "").strip()
+                    snippet = clean_text(node.findtext("description") or "")
+                    pub = (node.findtext("pubDate") or "").strip()
+                    source_node = node.find("source")
+                    publisher = clean_text(source_node.text if source_node is not None else "")
+                    publisher_url = (source_node.attrib.get("url", "").strip()
+                                     if source_node is not None else "")
+                    if not title or not link or link in seen:
+                        continue
+                    try:
+                        published = parsedate_to_datetime(pub).astimezone(timezone.utc)
+                    except Exception:
+                        continue
+                    if published < cutoff:
+                        continue
+                    score, excluded = relevance_score(title, snippet, search)
+                    if score < MIN_RELEVANCE or excluded:
+                        continue
+                    seen.add(link)
+                    host = urlparse(link).hostname or ""
+                    items.append({
+                        "source_id": f"S{len(items)+1}",
+                        "query_id": search["id"],
+                        "query_variant": variant_index,
+                        "research_theme": search["theme"],
+                        "title": title[:300],
+                        "publisher": publisher[:120],
+                        "publisher_url": publisher_url,
+                        "publisher_tier": publisher_tier(publisher_url or link, publisher),
+                        "published_at": published.isoformat(),
+                        "url": link,
+                        "snippet": snippet[:900],
+                        "relevance_score": score,
+                        "domain": ((urlparse(publisher_url).hostname if publisher_url else None) or host).lower().removeprefix("www."),
+                        "evidence_type": "rss_title_and_snippet",
+                    })
+                    accepted_for_query += 1
+                    if accepted_for_query >= MAX_CANDIDATES_PER_QUERY or len(items) >= MAX_SOURCES:
+                        break
+            except Exception as exc:
+                message = f"{search['id']} variant {variant_index}: {str(exc)[:180]}"
+                feed_errors.append(message)
+                print(f"RESEARCH WARNING: feed {message}")
+            if len(items) >= MAX_SOURCES:
+                break
         if len(items) >= MAX_SOURCES:
             break
 
-    # Resolve opaque Google News links in one batched RPC before fetching publisher pages.
     resolved = resolve_google_news_urls([item["url"] for item in items])
     for item in items:
         google_url = item["url"]
@@ -507,33 +594,60 @@ def collect_sources():
             item["url"] = publisher_article_url
             host = (urlparse(publisher_article_url).hostname or "").lower().removeprefix("www.")
             item["domain"] = host
-    # Only resolved publisher article pages can be fetched and verified as evidence.
+
     enriched = [enrich_article(item) for item in items]
     searches_by_id = {search["id"]: search for search in SEARCHES}
-    retained = []
+    retained, rejected = [], []
+    filter_counts = Counter()
     for item in enriched:
         if not item.get("verified_article") or not item.get("resolved_url"):
-            item["research_filter_status"] = "excluded_unverified_article"
+            reason = "excluded_unverified_article"
+        else:
+            search = searches_by_id.get(item.get("query_id"))
+            details = article_relevance_details(item, search) if search else {"score": 0, "matched_groups": [], "required_groups": [], "article_subject_type": "unclear", "passes": False}
+            item["article_relevance_score"] = details["score"]
+            item["article_relevance_groups_matched"] = details["matched_groups"]
+            item["article_relevance_groups_required"] = details["required_groups"]
+            item["article_subject_type"] = details["article_subject_type"]
+            item["canonical_domain"] = canonical_domain(item.get("resolved_url"))
+            if not details["passes"]:
+                reason = "excluded_theme_mismatch"
+            elif is_aggregator_source(item):
+                item["publisher_independence"] = "aggregator_or_syndication_surface"
+                reason = "excluded_aggregator"
+            elif any(article_title_similarity(item, prior) >= 0.85 for prior in retained):
+                item["publisher_independence"] = "likely_syndicated_duplicate"
+                reason = "excluded_duplicate_or_syndicated_article"
+            else:
+                reason = ""
+        if reason:
+            item["research_filter_status"] = reason
+            filter_counts[reason] += 1
+            if len(rejected) < 40:
+                rejected.append({
+                    "source_id": item.get("source_id"), "title": item.get("title"),
+                    "publisher": item.get("publisher"), "query_id": item.get("query_id"),
+                    "query_variant": item.get("query_variant"),
+                    "filter_status": reason, "verification_status": item.get("verification_status"),
+                    "article_subject_type": item.get("article_subject_type"),
+                    "article_relevance_score": item.get("article_relevance_score"),
+                    "canonical_domain": item.get("canonical_domain"),
+                    "url": item.get("resolved_url") or item.get("url"),
+                })
             continue
-        search = searches_by_id.get(item.get("query_id"))
-        item["article_relevance_score"] = article_relevance_score(item, search) if search else 0
-        item["canonical_domain"] = canonical_domain(item.get("resolved_url"))
-        if item["article_relevance_score"] < MIN_ARTICLE_RELEVANCE:
-            item["research_filter_status"] = "excluded_low_article_relevance"
-            continue
-        if is_aggregator_source(item):
-            item["publisher_independence"] = "aggregator_or_syndication_surface"
-            item["research_filter_status"] = "excluded_aggregator"
-            continue
-        if any(article_title_similarity(item, prior) >= 0.85 for prior in retained):
-            item["publisher_independence"] = "likely_syndicated_duplicate"
-            item["research_filter_status"] = "excluded_duplicate_or_syndicated_article"
-            continue
+        item["article_relevance_pass"] = True
         item["publisher_independence"] = "publisher_domain"
         item["research_filter_status"] = "retained"
         retained.append(item)
-    # Exact mirrors and repeat copies are removed; unique articles from the same publisher
-    # may remain visible but can never count as independent publisher evidence.
+
+    COLLECTION_DIAGNOSTICS.update({
+        "candidate_count": len(items),
+        "retained_count": len(retained),
+        "filter_counts": dict(filter_counts),
+        "rejected_sources": rejected,
+        "feed_errors": feed_errors,
+        "query_variant_count": sum(len(s.get("queries", [])) for s in SEARCHES),
+    })
     return retained
 
 def fallback_report(sources, reason):
@@ -578,6 +692,9 @@ def analyse(sources):
         "article_excerpt": s.get("article_excerpt", ""),
         "article_description": s.get("article_description", ""),
         "article_access": s.get("article_access", "not_fetched"),
+        "article_subject_type": s.get("article_subject_type", "unclear"),
+        "article_relevance_groups_matched": s.get("article_relevance_groups_matched", []),
+        "article_relevance_pass": s.get("article_relevance_pass", False),
         "relevance_score": s["relevance_score"], "article_relevance_score": s.get("article_relevance_score", 0),
         "canonical_domain": s.get("canonical_domain", ""), "publisher_independence": s.get("publisher_independence", ""),
         "domain": s["domain"],
@@ -620,16 +737,17 @@ def analyse(sources):
         "sources": compact_sources,
         "rules": [
             "Use only supplied source IDs. Never invent a source or claim.",
-            "Only verified article text with article_relevance_score >= 48 can support an opportunity. RSS titles/snippets are discovery signals, not verified article evidence.",
+            "Only verified article text that passed all theme-specific relevance groups can support an opportunity. RSS titles/snippets are discovery signals, not verified article evidence.",
             "Exclude known aggregators and syndicated surfaces from independent evidence.",
             "Do not infer India relevance from a .in domain; require India signals in the article content.",
-            "At least two relevant sources must share a specific topic cluster; generic small-business keyword overlap is insufficient.",
-            "Each opportunity must be supported by at least two distinct verified articles from at least two independent publisher domains.",
-            "Require at least two independent verified articles with article relevance >= 48 and India-specific article evidence for every opportunity; otherwise return no opportunity.",
+            "At least two relevant sources must share the same research theme and a specific topic cluster; generic small-business keyword overlap is insufficient.",
+            "Each opportunity must be supported by at least two distinct verified articles from at least two independent registrable publisher domains, within the same research theme.",
+            "Require at least two independent verified articles that passed the theme-specific relevance gate and contain India-specific article evidence for every opportunity; otherwise return no opportunity.",
             "Every observation and opportunity must cite source IDs that directly support its specific subject.",
-            "Do not combine unrelated sources merely to increase source count.",
+            "Do not combine unrelated sources, product brands, local service businesses, technology vendors, and public programmes merely to increase source count.
+            For local service-business website topics, the article must discuss a service-provider category AND an online discovery or website mechanism. Product-brand and social-commerce stories do not qualify.",
             "For India-focused recommendations, never present international-only evidence as proof of Indian market behaviour; label international examples and do not target them as India market findings.",
-            "Use normalized canonical publisher domains, not mirrors, aggregators, or news.google.com, for independent-source diversity.",
+            "Use Public Suffix List registrable publisher domains, not subdomains, mirrors, aggregators, or news.google.com, for independent-source diversity.",
             "Avoid duplicate or near-duplicate opportunities with the same audience problem and content angle.",
             "Audience problems are hypotheses unless the supplied source explicitly documents the problem.",
             "Do not claim a trend, widespread behaviour, market size, demand, results or causation from a few articles.",
@@ -682,7 +800,8 @@ def analyse(sources):
             # The supporting articles must corroborate the same specific subject,
             # not merely share broad words such as "business" or "customers".
             if len(relevant) < 2 or not any(
-                sources_share_topic(relevant[i], relevant[j])
+                relevant[i].get("query_id") == relevant[j].get("query_id")
+                and sources_share_topic(relevant[i], relevant[j])
                 for i in range(len(relevant)) for j in range(i + 1, len(relevant))
             ):
                 continue
@@ -742,7 +861,7 @@ def analyse(sources):
             # A market observation requires corroboration from independent publishers
             # covering the same subject. Single-article claims are omitted, not generalized.
             supported = [source_by_id[sid] for sid in supported_sources]
-            if len(supported) < 2 or not has_independent_evidence(supported):
+            if len(supported) < 2 or len({s.get("query_id") for s in supported}) != 1 or not has_independent_evidence(supported):
                 continue
             if not any(
                 sources_share_topic(supported[i], supported[j])
@@ -760,6 +879,8 @@ def analyse(sources):
             "model": MODEL,
             "research_window_days": MAX_AGE_DAYS,
             "source_count": len(sources),
+            "research_diagnostics": dict(COLLECTION_DIAGNOSTICS),
+            "rejected_sources": COLLECTION_DIAGNOSTICS.get("rejected_sources", []),
             "sources": sources,
             "filtered_source_count": len(sources),
             "market_observations": observations,
@@ -784,7 +905,7 @@ def write_reports(report):
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     lines = [
-        "# Eryxion Weekly Content Research — v3.3", "",
+        "# Eryxion Weekly Content Research — v3.4", "",
         f"- Generated: {report.get('generated_at', 'unknown')}",
         f"- Status: {report.get('status', 'unknown')}",
         f"- Research window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
@@ -836,7 +957,7 @@ def main():
     sources = collect_sources()
     report = analyse(sources)
     write_reports(report)
-    print(f"CONTENT RESEARCH V3.3: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
+    print(f"CONTENT RESEARCH V3.4: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
 
 if __name__ == "__main__":
     main()

@@ -125,3 +125,57 @@ class GoogleNewsResolverTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResearchQualityRegressionTests(unittest.TestCase):
+    def test_registrable_domains_handle_compound_suffixes(self):
+        self.assertEqual(research.canonical_domain("https://sbr.com.sg/article/story"), "sbr.com.sg")
+        self.assertEqual(research.canonical_domain("https://news.publisher.co.za/story"), "publisher.co.za")
+        self.assertEqual(research.canonical_domain("https://m.example.co.in/story"), "example.co.in")
+
+    def test_social_commerce_brand_is_not_local_service_website_evidence(self):
+        search = next(s for s in research.SEARCHES if s["id"] == "local_business_presence")
+        source = {
+            "title": "Naar Takes Indian Homegrown Brands Global Through Video-Led Social Commerce",
+            "article_title": "Naar Takes Indian Homegrown Brands Global Through Video-Led Social Commerce",
+            "article_excerpt": "Naar is a story-led e-commerce and SME-enablement platform helping Indian artisans and homegrown brands reach global consumers through livestream shopping, video content and in-app checkout.",
+        }
+        details = research.article_relevance_details(source, search)
+        self.assertEqual(details["article_subject_type"], "product_brand_or_ecommerce")
+        self.assertFalse(details["passes"])
+        self.assertLess(details["score"], research.MIN_ARTICLE_RELEVANCE)
+
+    def test_local_service_business_requires_service_and_online_presence_evidence(self):
+        search = next(s for s in research.SEARCHES if s["id"] == "local_business_presence")
+        relevant = {
+            "title": "Dental clinics improve patient enquiries with websites and local search",
+            "article_title": "Dental clinics improve patient enquiries with websites and local search",
+            "article_excerpt": "Independent dental clinics are using websites, Google Business Profiles and online appointment booking to help nearby patients find providers and request appointments.",
+        }
+        generic = {
+            "title": "Indian small businesses grow through digital channels",
+            "article_title": "Indian small businesses grow through digital channels",
+            "article_excerpt": "Homegrown product brands are using social commerce, livestream shopping and e-commerce platforms to reach new consumers.",
+        }
+        self.assertTrue(research.article_relevance_details(relevant, search)["passes"])
+        self.assertFalse(research.article_relevance_details(generic, search)["passes"])
+
+    def test_every_theme_uses_multiple_targeted_discovery_queries(self):
+        self.assertTrue(all(len(item.get("queries", [])) >= 3 for item in research.SEARCHES))
+        self.assertGreaterEqual(research.MAX_SOURCES, 40)
+
+    def test_automation_theme_requires_both_sme_and_automation_evidence(self):
+        search = next(s for s in research.SEARCHES if s["id"] == "business_automation")
+        relevant = {
+            "title": "Indian MSMEs adopt workflow automation for invoice processing",
+            "article_title": "Indian MSMEs adopt workflow automation for invoice processing",
+            "article_excerpt": "Small enterprises are using business process automation and AI tools to reduce manual invoice processing and improve daily operations.",
+        }
+        generic = {
+            "title": "AI platform launches new features",
+            "article_title": "AI platform launches new features",
+            "article_excerpt": "A technology vendor released a new generative AI model for enterprise developers.",
+        }
+        self.assertTrue(research.article_relevance_details(relevant, search)["passes"])
+        self.assertFalse(research.article_relevance_details(generic, search)["passes"])
+}
