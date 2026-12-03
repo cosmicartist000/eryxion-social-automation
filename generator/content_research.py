@@ -11,6 +11,7 @@ import re
 import html
 import xml.etree.ElementTree as ET
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
@@ -148,17 +149,124 @@ def _article_title_matches(rss_title, page_title):
     return score >= 0.55 or (overlap >= 4 and overlap / max(1, len(expected | actual)) >= 0.38), score
 
 
+# Google News changed RSS article IDs to opaque tokens in 2024. A normal
+# requests redirect does not reveal the publisher URL; Google now requires a
+# per-article signature GET followed by its batchexecute RPC.
+_GOOGLE_NEWS_BATCH_URL = "https://news.google.com/_/DotsSplashUi/data/batchexecute"
+_GOOGLE_NEWS_RPC_ID = "Fbv4je"
+_GOOGLE_NEWS_SOCS_DEFAULT = (
+    "CAISNQgQEitib3FfaWRlbnRpdHlmcm9udGVuZHVpc2VydmVyXzIwMjQwNjE4LjA2X3AwGgJlbiADGgYIgOCvswY"
+)
+
+def _google_news_article_id(url):
+    parsed = urlparse(url or "")
+    if parsed.hostname != "news.google.com":
+        return None
+    match = re.search(r"/(?:rss/)?articles/([^/]+)", parsed.path)
+    return match.group(1) if match else None
+
+def _google_news_signature(url):
+    headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    consent = os.environ.get("GOOGLE_NEWS_SOCS_COOKIE", _GOOGLE_NEWS_SOCS_DEFAULT)
+    try:
+        response = requests.get(
+            url, timeout=20, allow_redirects=True, headers=headers,
+            cookies={"SOCS": consent} if consent else None,
+        )
+        response.raise_for_status()
+        signature = re.search(r'data-n-a-sg="([^"]+)"', response.text)
+        timestamp = re.search(r'data-n-a-ts="([^"]+)"', response.text)
+        if signature and timestamp:
+            return timestamp.group(1), signature.group(1)
+    except requests.RequestException as exc:
+        print(f"RESEARCH WARNING: Google News signature request failed: {str(exc)[:160]}")
+    return None
+
+def resolve_google_news_urls(urls):
+    """Resolve opaque Google News RSS links to publisher URLs in one batched RPC."""
+    urls = list(dict.fromkeys(u for u in urls if u))
+    results = {u: None for u in urls}
+    work = [(u, _google_news_article_id(u)) for u in urls]
+    work = [(u, article_id) for u, article_id in work if article_id]
+    if not work:
+        return results
+
+    with ThreadPoolExecutor(max_workers=min(4, len(work))) as pool:
+        signatures = list(pool.map(lambda item: _google_news_signature(item[0]), work))
+
+    entries = []
+    sequence_to_url = {}
+    for index, ((original_url, article_id), signature_data) in enumerate(zip(work, signatures)):
+        if not signature_data:
+            continue
+        timestamp, signature = signature_data
+        sequence = f"g{index}"
+        sequence_to_url[sequence] = original_url
+        inner = [
+            "garturlreq",
+            [
+                ["X", "X", ["X", "X"], None, None, 1, 1, "IN:en", None, 1,
+                 None, None, None, None, None, 0, 1],
+                "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0,
+            ],
+            article_id,
+            int(timestamp),
+            signature,
+        ]
+        entries.append([_GOOGLE_NEWS_RPC_ID, json.dumps(inner), None, sequence])
+
+    if not entries:
+        return results
+
+    headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+    }
+    consent = os.environ.get("GOOGLE_NEWS_SOCS_COOKIE", _GOOGLE_NEWS_SOCS_DEFAULT)
+    try:
+        response = requests.post(
+            _GOOGLE_NEWS_BATCH_URL,
+            data={"f.req": json.dumps([entries])},
+            timeout=25, headers=headers,
+            cookies={"SOCS": consent} if consent else None,
+        )
+        response.raise_for_status()
+        body = re.sub(r"^\)\]\}'\n?", "", response.text).strip()
+        outer = json.loads(body)
+        for row in outer:
+            if not isinstance(row, list) or len(row) < 7:
+                continue
+            if row[0] != "wrb.fr" or row[1] != _GOOGLE_NEWS_RPC_ID:
+                continue
+            try:
+                payload = json.loads(row[2])
+            except (TypeError, json.JSONDecodeError):
+                continue
+            sequence = row[6]
+            destination = payload[1] if (
+                isinstance(payload, list) and len(payload) > 1 and payload[0] == "garturlres"
+            ) else None
+            if sequence in sequence_to_url and isinstance(destination, str):
+                parsed = urlparse(destination)
+                if parsed.scheme in ("http", "https") and parsed.hostname != "news.google.com":
+                    results[sequence_to_url[sequence]] = destination
+    except (requests.RequestException, ValueError, TypeError, KeyError) as exc:
+        print(f"RESEARCH WARNING: Google News URL batch resolution failed: {str(exc)[:180]}")
+    return results
+
 def enrich_article(source):
-    """Resolve the Google News item to an article and verify its identity before accepting text."""
+    """Fetch and verify only a resolved publisher article URL, never a Google News wrapper."""
     source["verified_article"] = False
     source["verification_status"] = "unverified"
     candidates = []
-    # The RSS item link is article-level. The <source url> is commonly only a publisher homepage.
-    for candidate in (source.get("url"), source.get("publisher_url")):
-        if candidate and candidate not in candidates:
-            if candidate == source.get("url") or _is_article_url(candidate):
-                candidates.append(candidate)
-    last_error = "No article-level publisher URL could be resolved."
+    for candidate in (source.get("resolved_article_url"), source.get("url"), source.get("publisher_url")):
+        if candidate and candidate not in candidates and _is_article_url(candidate):
+            candidates.append(candidate)
+    last_error = "Google News did not resolve to an article-level publisher URL."
     for target_url in candidates:
         try:
             response = requests.get(
@@ -268,7 +376,18 @@ def collect_sources():
         if len(items) >= MAX_SOURCES:
             break
 
-    # Verify every retained candidate; only verified article pages can support opportunities.
+    # Resolve opaque Google News links in one batched RPC before fetching publisher pages.
+    resolved = resolve_google_news_urls([item["url"] for item in items])
+    for item in items:
+        google_url = item["url"]
+        publisher_article_url = resolved.get(google_url)
+        item["google_news_url"] = google_url
+        if publisher_article_url:
+            item["resolved_article_url"] = publisher_article_url
+            item["url"] = publisher_article_url
+            host = (urlparse(publisher_article_url).hostname or "").lower().removeprefix("www.")
+            item["domain"] = host
+    # Only resolved publisher article pages can be fetched and verified as evidence.
     return [enrich_article(item) for item in items]
 
 def fallback_report(sources, reason):
