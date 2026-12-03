@@ -189,6 +189,66 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         self.assertTrue(research.validate_ai_article_classification(source, valid)["passes"])
         self.assertFalse(research.validate_ai_article_classification(source, invalid)["passes"])
 
+    def test_primary_msme_subject_is_not_misclassified_by_incidental_product_terms(self):
+        cases = [
+            {
+                "title": "Small businesses, bigger markets: How NI-MSME is helping India's MSMEs go digital",
+                "article_title": "Small businesses, bigger markets: How NI-MSME is helping India's MSMEs go digital",
+                "article_excerpt": "The programme supports MSMEs with digital adoption and market access. It also discusses product categories and examples from participating enterprises.",
+            },
+            {
+                "title": "15 Best AI Tools for Small Businesses in 2027",
+                "article_title": "15 Best AI Tools for Small Businesses in 2027",
+                "article_excerpt": "Small businesses can use AI tools to automate routine work, improve productivity and support customer service. Product examples are included.",
+            },
+            {
+                "title": "What a small business should expect from its website in the age of AI search",
+                "article_title": "What a small business should expect from its website in the age of AI search",
+                "article_excerpt": "A business website helps customers discover services, evaluate providers and make enquiries. Product examples may appear in the article.",
+            },
+        ]
+        for source in cases:
+            with self.subTest(title=source["title"]):
+                self.assertEqual(research.classify_business_type(source), "msme_or_small_business")
+
+    def test_ai_subject_label_does_not_override_nonlocal_theme_relevance(self):
+        source = {
+            "query_id": "small_business_india",
+            "title": "What a small business should expect from its website in the age of AI search",
+            "article_title": "What a small business should expect from its website in the age of AI search",
+            "article_excerpt": "A business website helps customers discover services, evaluate providers and make enquiries with confidence.",
+        }
+        assessment = {
+            "relevance": "relevant", "subject_type": "local_service_business",
+            "confidence": 84, "rationale": "The article explains website expectations for small businesses.",
+            "evidence_quote": "A business website helps customers discover services",
+        }
+        result = research.validate_ai_article_classification(source, assessment)
+        self.assertTrue(result["passes"])
+        self.assertEqual(result["deterministic_subject_type"], "msme_or_small_business")
+        self.assertEqual(result["ai_subject_type"], "local_service_business")
+
+    def test_semantic_rejection_exposes_each_failed_gate(self):
+        source = {
+            "query_id": "business_automation",
+            "article_excerpt": "Indian MSMEs are using workflow automation to reduce manual invoice processing.",
+        }
+        assessment = {
+            "relevance": "uncertain", "subject_type": "technology_vendor",
+            "confidence": 52, "rationale": "Insufficient evidence.",
+            "evidence_quote": "A fabricated quotation absent from the article.",
+        }
+        result = research.validate_ai_article_classification(source, assessment)
+        self.assertFalse(result["passes"])
+        self.assertEqual(result["ai_relevance"], "uncertain")
+        self.assertEqual(result["ai_confidence"], 52)
+        self.assertFalse(result["quote_valid"])
+        self.assertEqual(
+            set(result["failure_reasons"]),
+            {"ai_relevance_not_relevant", "ai_confidence_below_70_or_invalid", "evidence_quote_missing_or_not_verbatim"},
+        )
+        self.assertIn("not found verbatim", result["quote_failure_reason"])
+
     def test_semantic_classifier_cannot_relabel_product_brand_as_local_service(self):
         source = {
             "query_id": "local_business_presence",
