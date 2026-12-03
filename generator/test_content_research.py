@@ -175,6 +175,34 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         self.assertFalse(research.article_relevance_details(generic, search)["passes"])
 
 
+    def test_semantic_relevance_requires_a_verbatim_article_quote(self):
+        source = {
+            "query_id": "business_automation",
+            "article_excerpt": "Indian MSMEs are using workflow automation to reduce manual invoice processing and improve daily operations.",
+        }
+        valid = {
+            "relevance": "relevant", "subject_type": "msme_or_small_business",
+            "confidence": 88, "rationale": "The article covers SME workflow automation.",
+            "evidence_quote": "workflow automation to reduce manual invoice processing",
+        }
+        invalid = dict(valid, evidence_quote="This fabricated quote is not in the article.")
+        self.assertTrue(research.validate_ai_article_classification(source, valid)["passes"])
+        self.assertFalse(research.validate_ai_article_classification(source, invalid)["passes"])
+
+    def test_semantic_classifier_cannot_relabel_product_brand_as_local_service(self):
+        source = {
+            "query_id": "local_business_presence",
+            "title": "Naar Takes Indian Homegrown Brands Global Through Video-Led Social Commerce",
+            "article_title": "Naar Takes Indian Homegrown Brands Global Through Video-Led Social Commerce",
+            "article_excerpt": "Naar is a story-led e-commerce and SME-enablement platform helping Indian artisans and homegrown brands reach global consumers through livestream shopping and in-app checkout.",
+        }
+        assessment = {
+            "relevance": "relevant", "subject_type": "local_service_business",
+            "confidence": 95, "rationale": "Incorrect model label for test.",
+            "evidence_quote": "e-commerce and SME-enablement platform helping Indian artisans",
+        }
+        self.assertFalse(research.validate_ai_article_classification(source, assessment)["passes"])
+
 
 if __name__ == "__main__":
     unittest.main()

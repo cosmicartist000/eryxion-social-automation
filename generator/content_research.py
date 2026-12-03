@@ -522,6 +522,126 @@ def enrich_article(source):
     source["geographic_scope"] = geographic_scope_from_article(source)
     return source
 
+def validate_ai_article_classification(source, assessment):
+    """Accept semantic relevance only when the model supplies a verbatim article quote."""
+    excerpt = clean_text(source.get("article_excerpt", "")).lower()
+    quote = clean_text(assessment.get("evidence_quote", ""))
+    quote_valid = len(quote) >= 20 and quote.lower() in excerpt
+    relevance = assessment.get("relevance")
+    confidence = assessment.get("confidence", 0)
+    subject_type = assessment.get("subject_type", "unclear")
+    deterministic_type = classify_business_type(source)
+    subject_conflict = (
+        deterministic_type == "product_brand_or_ecommerce"
+        and subject_type == "local_service_business"
+    )
+    if source.get("query_id") == "local_business_presence":
+        subject_conflict = subject_conflict or subject_type != "local_service_business"
+    passed = (
+        relevance == "relevant" and isinstance(confidence, (int, float))
+        and confidence >= 70 and quote_valid and not subject_conflict
+    )
+    return {
+        "score": int(confidence) if passed else 0,
+        "passes": passed,
+        "method": "workers_ai_semantic_with_verbatim_quote_check",
+        "subject_type": deterministic_type if subject_conflict else subject_type,
+        "reason": clean_text(assessment.get("rationale", ""))[:280],
+        "evidence_quote": quote[:300] if quote_valid else "",
+        "quote_valid": quote_valid,
+    }
+
+
+def classify_sources_with_ai(sources):
+    """Classify verified article meaning before synthesis; reject unsupported model judgments."""
+    account = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    token = os.environ.get("CLOUDFLARE_API_TOKEN")
+    if not account or not token:
+        return {}, "deterministic_fallback_no_credentials"
+
+    schema = {
+        "type": "object",
+        "properties": {
+            "assessments": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "source_id": {"type": "string"},
+                        "relevance": {"type": "string", "enum": ["relevant", "not_relevant", "uncertain"]},
+                        "subject_type": {"type": "string", "enum": [
+                            "local_service_business", "product_brand_or_ecommerce",
+                            "technology_vendor", "msme_or_small_business",
+                            "public_programme_or_policy", "unclear"
+                        ]},
+                        "confidence": {"type": "integer", "minimum": 0, "maximum": 100},
+                        "rationale": {"type": "string"},
+                        "evidence_quote": {"type": "string"},
+                    },
+                    "required": ["source_id", "relevance", "subject_type", "confidence", "rationale", "evidence_quote"],
+                    "additionalProperties": False,
+                },
+            }
+        },
+        "required": ["assessments"],
+        "additionalProperties": False,
+    }
+    assessments = {}
+    for offset in range(0, len(sources), 8):
+        batch = sources[offset:offset + 8]
+        prompt = {
+            "task": "Classify whether each verified publisher article substantively answers its assigned Eryxion research theme.",
+            "rules": [
+                "Read the article title and article body, not just the RSS title or publisher name.",
+                "Do not count generic mentions of India, small business, AI or marketing as topical relevance.",
+                "For local_business_presence, require a local service provider AND website, local search, Google Business Profile, online booking or digital customer discovery.",
+                "A product brand, artisan marketplace, e-commerce platform or social-commerce story is not a local service business.",
+                "For business_automation, require an SME/small-business context AND a concrete workflow, process or operational automation subject.",
+                "For digital_advertising, require paid advertising/social campaign subject matter AND lead, acquisition or campaign-performance substance.",
+                "For small_business_india, require an SME/MSME subject AND substantive digital adoption, market access or customer acquisition content.",
+                "Classify the actual article subject, not incidental entities mentioned in passing.",
+                "evidence_quote must be copied verbatim from the supplied article body, at least 20 characters. Do not paraphrase it.",
+                "If the article is ambiguous or only tangentially related, return uncertain or not_relevant.",
+                "Confidence is a relevance judgment, not publisher credibility or truth verification."
+            ],
+            "articles": batch.map(s => ({
+                source_id: s.source_id,
+                research_theme_id: s.query_id,
+                research_theme: s.research_theme,
+                title: s.article_title || s.title,
+                article_body: (s.article_excerpt || "").slice(0, 2200),
+            })),
+        };
+        try:
+            response = requests.post(
+                f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{MODEL}",
+                headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+                json={
+                    "messages": [
+                        {"role": "system", "content": "You are a strict article-level research classifier. Do not infer missing facts. Return only schema-compliant JSON."},
+                        {"role": "user", "content": json.dumps(prompt, ensure_ascii=False)},
+                    ],
+                    "response_format": {"type": "json_schema", "json_schema": schema},
+                    "max_tokens": 1800,
+                    "temperature": 0,
+                },
+                timeout=90,
+            )
+            response.raise_for_status()
+            payload = response.json()
+            raw = (payload.get("result") or {}).get("response")
+            if isinstance(raw, str):
+                raw = json.loads(raw)
+            for item in (raw or {}).get("assessments", []):
+                source = next((s for s in batch if s.get("source_id") == item.get("source_id")), None)
+                if source:
+                    assessments[item["source_id"]] = validate_ai_article_classification(source, item)
+        except Exception as exc:
+            print(f"RESEARCH WARNING: semantic classification batch failed: {str(exc)[:220]}")
+    status = "workers_ai_semantic" if assessments else "deterministic_fallback_classifier_unavailable"
+    return assessments, status
+
+
 def collect_sources():
     items, seen = [], set()
     cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
@@ -595,7 +715,9 @@ def collect_sources():
             host = (urlparse(publisher_article_url).hostname or "").lower().removeprefix("www.")
             item["domain"] = host
 
-    enriched = [enrich_article(item) for item in items]
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        enriched = list(pool.map(enrich_article, items))
+    ai_assessments, classifier_status = classify_sources_with_ai(enriched)
     searches_by_id = {search["id"]: search for search in SEARCHES}
     retained, rejected = [], []
     filter_counts = Counter()
@@ -605,12 +727,28 @@ def collect_sources():
         else:
             search = searches_by_id.get(item.get("query_id"))
             details = article_relevance_details(item, search) if search else {"score": 0, "matched_groups": [], "required_groups": [], "article_subject_type": "unclear", "passes": False}
-            item["article_relevance_score"] = details["score"]
+            semantic = ai_assessments.get(item.get("source_id"))
+            if semantic:
+                item["article_relevance_score"] = semantic["score"]
+                item["article_relevance_method"] = semantic["method"]
+                item["article_relevance_reason"] = semantic["reason"]
+                item["article_relevance_evidence_quote"] = semantic["evidence_quote"]
+                item["article_subject_type"] = semantic["subject_type"]
+                relevance_pass = semantic["passes"]
+                if item.get("query_id") == "local_business_presence":
+                    relevance_pass = relevance_pass and details["passes"]
+            else:
+                item["article_relevance_score"] = details["score"]
+                item["article_relevance_method"] = "deterministic_concept_groups_fallback"
+                item["article_relevance_reason"] = "Semantic classifier unavailable; deterministic concept groups used."
+                item["article_relevance_evidence_quote"] = ""
+                item["article_subject_type"] = details["article_subject_type"]
+                relevance_pass = details["passes"]
             item["article_relevance_groups_matched"] = details["matched_groups"]
             item["article_relevance_groups_required"] = details["required_groups"]
-            item["article_subject_type"] = details["article_subject_type"]
+            item["article_relevance_pass"] = relevance_pass
             item["canonical_domain"] = canonical_domain(item.get("resolved_url"))
-            if not details["passes"]:
+            if not relevance_pass:
                 reason = "excluded_theme_mismatch"
             elif is_aggregator_source(item):
                 item["publisher_independence"] = "aggregator_or_syndication_surface"
@@ -646,6 +784,7 @@ def collect_sources():
         "filter_counts": dict(filter_counts),
         "rejected_sources": rejected,
         "feed_errors": feed_errors,
+        "classifier_status": classifier_status,
         "query_variant_count": sum(len(s.get("queries", [])) for s in SEARCHES),
     })
     return retained
@@ -696,6 +835,9 @@ def analyse(sources):
         "article_access": s.get("article_access", "not_fetched"),
         "article_subject_type": s.get("article_subject_type", "unclear"),
         "article_relevance_groups_matched": s.get("article_relevance_groups_matched", []),
+        "article_relevance_method": s.get("article_relevance_method", "unknown"),
+        "article_relevance_reason": s.get("article_relevance_reason", ""),
+        "article_relevance_evidence_quote": s.get("article_relevance_evidence_quote", ""),
         "article_relevance_pass": s.get("article_relevance_pass", False),
         "relevance_score": s["relevance_score"], "article_relevance_score": s.get("article_relevance_score", 0),
         "canonical_domain": s.get("canonical_domain", ""), "publisher_independence": s.get("publisher_independence", ""),
