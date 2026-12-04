@@ -20,10 +20,10 @@
       "instagram_media_id": "18140216479653118",
       "facebook_status": "published",
       "facebook_post_id": "1185496004640756_122169765501351099",
-      "last_error": "",
+      "last_error": "Publishing blocked: creative has not passed automated QA. Regenerate/review the image before approval.",
       "instagram_error": "",
       "facebook_error": "",
-      "publishing_status": "published"
+      "publishing_status": "blocked_quality_check"
     },
     {
       "post_id": "ERY2611302",
