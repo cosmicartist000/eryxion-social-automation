@@ -778,8 +778,8 @@ class ResearchAgentV311Tests(unittest.TestCase):
             "include": ["msme"], "exclude": [],
             "relevance_groups": {"sme_context": ["msme"]},
         }
-        with patch.object(research, "SEARCHES", [search]), \\
-             patch.object(research, "EVERGREEN_PRIMARY_SOURCES", []), \\
+        with patch.object(research, "SEARCHES", [search]), \
+             patch.object(research, "EVERGREEN_PRIMARY_SOURCES", []), \
              patch.object(research, "request_rss_with_retry", side_effect=[research.requests.RequestException("429"), empty]):
             research.collect_sources()
         diagnostic = research.COLLECTION_DIAGNOSTICS["query_diagnostics"][0]
@@ -845,14 +845,14 @@ class ResearchAgentV311Tests(unittest.TestCase):
             })
             return result
 
-        with patch.object(research, "SEARCHES", [search]), \\
-             patch.object(research, "EVERGREEN_PRIMARY_SOURCES", []), \\
-             patch.object(research, "request_rss_with_retry", return_value=feed), \\
+        with patch.object(research, "SEARCHES", [search]), \
+             patch.object(research, "EVERGREEN_PRIMARY_SOURCES", []), \
+             patch.object(research, "request_rss_with_retry", return_value=feed), \
              patch.object(research, "resolve_google_news_urls", return_value={
                  vendor_link: "https://publisher.example/vendor",
                  listicle_link: "https://publisher.example/listicle",
-             }), \\
-             patch.object(research, "enrich_article", side_effect=fake_enrich), \\
+             }), \
+             patch.object(research, "enrich_article", side_effect=fake_enrich), \
              patch.object(research, "classify_sources_with_ai", return_value=({}, "test_fallback")):
             research.collect_sources()
 
