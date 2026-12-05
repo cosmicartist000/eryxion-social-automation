@@ -107,14 +107,19 @@ The analyst reviews available metrics, campaign metadata and the content queue. 
 
 This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
 
-## 10. AI content research agent (v3.10)
+## 10. AI content research agent (v3.11)
 
 The content intelligence workflow discovers and verifies public research relevant to Eryxion's Indian small-business audience.
 
-Version 3.10 separates two evidence streams:
+Version 3.11 separates two evidence streams:
 - **Recent news:** Google News RSS results from a rolling 45-day window. RSS is discovery only; publisher article text must be retrieved and verified.
 - **Foundational evergreen research:** a maintained source registry independent of the 45-day window. It seeds ICRIER's 2025 MSME digitalisation survey, India SME Forum's 2025 META Report Card and the World Economic Forum's 2025 AI Playbook for India's MSMEs. These are not labelled as recent news and must pass article-body, geography and theme checks.
 - PDF reports are extracted with pypdf. A registry URL is not evidence unless document text is retrieved and verified. Scanned/image-only PDFs remain unverified.
+- Foundational evergreen reports use a separate theme-specific assessment and verbatim theme-linked evidence quote; they are not forced through recent-news classifier thresholds. The WEF AI Playbook is dated August 2025, matching the report cover.
+- PDF extraction retains methodology-section pages separately from the opening excerpt so sample design, geography and stated limitations can be extracted from the relevant pages.
+- Google News RSS requests retry transient HTTP 429/5xx responses and fall back to Bing News RSS when the primary feed remains unavailable. Per-query diagnostics identify the feed provider.
+- Recent-news and evergreen retention counts are reported separately. Zero recent sources is shown transparently rather than hidden by evergreen sources.
+- Opportunities must identify a concrete audience problem and include practical steps, tool categories and a measurable success indicator. Generic themes without actionable evidence are discarded.
 - Survey claims preserve the study population, geography, sample design and stated limitations. Convenience/voluntary samples are indicative, not statistically representative.
 - Vendor announcements, founder-led product profiles, paid placements and wire-distributed company stories are rejected by a deterministic source-quality gate before retention, even when the semantic model marks them relevant. Wire markers are checked across the full extracted text, not only its first 700 characters.
 - Numbered listicles include profitable-business-ideas headlines and other numbered roundup formats; these are rejected before synthesis.
