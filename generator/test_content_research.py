@@ -626,5 +626,91 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         self.assertEqual(result["label"], "promotional_press_release")
 
 
+
+    def test_vmpl_marker_after_long_metadata_still_excludes_vendor_profile(self):
+        source = {
+            "title": "Not a Bigger Team, a Better System: How Amit Patel's Oneman Business Is Helping One Person Run a Complete Business",
+            "article_title": "Not a Bigger Team, a Better System: How Amit Patel's Oneman Business Is Helping One Person Run a Complete Business",
+            "resolved_url": "https://www.indiasnews.net/news/vendor-profile",
+            "article_description": "A long generic page description. " * 60,
+            "article_excerpt": "VMPL Ahmedabad: Oneman Business launched its One-Person System. Founder and CEO Amit Patel said its FunnelOS platform helps businesses automate sales and operations.",
+        }
+        result = research.source_quality_assessment(source)
+        self.assertTrue(result["excluded"])
+        self.assertEqual(result["label"], "promotional_press_release")
+
+    def test_profitable_small_business_ideas_listicle_is_excluded(self):
+        source = {
+            "title": "25 Profitable Small Business Ideas in India for 2027",
+            "article_title": "25 Profitable Small Business Ideas in India for 2027",
+            "resolved_url": "https://example.in/business-ideas",
+            "article_excerpt": "A list of business ideas.",
+        }
+        result = research.source_quality_assessment(source)
+        self.assertTrue(result["excluded"])
+        self.assertEqual(result["label"], "numbered_listicle")
+
+    def test_quality_gate_is_deterministic_for_vendor_story_with_ai_assessment(self):
+        source = {
+            "title": "Not a Bigger Team, a Better System: How Amit Patel's Oneman Business Is Helping One Person Run a Complete Business",
+            "article_title": "Not a Bigger Team, a Better System: How Amit Patel's Oneman Business Is Helping One Person Run a Complete Business",
+            "resolved_url": "https://www.indiasnews.net/news/vendor-profile",
+            "article_excerpt": "Indian MSMEs use workflow automation. VMPL Ahmedabad: Oneman Business launched its One-Person System. Founder and CEO Amit Patel said its FunnelOS platform helps businesses automate sales and operations.",
+        }
+        assessment = {
+            "relevance": "relevant", "subject_type": "msme_or_small_business",
+            "confidence": 100, "rationale": "Model incorrectly accepts the vendor article.",
+            "evidence_quote": "Indian MSMEs use workflow automation",
+        }
+        result = research.validate_ai_article_classification(source, assessment)
+        self.assertFalse(result["passes"])
+        self.assertIn("promotional_or_low_quality_source", result["failure_reasons"])
+
+    def test_evergreen_registry_uses_document_dates_and_government_hosted_wef_pdf(self):
+        by_id = {item["source_id"]: item for item in research.EVERGREEN_PRIMARY_SOURCES}
+        self.assertTrue(by_id["E-INDIASME-2025"]["published_at"].startswith("2025-12-"))
+        self.assertTrue(by_id["E-WEF-2025"]["url"].startswith("https://www.psa.gov.in/"))
+        self.assertTrue(by_id["E-WEF-2025"]["url"].endswith(".pdf"))
+
+    def test_methodology_extraction_preserves_india_sme_forum_sampling_limit(self):
+        source = {
+            "source_id": "E-INDIASME-2025", "publisher": "India SME Forum",
+            "article_title": "META Report Card 2025",
+            "article_excerpt": "The survey covered 7,835 MSMEs. The survey used convenience-based voluntary participation through the India SME Forum network.",
+        }
+        result = research.extract_methodology(source)
+        self.assertEqual(result["sample_size"], 7835)
+        self.assertIn("Convenience-based", result["sampling_method"])
+        self.assertTrue(any("not a statistically representative" in x for x in result["limitations"]))
+
+    def test_methodology_extraction_records_icrier_population_scope(self):
+        source = {
+            "source_id": "E-ICRIER-2025", "publisher": "ICRIER",
+            "article_title": "Annual Survey",
+            "article_excerpt": "The survey of 2,365 Udyam-registered manufacturing-sector MSMEs covered 12 states and 20+ clusters.",
+        }
+        result = research.extract_methodology(source)
+        self.assertEqual(result["sample_size"], 2365)
+        self.assertEqual(result["population"], "Udyam-registered manufacturing-sector MSMEs")
+        self.assertEqual(result["geography"], "12 Indian states; report also describes 20+ clusters where present")
+
+    def test_wef_methodology_is_qualitative_not_a_statistical_survey(self):
+        source = {
+            "source_id": "E-WEF-2025", "publisher": "World Economic Forum",
+            "article_title": "Transforming Small Businesses",
+            "article_excerpt": "The methodology included ethnographic studies of SMEs in Bengaluru, Chennai, Coimbatore, Goa and Mumbai and consultations with more than 30 industry experts.",
+        }
+        result = research.extract_methodology(source)
+        self.assertIn("Qualitative", result["sampling_method"])
+        self.assertIn("not a statistically representative", result["limitations"][0])
+
+    def test_parse_ai_json_handles_fenced_and_surrounded_json(self):
+        payload = 'Here is the result:\\n```json\\n{"market_observations": [], "opportunities": []}\\n```'
+        self.assertEqual(research.parse_ai_json(payload), {"market_observations": [], "opportunities": []})
+
+    def test_parse_ai_json_rejects_truncated_json(self):
+        with self.assertRaises((ValueError, json.JSONDecodeError)):
+            research.parse_ai_json('{"market_observations": [], "opportunities": [')
+
 if __name__ == "__main__":
     unittest.main()
