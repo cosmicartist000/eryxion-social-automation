@@ -1500,6 +1500,7 @@ def analyse(sources):
         "published_at": s["published_at"], "url": s["url"], "snippet": s["snippet"],
         "article_excerpt": s.get("article_excerpt", ""),
         "article_description": s.get("article_description", ""),
+        "article_methodology_text": s.get("article_methodology_text", "")[:5000],
         "methodology": s.get("methodology", {}),
         "article_access": s.get("article_access", "not_fetched"),
         "article_subject_type": s.get("article_subject_type", "unclear"),
@@ -1540,9 +1541,12 @@ def analyse(sources):
                     "suggested_cta": {"type": "string"},
                     "service_alignment": {"type": "string"},
                     "source_ids": {"type": "array", "items": {"type": "string"}},
-                    "why_it_matters": {"type": "string"}
+                    "why_it_matters": {"type": "string"},
+                    "tool_categories": {"type": "array", "items": {"type": "string"}},
+                    "practical_steps": {"type": "array", "items": {"type": "string"}},
+                    "success_measure": {"type": "string"}
                 },
-                "required": ["topic", "audience_segment", "audience_problem", "problem_basis", "content_angle", "format", "funnel_stage", "suggested_cta", "service_alignment", "source_ids", "why_it_matters"],
+                "required": ["topic", "audience_segment", "audience_problem", "problem_basis", "content_angle", "format", "funnel_stage", "suggested_cta", "service_alignment", "source_ids", "why_it_matters", "tool_categories", "practical_steps", "success_measure"],
                 "additionalProperties": False
             }}
         },
@@ -1573,6 +1577,9 @@ def analyse(sources):
             "Audience problems are hypotheses unless the supplied source explicitly documents the problem.",
             "Do not claim a trend, widespread behaviour, market size, demand, results or causation from a few articles.",
             "Create practical, specific educational content aligned to at least one Eryxion service.",
+             "Avoid broad topics such as 'digitalisation for Indian MSMEs'. Name a concrete operational or customer-acquisition problem supported by the source.",
+             "For each opportunity provide 2-4 practical steps, one or more tool categories (not necessarily brand names), and a measurable success indicator. Do not invent study findings; label implementation suggestions as recommendations.",
+             "If evidence supports only a broad theme and not a concrete problem or useful implementation, return no opportunity rather than padding the report.",
             "Do not recommend generic agency promotion; propose a useful post angle, audience, format and CTA.",
             "Return 3-5 opportunities only when evidence supports them; otherwise return fewer."
         ]
@@ -1622,6 +1629,11 @@ def analyse(sources):
         for item in raw.get("opportunities", []):
             ids = list(dict.fromkeys(str(x) for x in item.get("source_ids", []) if str(x) in source_by_id))
             linked = [source_by_id[x] for x in ids]
+             practical_steps = [clean_text(x)[:240] for x in item.get("practical_steps", []) if clean_text(x)]
+             tool_categories = [clean_text(x)[:100] for x in item.get("tool_categories", []) if clean_text(x)]
+             success_measure = clean_text(item.get("success_measure", ""))[:300]
+             if len(practical_steps) < 2 or not tool_categories or not success_measure or len(topic_terms(item.get("topic", ""))) < 3:
+                 continue
             # Require topical support: at least one linked source must match the opportunity's subject.
             stop_words = {"with", "from", "that", "this", "their", "your", "about", "into", "more", "than", "when", "what", "how", "business", "small", "local", "owners", "customers", "content"}
             subject_terms = set(re.findall(r"[a-z]{4,}", (item.get("topic", "") + " " + item.get("content_angle", "")).lower())) - stop_words
@@ -1671,7 +1683,14 @@ def analyse(sources):
             scopes = {s.get("geographic_scope", "unclear") for s in relevant}
             if "india" not in scopes:
                 continue
-            clean["problem_basis"] = "reasonable_hypothesis"
+            clean["problem_basis"] = (
+                 "directly_supported_by_sources"
+                 if any(claim_supports_source(clean_text(item.get("audience_problem", "")), source) for source in relevant)
+                 else "reasonable_hypothesis"
+             )
+             clean["tool_categories"] = tool_categories
+             clean["practical_steps"] = practical_steps
+             clean["success_measure"] = success_measure
             clean["evidence_count"] = len(relevant)
             clean["independent_domains"] = len(independent_domains)
             clean["geographic_scope"] = "india"
@@ -1792,6 +1811,9 @@ def write_reports(report):
             f"- Audience problem: {item.get('audience_problem', '')}",
             f"- Problem basis: {item.get('problem_basis', 'not assessed')}",
             f"- Content angle: {item.get('content_angle', '')}",
+            f"- Practical tool categories: {', '.join(item.get('tool_categories', []))}",
+            f"- Practical steps: {'; '.join(item.get('practical_steps', []))}",
+            f"- Success measure: {item.get('success_measure', '')}",
             f"- Suggested format: {item.get('format', '')}",
             f"- Funnel stage: {item.get('funnel_stage', '')}",
             f"- Eryxion service alignment: {item.get('service_alignment', '')}",
@@ -1835,6 +1857,8 @@ def write_reports(report):
     lines.append(f"- Candidates selected for article verification: {diagnostics.get('selected_count', 0)}")
     lines.append(f"- Candidates omitted by research budget: {diagnostics.get('prefilter_discarded_count', 0)}")
     lines.append(f"- Publisher articles successfully verified: {diagnostics.get('verified_article_count', 0)}")
+    lines.append(f"- Recent-news articles retained: {diagnostics.get('recent_retained_count', 0)}")
+    lines.append(f"- Foundational evergreen reports retained: {diagnostics.get('evergreen_retained_count', 0)}")
     lines.append(f"- Semantic relevance assessments returned: {diagnostics.get('classifier_assessment_count', 0)}")
     lines.append(f"- Articles retained after verification and theme checks: {diagnostics.get('retained_count', report.get('source_count', 0))}")
     lines.append(f"- Rejection counts: {json.dumps(diagnostics.get('filter_counts', {}), ensure_ascii=False)}")
