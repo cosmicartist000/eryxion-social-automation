@@ -9,6 +9,7 @@ import json
 import os
 import re
 import html
+import time
 import xml.etree.ElementTree as ET
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -115,7 +116,7 @@ PUBLISHER_TIERS = {
 EVERGREEN_PRIMARY_SOURCES = [
     {"source_id":"E-ICRIER-2025","title":"Annual Survey of Micro, Small and Medium Enterprises in India: The Role of Digitalisation in Enterprise Development","publisher":"Indian Council for Research on International Economic Relations (ICRIER)","url":"https://icrier.org/pdf/ES_Annual-Survey-MSMEs_India_2025.pdf","published_at":"2025-03-01T00:00:00+00:00","query_id":"small_business_india","source_scope":"foundational_evergreen"},
     {"source_id":"E-INDIASME-2025","title":"State of Digitalisation in Indian MSMEs — META Report Card 2025","publisher":"India SME Forum","url":"https://indiasmeforum.org/digishaastra/assets/docs/Final-META-Report-Card-2025.pdf","published_at":"2025-12-01T00:00:00+00:00","query_id":"small_business_india","source_scope":"foundational_evergreen"},
-    {"source_id":"E-WEF-2025","title":"Transforming Small Businesses: An AI Playbook for India’s SMEs","publisher":"World Economic Forum","url":"https://www.psa.gov.in/CMS/web/sites/default/files/publication/WEF_Transforming_Small_Businesses_2025.pdf","published_at":"2025-05-01T00:00:00+00:00","query_id":"business_automation","source_scope":"foundational_evergreen"},
+    {"source_id":"E-WEF-2025","title":"Transforming Small Businesses: An AI Playbook for India’s SMEs","publisher":"World Economic Forum","url":"https://www.psa.gov.in/CMS/web/sites/default/files/publication/WEF_Transforming_Small_Businesses_2025.pdf","published_at":"2025-08-01T00:00:00+00:00","query_id":"business_automation","source_scope":"foundational_evergreen"},
 ]
 
 class ArticleText(HTMLParser):
@@ -584,47 +585,93 @@ def resolve_google_news_urls(urls):
         print(f"RESEARCH WARNING: Google News URL batch resolution failed: {str(exc)[:180]}")
     return results
 
+def extract_pdf_methodology_text(reader):
+    """Collect PDF pages containing study-design evidence, beyond the opening summary."""
+    pages = [(page.extract_text() or "") for page in reader.pages[:40]]
+    selected = []
+    heading = re.compile(r"methodolog|survey framework|sampling (?:design|method|technique)|sample design|fieldwork|study design|ethnograph|research approach", re.I)
+    detail = re.compile(r"purposive sampling|convenience sampling|voluntary participation|random sampl|stratified sampl|respondents|sample size|ethnographic|expert interviews|stakeholder workshops|survey was conducted", re.I)
+    for index, page_text in enumerate(pages):
+        if heading.search(page_text) or detail.search(page_text):
+            selected.append(page_text)
+            if heading.search(page_text) and index + 1 < len(pages):
+                selected.append(pages[index + 1])
+    return clean_text(" ".join(selected))[:14000]
+
+
 def extract_methodology(source):
-    """Extract only explicit study-design facts from verified report text."""
-    text = clean_text(" ".join((
-        source.get("article_title", ""), source.get("article_description", ""),
-        source.get("article_excerpt", ""),
-    )))
+    """Extract study-design facts from executive summaries and methodology pages."""
+    text = clean_text(" ".join((source.get("article_title", ""), source.get("article_description", ""), source.get("article_excerpt", ""), source.get("article_methodology_text", ""))))
     lower = text.lower()
-    result = {
-        "sample_size": None, "population": None, "geography": None,
-        "sampling_method": None, "limitations": [],
-        "methodology_status": "not_stated_in_extracted_text",
-    }
+    result = {"sample_size": None, "population": None, "geography": None, "sampling_method": None, "limitations": [], "methodology_status": "not_stated_in_extracted_text"}
     sample = re.search(r"\b(\d{1,3}(?:,\d{3})+|\d{3,})\s+(?:msmes|smes|enterprises|businesses|respondents|participants)\b", lower)
     if sample:
         result["sample_size"] = int(sample.group(1).replace(",", ""))
-    if "icrier" in (source.get("publisher", "").lower()) or source.get("source_id") == "E-ICRIER-2025":
+    source_id = source.get("source_id")
+    publisher = source.get("publisher", "").lower()
+    if "icrier" in publisher or source_id == "E-ICRIER-2025":
         if "udyam" in lower and "manufactur" in lower:
             result["population"] = "Udyam-registered manufacturing-sector MSMEs"
-        if "12 states" in lower:
-            result["geography"] = "12 Indian states; report also describes 20+ clusters where present"
+        if re.search(r"\b12\s+states\b", lower):
+            result["geography"] = "12 Indian states" + ("; 20+ clusters" if re.search(r"20\s*\+?\s+clusters", lower) else "")
         if result["sample_size"] is None and "2,365" in text:
             result["sample_size"] = 2365
-        result["sampling_method"] = "Survey; consult the report methodology for the precise sampling design"
-        result["limitations"].append("Findings should not be generalised beyond the surveyed Udyam-registered manufacturing MSME population.")
-    elif source.get("source_id") == "E-INDIASME-2025" or "india sme forum" in source.get("publisher", "").lower():
+        if "purposive sampling" in lower:
+            result["sampling_method"] = "Purposive sampling to compare e-commerce-integrated and non-integrated businesses"
+            result["limitations"].append("Purposive sampling is not a probability sample; findings should not be treated as nationally representative of all Indian MSMEs.")
+        elif "random sampling" in lower or "random sample" in lower:
+            result["sampling_method"] = "Random sampling (as stated in the report)"
+        elif "sampling" in lower:
+            result["sampling_method"] = "Sampling design described in the report; inspect the cited methodology text before generalising"
+        if not result["limitations"]:
+            result["limitations"].append("Findings apply to the surveyed Udyam-registered manufacturing MSME population, not automatically to all Indian MSMEs.")
+    elif source_id == "E-INDIASME-2025" or "india sme forum" in publisher:
         if result["sample_size"] is None and "7,835" in text:
             result["sample_size"] = 7835
-        if "convenience" in lower or "voluntary" in lower:
-            result["sampling_method"] = "Convenience-based, voluntary participation through the India SME Forum network"
-            result["limitations"].append("Indicative survey results; not a statistically representative sample of all Indian MSMEs.")
         if "india" in lower:
             result["population"] = "MSMEs participating in the India SME Forum survey"
-    elif source.get("source_id") == "E-WEF-2025":
-        if "ethnographic" in lower:
+            if "across india" in lower:
+                result["geography"] = "India; survey respondents reported across the country"
+        if any(term in lower for term in ("convenience", "voluntary participation", "self-selected", "non-probability")):
+            result["sampling_method"] = "Non-probability, convenience/voluntary participation through the India SME Forum network"
+            result["limitations"].append("Indicative survey results; not a statistically representative sample of all Indian MSMEs.")
+        elif "sampling" in lower:
+            result["sampling_method"] = "Sampling design is described in the report; inspect the methodology section before generalising"
+            result["limitations"].append("Representativeness cannot be established from the extracted methodology text.")
+    elif source_id == "E-WEF-2025":
+        if any(term in lower for term in ("ethnographic", "multi-stakeholder", "multistakeholder", "expert interviews", "stakeholder workshops")):
             result["sampling_method"] = "Qualitative, multistakeholder research including ethnographic studies, workshops and expert interviews"
             result["population"] = "SMEs and ecosystem stakeholders consulted for the playbook"
-            result["geography"] = "Bengaluru, Chennai, Coimbatore, Goa and Mumbai"
+            result["geography"] = "India; named fieldwork locations include Bengaluru, Chennai, Coimbatore, Goa and Mumbai"
             result["limitations"].append("Qualitative stakeholder research; not a statistically representative MSME survey.")
     if result["sample_size"] or result["sampling_method"] or result["population"]:
-        result["methodology_status"] = "partial_structured_extraction"
+        result["methodology_status"] = "structured_extraction_complete" if result["population"] and result["sampling_method"] and result["geography"] else "partial_structured_extraction"
     return result
+
+
+def evergreen_relevance_details(source):
+    """Assess foundational reports against their declared theme, separately from recent news."""
+    text = " ".join((source.get("article_title") or source.get("title", ""), source.get("article_excerpt", ""), source.get("article_description", ""))).lower()
+    if source.get("query_id") == "business_automation":
+        groups = {"sme_context": ("sme", "smes", "msme", "small business", "small businesses"), "ai_playbook": ("ai playbook", "artificial intelligence", "generative ai", "ai adoption", "ai tools", "ai for small businesses")}
+    else:
+        groups = {"sme_context": ("msme", "msmes", "sme", "smes", "small business", "small businesses"), "digital_growth": ("digitalisation", "digitalization", "digital adoption", "e-commerce", "digital tools", "online presence")}
+    matched = [name for name, terms in groups.items() if any(term in text for term in terms)]
+    return {"score": round(100 * len(matched) / max(1, len(groups))), "matched_groups": matched, "required_groups": list(groups), "article_subject_type": "msme_or_small_business", "passes": len(matched) == len(groups)}
+
+
+def evergreen_evidence_quote(source):
+    """Select a verbatim sentence linking the report's SME subject to its declared theme."""
+    excerpt = clean_text(source.get("article_excerpt", ""))
+    theme_terms = ("ai", "artificial intelligence", "generative ai", "ai adoption", "ai tools") if source.get("query_id") == "business_automation" else ("digitalisation", "digitalization", "digital adoption", "e-commerce", "digital tools")
+    sme_terms = ("msme", "msmes", "sme", "smes", "small business", "small businesses")
+    for sentence in re.split(r"(?<=[.!?])\s+", excerpt):
+        value = clean_text(sentence)
+        lower = value.lower()
+        if len(value) >= 20 and any(term in lower for term in theme_terms) and any(term in lower for term in sme_terms):
+            return value[:300]
+    return deterministic_evidence_quote(source)
+
 
 
 def parse_ai_json(raw):
@@ -679,6 +726,7 @@ def enrich_article(source):
                 if not title_match and source.get("source_scope") == "foundational_evergreen":
                     title_match, title_score = True, 1.0
                 excerpt = clean_text(" ".join((page.extract_text() or "") for page in reader.pages[:40]))[:6000]
+                methodology_text = extract_pdf_methodology_text(reader)
                 article_description = clean_text(getattr(metadata, "subject", "") or "")[:900]
                 extractor = "pypdf_text_extraction"
             else:
@@ -726,6 +774,7 @@ def enrich_article(source):
                 "article_title_match_score": round(title_score, 3),
                 "article_description": article_description,
                 "article_excerpt": excerpt,
+                "article_methodology_text": methodology_text if is_pdf else "",
                 "article_extractor": extractor,
                 "article_access": "verified_article_text",
                 "verified_article": True,
@@ -963,6 +1012,32 @@ def classify_sources_with_ai(sources):
     return assessments, status
 
 
+def request_rss_with_retry(url, attempts=2):
+    """Retry transient RSS throttling/server errors before switching providers."""
+    last_error = None
+    for attempt in range(attempts):
+        try:
+            response = requests.get(url, timeout=25, headers={"User-Agent": "EryxionContentResearch/3.11"})
+            status = getattr(response, "status_code", 200)
+            if isinstance(status, int) and (status == 429 or status >= 500):
+                retry_after = getattr(response, "headers", {}).get("Retry-After")
+                try:
+                    delay = min(8, max(1, int(retry_after))) if retry_after else min(4, 2 ** attempt)
+                except (TypeError, ValueError):
+                    delay = min(4, 2 ** attempt)
+                last_error = requests.HTTPError(f"RSS endpoint returned HTTP {status}")
+                if attempt + 1 < attempts:
+                    time.sleep(delay)
+                    continue
+            response.raise_for_status()
+            return response
+        except requests.RequestException as exc:
+            last_error = exc
+            if attempt + 1 < attempts:
+                time.sleep(min(4, 2 ** attempt))
+    raise last_error or RuntimeError("RSS request failed without a response")
+
+
 def collect_sources():
     """Discover broadly, rank candidates softly, then verify and classify article bodies."""
     items, selected_by_url = [], {}
@@ -984,12 +1059,19 @@ def collect_sources():
             )
             variant_items = {}
             raw_count = recent_count = stale_count = malformed_count = 0
+            feed_provider = "google_news_rss"
+            fallback_used = False
             try:
-                response = requests.get(
-                    feed_url, timeout=25,
-                    headers={"User-Agent": "EryxionContentResearch/3.10"},
-                )
-                response.raise_for_status()
+                try:
+                    response = request_rss_with_retry(feed_url)
+                except requests.RequestException as google_error:
+                    fallback_url = "https://www.bing.com/news/search?q=" + quote(query_text) + "&format=rss&setlang=en-IN&cc=in"
+                    try:
+                        response = request_rss_with_retry(fallback_url)
+                        feed_provider = "bing_news_rss_fallback"
+                        fallback_used = True
+                    except Exception as fallback_error:
+                        raise RuntimeError(f"Google RSS failed ({str(google_error)[:90]}); Bing RSS fallback failed ({str(fallback_error)[:90]})") from fallback_error
                 root = ET.fromstring(response.content)
                 nodes = root.findall("./channel/item")
                 raw_count = len(nodes)
@@ -1083,6 +1165,8 @@ def collect_sources():
                 "top_discovery_score": max(
                     (x["relevance_score"] for x in ranked_variant), default=0
                 ),
+                "feed_provider": feed_provider,
+                "fallback_used": fallback_used,
             })
 
         ranked_theme = sorted(
@@ -1133,7 +1217,8 @@ def collect_sources():
     with ThreadPoolExecutor(max_workers=6) as pool:
         enriched = list(pool.map(enrich_article, items))
     verified = [item for item in enriched if item.get("verified_article")]
-    ai_assessments, classifier_status = classify_sources_with_ai(verified)
+    recent_verified = [item for item in verified if item.get("source_scope") != "foundational_evergreen"]
+    ai_assessments, classifier_status = classify_sources_with_ai(recent_verified)
     searches_by_id = {search["id"]: search for search in SEARCHES}
     retained, rejected = [], []
     filter_counts = Counter()
@@ -1143,14 +1228,41 @@ def collect_sources():
             reason = "excluded_unverified_article"
         else:
             search = searches_by_id.get(item.get("query_id"))
-            details = article_relevance_details(item, search) if search else {
-                "score": 0, "matched_groups": [], "required_groups": [],
-                "article_subject_type": "unclear", "passes": False,
-            }
+            is_evergreen = item.get("source_scope") == "foundational_evergreen"
+            details = evergreen_relevance_details(item) if is_evergreen else (
+                article_relevance_details(item, search) if search else {
+                    "score": 0, "matched_groups": [], "required_groups": [],
+                    "article_subject_type": "unclear", "passes": False,
+                }
+            )
             quality = source_quality_assessment(item)
             item["source_quality"] = quality["label"]
             semantic = ai_assessments.get(item.get("source_id"))
-            if semantic:
+            if is_evergreen:
+                quote = evergreen_evidence_quote(item)
+                item["article_relevance_score"] = details["score"]
+                item["article_relevance_method"] = "deterministic_evergreen_theme_evidence_and_verbatim_quote"
+                item["article_relevance_reason"] = "Foundational report assessed against its declared research theme; recent-news thresholds are not applied."
+                item["article_relevance_evidence_quote"] = quote
+                item["article_subject_type"] = "msme_or_small_business"
+                item["ai_relevance"] = "not_assessed_foundational_evergreen"
+                item["ai_confidence"] = None
+                item["ai_subject_type"] = None
+                item["deterministic_subject_type"] = "msme_or_small_business"
+                item["evidence_quote_valid"] = bool(quote) and quote.lower() in clean_text(item.get("article_excerpt", "")).lower()
+                item["evidence_quote_failure_reason"] = "" if item["evidence_quote_valid"] else "no verbatim theme-linked sentence found"
+                item["subject_conflict"] = False
+                item["semantic_failure_reasons"] = []
+                item["semantic_evidence_score"] = 100 if details["passes"] and item["evidence_quote_valid"] else 0
+                item["geographic_scope"] = geographic_scope_from_article(item)
+                relevance_pass = details["passes"] and item["evidence_quote_valid"] and item["geographic_scope"] == "india" and not quality["excluded"]
+                if not details["passes"]:
+                    item["semantic_failure_reasons"].append("evergreen_theme_evidence_incomplete")
+                if not item["evidence_quote_valid"]:
+                    item["semantic_failure_reasons"].append("evidence_quote_missing_or_not_verbatim")
+                if item["geographic_scope"] != "india":
+                    item["semantic_failure_reasons"].append("out_of_scope_geography")
+            elif semantic:
                 item["article_relevance_score"] = semantic["score"]
                 item["article_relevance_method"] = semantic["method"]
                 item["article_relevance_reason"] = semantic["reason"]
@@ -1273,6 +1385,10 @@ def collect_sources():
         "feed_errors": feed_errors,
         "query_diagnostics": query_diagnostics,
         "verified_article_count": len(verified),
+        "recent_verified_article_count": len(recent_verified),
+        "evergreen_verified_article_count": len(verified) - len(recent_verified),
+        "recent_retained_count": sum(1 for source in retained if source.get("source_scope") != "foundational_evergreen"),
+        "evergreen_retained_count": sum(1 for source in retained if source.get("source_scope") == "foundational_evergreen"),
         "classifier_status": classifier_status,
         "classifier_assessment_count": len(ai_assessments),
         "query_variant_count": sum(len(s.get("queries", [])) for s in SEARCHES),
@@ -1283,7 +1399,7 @@ def fallback_report(sources, reason, status=None):
     if status is None:
         status = "ai_unavailable" if "AI" in reason or "Cloudflare" in reason else "no_relevant_sources"
     return {
-        "agent_version": "3.10",
+        "agent_version": "3.11",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "status": status,
         "research_window_days": MAX_AGE_DAYS,
@@ -1611,7 +1727,7 @@ def analyse(sources):
                 "evidence_note": ("Directly supported by one verified publisher article; not independently corroborated." if validation["evidence_status"] == "single_source_only" else "Directly supported by multiple independent publisher domains.")
             })
         return {
-            "agent_version": "3.10",
+            "agent_version": "3.11",
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "status": "cloudflare_workers_ai",
             "model": MODEL,
@@ -1749,7 +1865,7 @@ def main():
     sources = collect_sources()
     report = analyse(sources)
     write_reports(report)
-    print(f"CONTENT RESEARCH V3.10: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
+    print(f"CONTENT RESEARCH V3.11: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
 
 if __name__ == "__main__":
     main()
