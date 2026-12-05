@@ -1,28 +1,24 @@
 {
-  "evidence_summary": "NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. No usable Instagram Insights available. Queue contains 6 posts across 6 categories. Performance-based conclusions are not possible until Meta Insights access is restored.",
+  "evidence_summary": "NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. No usable Instagram Insights available. Collect at least 3-5 measured posts before treating a pattern as a performance trend. Performance-based conclusions are not possible until Meta Insights access is restored.",
   "what_is_working": [],
   "risks_and_gaps": [
     "Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.",
-    "Insufficient data for performance analysis",
-    "No usable Instagram Insights available",
-    "Only 1 published post in the report, which is not enough to establish a trend",
-    "All published and queued posts lack performance metrics"
+    "Meta API 400 error prevents usable Instagram Insights. Performance-based learning is blocked until Meta Insights access is restored.",
+    "Only 1 published post exists, which is insufficient for reliable category, format, or timing comparisons."
   ],
   "recommendations": [
     "Collect at least 3-5 measured posts before treating a pattern as a performance trend.",
-    "Publish more posts to gather usable Instagram Insights.",
-    "Ensure that all posts have performance metrics available.",
-    "Experiment with different content formats and timing to gather more data."
+    "Restore Meta Insights access to enable performance-based learning.",
+    "Publish more posts to increase the sample size for performance analysis."
   ],
   "experiments_for_next_week": [
-    "Publish 2-3 new posts across different categories.",
-    "Monitor the queue's content mix and strategy metadata for potential trends.",
-    "Restore Meta Insights access to enable performance-based learning."
+    "Publish 2-3 new posts across different categories to increase the sample size for performance analysis.",
+    "Monitor Meta Insights access and restore it if possible to enable performance-based learning."
   ],
   "analysis_status": "cloudflare_workers_ai",
   "model": "@cf/meta/llama-3.1-8b-instruct",
   "human_review_required": true,
-  "generated_at": "2026-12-05T04:37:23.929505+00:00",
+  "generated_at": "2026-12-05T04:51:16.587364+00:00",
   "source_report": "reports/weekly_content_intelligence.json",
   "source_summary": {
     "queue_posts": 6,
