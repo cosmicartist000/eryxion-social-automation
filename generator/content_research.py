@@ -642,7 +642,11 @@ def extract_methodology(source):
         if any(term in lower for term in ("ethnographic", "multi-stakeholder", "multistakeholder", "expert interviews", "stakeholder workshops")):
             result["sampling_method"] = "Qualitative, multistakeholder research including ethnographic studies, workshops and expert interviews"
             result["population"] = "SMEs and ecosystem stakeholders consulted for the playbook"
-            result["geography"] = "India; named fieldwork locations include Bengaluru, Chennai, Coimbatore, Goa and Mumbai"
+            locations = [city for city in ("Bengaluru", "Chennai", "Coimbatore", "Goa", "Mumbai") if city.lower() in lower]
+            if "india" in lower:
+                result["geography"] = "India" + ("; fieldwork locations: " + ", ".join(locations) if locations else "")
+            elif locations:
+                result["geography"] = "Fieldwork locations: " + ", ".join(locations)
             result["limitations"].append("Qualitative stakeholder research; not a statistically representative MSME survey.")
     if result["sample_size"] or result["sampling_method"] or result["population"]:
         result["methodology_status"] = "structured_extraction_complete" if result["population"] and result["sampling_method"] and result["geography"] else "partial_structured_extraction"
