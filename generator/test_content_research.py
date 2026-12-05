@@ -497,7 +497,7 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         claim = "67% of Indian MSMEs use workflow automation for invoice processing."
         result = research.validate_market_observation(claim, [first, second])
         self.assertFalse(result["passes"])
-        self.assertEqual(result["failure_reason"], "insufficient_claim_level_support")
+        self.assertEqual(result["failure_reason"], "no_direct_claim_level_support")
         self.assertEqual(result["supported_sources"], [])
 
     def test_claim_level_observation_needs_two_independent_direct_sources(self):
@@ -540,6 +540,47 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         result = research.validate_market_observation(claim, [first, second])
         self.assertFalse(result["passes"])
         self.assertEqual(result["failure_reason"], "mixed_research_themes")
+
+
+    def test_one_direct_source_is_preserved_as_single_source_only(self):
+        claim = "53.8% of Indian MSMEs have adopted at least one digital tool."
+        source = {
+            "source_id": "S1", "query_id": "small_business_india",
+            "verified_article": True, "resolved_url": "https://indiasmeforum.org/report",
+            "title": "India MSME digital adoption survey",
+            "article_title": "India MSME digital adoption survey",
+            "article_excerpt": "The nationwide survey of Indian MSMEs found that 53.8% of Indian MSMEs have adopted at least one digital tool.",
+        }
+        result = research.validate_market_observation(claim, [source])
+        self.assertTrue(result["passes"])
+        self.assertEqual(result["evidence_status"], "single_source_only")
+        self.assertEqual(result["independent_domain_count"], 1)
+        self.assertEqual([x["source_id"] for x in result["supported_sources"]], ["S1"])
+
+    def test_single_source_without_direct_support_is_rejected(self):
+        source = {
+            "source_id": "S1", "query_id": "small_business_india",
+            "verified_article": True, "resolved_url": "https://one-publisher.in/article",
+            "title": "Indian MSME digital adoption",
+            "article_title": "Indian MSME digital adoption",
+            "article_excerpt": "Indian MSMEs are exploring digital tools for business growth.",
+        }
+        result = research.validate_market_observation(
+            "53.8% of Indian MSMEs have adopted at least one digital tool.", [source]
+        )
+        self.assertFalse(result["passes"])
+        self.assertEqual(result["failure_reason"], "no_direct_claim_level_support")
+
+    def test_generic_ai_mention_does_not_satisfy_automation_mechanism(self):
+        search = next(s for s in research.SEARCHES if s["id"] == "business_automation")
+        source = {
+            "title": "Indian MSMEs explore AI",
+            "article_title": "Indian MSMEs explore AI",
+            "article_excerpt": "Indian MSMEs are exploring artificial intelligence and generative AI tools to improve business awareness.",
+        }
+        result = research.article_relevance_details(source, search)
+        self.assertNotIn("automation_mechanism", result["matched_groups"])
+        self.assertFalse(result["passes"])
 
 
 if __name__ == "__main__":
