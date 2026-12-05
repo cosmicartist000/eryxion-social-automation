@@ -484,13 +484,13 @@ class ResearchQualityRegressionTests(unittest.TestCase):
     def test_shared_topic_words_do_not_corroborate_exact_statistic(self):
         first = {
             "source_id": "S1", "query_id": "business_automation",
-            "verified_article": True, "resolved_url": "https://one.example.in/article",
+            "verified_article": True, "resolved_url": "https://one-publisher.in/article",
             "title": "Indian MSMEs adopt workflow automation",
             "article_excerpt": "Indian MSMEs use workflow automation to reduce manual invoice processing.",
         }
         second = {
             "source_id": "S2", "query_id": "business_automation",
-            "verified_article": True, "resolved_url": "https://two.example.in/article",
+            "verified_article": True, "resolved_url": "https://two-publisher.in/article",
             "title": "AI tools for Indian small businesses",
             "article_excerpt": "Indian small businesses are exploring AI tools for customer support and marketing.",
         }
@@ -504,19 +504,19 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         claim = "Indian MSMEs use workflow automation for invoice processing."
         one = {
             "source_id": "S1", "query_id": "business_automation",
-            "verified_article": True, "resolved_url": "https://one.example.in/article",
+            "verified_article": True, "resolved_url": "https://one-publisher.in/article",
             "geographic_scope": "india",
             "article_excerpt": "Indian MSMEs use workflow automation for invoice processing and bookkeeping.",
         }
         copy = {
             "source_id": "S2", "query_id": "business_automation",
-            "verified_article": True, "resolved_url": "https://news.one.example.in/copied",
+            "verified_article": True, "resolved_url": "https://news.one-publisher.in/copied",
             "geographic_scope": "india",
             "article_excerpt": "Indian MSMEs use workflow automation for invoice processing and bookkeeping.",
         }
         independent = {
             "source_id": "S3", "query_id": "business_automation",
-            "verified_article": True, "resolved_url": "https://two.example.in/article",
+            "verified_article": True, "resolved_url": "https://two-publisher.in/article",
             "geographic_scope": "india",
             "article_excerpt": "Indian MSMEs use workflow automation for invoice processing and bookkeeping.",
         }
@@ -529,12 +529,12 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         claim = "Indian MSMEs use workflow automation for invoice processing."
         first = {
             "source_id": "S1", "query_id": "business_automation",
-            "verified_article": True, "resolved_url": "https://one.example.in/article",
+            "verified_article": True, "resolved_url": "https://one-publisher.in/article",
             "article_excerpt": "Indian MSMEs use workflow automation for invoice processing.",
         }
         second = {
             "source_id": "S2", "query_id": "small_business_india",
-            "verified_article": True, "resolved_url": "https://two.example.in/article",
+            "verified_article": True, "resolved_url": "https://two-publisher.in/article",
             "article_excerpt": "Indian MSMEs use workflow automation for invoice processing.",
         }
         result = research.validate_market_observation(claim, [first, second])
