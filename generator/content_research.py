@@ -1629,11 +1629,11 @@ def analyse(sources):
         for item in raw.get("opportunities", []):
             ids = list(dict.fromkeys(str(x) for x in item.get("source_ids", []) if str(x) in source_by_id))
             linked = [source_by_id[x] for x in ids]
-             practical_steps = [clean_text(x)[:240] for x in item.get("practical_steps", []) if clean_text(x)]
-             tool_categories = [clean_text(x)[:100] for x in item.get("tool_categories", []) if clean_text(x)]
-             success_measure = clean_text(item.get("success_measure", ""))[:300]
-             if len(practical_steps) < 2 or not tool_categories or not success_measure or len(topic_terms(item.get("topic", ""))) < 3:
-                 continue
+            practical_steps = [clean_text(x)[:240] for x in item.get("practical_steps", []) if clean_text(x)]
+            tool_categories = [clean_text(x)[:100] for x in item.get("tool_categories", []) if clean_text(x)]
+            success_measure = clean_text(item.get("success_measure", ""))[:300]
+            if len(practical_steps) < 2 or not tool_categories or not success_measure or len(topic_terms(item.get("topic", ""))) < 3:
+                continue
             # Require topical support: at least one linked source must match the opportunity's subject.
             stop_words = {"with", "from", "that", "this", "their", "your", "about", "into", "more", "than", "when", "what", "how", "business", "small", "local", "owners", "customers", "content"}
             subject_terms = set(re.findall(r"[a-z]{4,}", (item.get("topic", "") + " " + item.get("content_angle", "")).lower())) - stop_words
@@ -1688,9 +1688,9 @@ def analyse(sources):
                  if any(claim_supports_source(clean_text(item.get("audience_problem", "")), source) for source in relevant)
                  else "reasonable_hypothesis"
              )
-             clean["tool_categories"] = tool_categories
-             clean["practical_steps"] = practical_steps
-             clean["success_measure"] = success_measure
+            clean["tool_categories"] = tool_categories
+            clean["practical_steps"] = practical_steps
+            clean["success_measure"] = success_measure
             clean["evidence_count"] = len(relevant)
             clean["independent_domains"] = len(independent_domains)
             clean["geographic_scope"] = "india"
