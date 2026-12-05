@@ -1,13 +1,13 @@
 # Eryxion — AI Content Performance Analysis
 
-**Generated:** 2026-12-03T06:48:26.430022+00:00
+**Generated:** 2026-12-05T04:37:23.929806+00:00
 **Analysis source:** cloudflare_workers_ai
 **Published posts:** 1
 **Posts with usable Insights:** 0
 
 ## Evidence summary
 
-NO USABLE PERFORMANCE DATA. There is not enough evidence for reliable performance comparisons. Collect at least 3-5 measured posts before treating a pattern as a performance trend. Performance-based conclusions are not possible until Meta Insights access is restored.
+NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. No usable Instagram Insights available. Queue contains 6 posts across 6 categories. Performance-based conclusions are not possible until Meta Insights access is restored.
 
 ## What is working
 
@@ -15,19 +15,23 @@ NO USABLE PERFORMANCE DATA. There is not enough evidence for reliable performanc
 ## Risks and gaps
 
 - Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.
-- Meta API 400 error for post ERY2611271, preventing Instagram Insights access. This blocks performance-based learning.
-- Only 1 published post exists, which is insufficient for reliable performance comparisons.
+- Insufficient data for performance analysis
+- No usable Instagram Insights available
+- Only 1 published post in the report, which is not enough to establish a trend
+- All published and queued posts lack performance metrics
 
 ## Recommendations for review
 
 - Collect at least 3-5 measured posts before treating a pattern as a performance trend.
-- Restore Meta Insights access to enable performance-based learning.
-- Publish more posts to increase the sample size for performance comparisons.
+- Publish more posts to gather usable Instagram Insights.
+- Ensure that all posts have performance metrics available.
+- Experiment with different content formats and timing to gather more data.
 
 ## Experiments to consider next week
 
-- Publish 2-3 new posts with diverse categories and formats to increase the sample size for performance comparisons.
-- Test the impact of different campaign themes on post performance by publishing 2-3 posts with distinct campaign themes.
+- Publish 2-3 new posts across different categories.
+- Monitor the queue's content mix and strategy metadata for potential trends.
+- Restore Meta Insights access to enable performance-based learning.
 
 ## Approval boundary
 
