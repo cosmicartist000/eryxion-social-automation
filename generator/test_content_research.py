@@ -598,6 +598,31 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         self.assertIn("India SME Forum", queries)
         self.assertIn("AI Playbook", queries)
 
+    def test_evergreen_registry_is_separate_from_recent_news_window(self):
+        by_id = {item["source_id"]: item for item in research.EVERGREEN_PRIMARY_SOURCES}
+        self.assertEqual(set(by_id), {"E-ICRIER-2025", "E-INDIASME-2025", "E-WEF-2025"})
+        self.assertTrue(all(item["published_at"].startswith("2025-") for item in by_id.values()))
+        self.assertTrue(all(item["source_scope"] == "foundational_evergreen" for item in by_id.values()))
+        self.assertEqual(by_id["E-ICRIER-2025"]["query_id"], "small_business_india")
+        self.assertEqual(by_id["E-INDIASME-2025"]["query_id"], "small_business_india")
+        self.assertEqual(by_id["E-WEF-2025"]["query_id"], "business_automation")
+
+    def test_pdf_sources_are_article_level_urls(self):
+        self.assertTrue(research._is_article_url("https://icrier.org/pdf/report.pdf"))
+        self.assertTrue(research._is_article_url("https://indiasmeforum.org/reports/meta-report.pdf"))
+
+    def test_primary_research_is_classified_separately_from_vendor_claims(self):
+        primary = {"source_scope":"foundational_evergreen","resolved_url":"https://icrier.org/report.pdf","article_title":"Annual Survey of MSMEs in India","article_excerpt":"Indian MSMEs in the manufacturing sector were surveyed across multiple states."}
+        result = research.source_quality_assessment(primary)
+        self.assertEqual(result["label"], "primary_research")
+        self.assertFalse(result["excluded"])
+
+    def test_wire_distributed_vendor_profile_is_excluded(self):
+        vendor = {"title":"Not a Bigger Team, a Better System: How Amit Patel's Oneman Business Is Helping One Person Run a Complete Business","article_title":"Not a Bigger Team, a Better System: How Amit Patel's Oneman Business Is Helping One Person Run a Complete Business","resolved_url":"https://www.indiasnews.net/news/vendor-profile","article_excerpt":"VMPL Ahmedabad: Oneman Business launched its One-Person System. Founder and CEO Amit Patel said its FunnelOS platform helps businesses automate sales and operations."}
+        result = research.source_quality_assessment(vendor)
+        self.assertTrue(result["excluded"])
+        self.assertEqual(result["label"], "promotional_press_release")
+
 
 if __name__ == "__main__":
     unittest.main()
