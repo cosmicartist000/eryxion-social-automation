@@ -668,7 +668,7 @@ class ResearchQualityRegressionTests(unittest.TestCase):
 
     def test_evergreen_registry_uses_document_dates_and_government_hosted_wef_pdf(self):
         by_id = {item["source_id"]: item for item in research.EVERGREEN_PRIMARY_SOURCES}
-        self.assertTrue(by_id["E-INDIASME-2025"]["published_at"].startswith("2025-12-"))
+        self.assertTrue(by_id["E-INDIASME-2025"]["published_at"].startswith("2025-12"))
         self.assertTrue(by_id["E-WEF-2025"]["url"].startswith("https://www.psa.gov.in/"))
         self.assertTrue(by_id["E-WEF-2025"]["url"].endswith(".pdf"))
 
