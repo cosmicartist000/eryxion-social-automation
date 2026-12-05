@@ -107,18 +107,19 @@ The analyst reviews available metrics, campaign metadata and the content queue. 
 
 This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
 
-## 10. AI content research agent (v3.6)
+## 10. AI content research agent (v3.7)
 
 The content intelligence workflow runs `generator/content_research.py` to discover public articles relevant to Eryxion's Indian small-business audience and services.
 
-Version 3.6 corrects the semantic false-negative problem without relaxing evidence requirements:
-- Removes the Workers AI confidence number from the acceptance gate. The raw model value is retained only as an audit diagnostic; a zero or missing value cannot independently reject an otherwise supported article.
-- Requires the model to classify the article as relevant, a verbatim quote of at least 20 characters from the fetched article body, and every deterministic concept group required by that article's research theme.
-- Computes an evidence-completeness score from explicit checks. This score is not a measure of publisher credibility, factual truth, or predicted content performance.
-- Keeps local-service research strict: the deterministic primary subject must be a real local service provider, and both service-provider and online-presence evidence groups must match.
-- Excludes sources without India-specific article evidence, international/mixed-geography stories, known promotional press-release surfaces and agency announcement placements, plus obvious agency-directory/listicle results. These exclusions are recorded with explicit reasons.
-- Preserves article URL/title/body verification, aggregator and syndication checks, distinct registrable publisher domains, topic-level corroboration and the minimum of two independent credible sources before a market observation or opportunity can be promoted.
-- Records AI relevance, raw AI confidence, matched and required evidence groups, quote validation, source-quality label, geographic scope and rejection reasons for audit.
+Version 3.7 tightens claim-level evidence and removes broad-topic corroboration:
+- Retains the v3.6 deterministic article gates: model confidence is diagnostic only; acceptance requires semantic relevance, a verbatim article quote, all theme-specific evidence groups, India article scope and source-quality checks.
+- Detects explicit US/U.S./USA and respondent-location wording. An Indian edition or an article mentioning India cannot convert a US-only survey result into Indian market evidence; mixed-geography article evidence is rejected from India-only research.
+- Validates every market-observation source against the actual claim at sentence level. Numeric claims require the exact same numeric value in each supporting source; a second article that merely discusses AI or small businesses cannot corroborate a statistic.
+- Requires at least two independent registrable publisher domains that each directly support the observation and belong to the same research theme. Unsupported observations are retained in a rejected-observations diagnostic with explicit reasons instead of being silently dropped or promoted.
+- Excludes numbered best/top/ways/tips/tools/ideas listicles from primary evidence, including headlines such as “15 Best AI Tools” and “15 Ways to Start”.
+- Requires practical AI/workflow automation evidence to include SME context, a concrete business workflow/process and an automation mechanism. Generic AI tool roundups and AI startup-idea lists cannot satisfy this theme.
+- Applies claim-level direct support to proposed opportunity topics before independent-source clustering; generic keyword overlap is not enough.
+- Preserves article URL/title/body verification, aggregator and syndication checks, local-service subject/evidence requirements, transparent diagnostics and human review.
 - Keeps discovery broad: RSS title/snippet matches rank candidates but do not replace article-level verification and evidence gates. No opportunity is fabricated to fill a quota; zero remains a valid result.
 
 It creates:

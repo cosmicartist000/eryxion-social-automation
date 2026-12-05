@@ -351,7 +351,7 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         self.assertTrue(result["passes"])
         self.assertEqual(result["ai_confidence"], 0)
         self.assertEqual(result["evidence_score"], 100)
-        self.assertEqual(set(result["matched_groups"]), {"sme_context", "automation_problem"})
+        self.assertEqual(set(result["matched_groups"]), {"sme_context", "workflow_process", "automation_mechanism"})
 
     def test_missing_theme_evidence_group_still_fails_with_valid_quote(self):
         source = {
@@ -417,6 +417,129 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         self.assertEqual(quote, "Indian MSMEs are adopting workflow automation to reduce manual invoice processing.")
         self.assertGreaterEqual(len(quote), 20)
         self.assertIn(quote, source["article_excerpt"])
+
+
+    def test_us_respondents_are_not_misclassified_as_indian_evidence(self):
+        text = "67% of US respondents said AI tools are making entrepreneurship more accessible."
+        self.assertEqual(research.geographic_scope_from_text(text), "international")
+        mixed = "Indian businesses were discussed, but 67% of US respondents reported AI adoption."
+        self.assertEqual(research.geographic_scope_from_text(mixed), "mixed")
+
+    def test_numbered_ai_tool_listicle_is_excluded_from_primary_evidence(self):
+        source = {
+            "title": "15 Best AI Tools for Small Businesses in 2027",
+            "article_title": "15 Best AI Tools for Small Businesses in 2027",
+            "resolved_url": "https://smestreet.in/technology/ai-tools",
+            "article_excerpt": "Small businesses can explore AI tools for marketing and productivity.",
+        }
+        result = research.source_quality_assessment(source)
+        self.assertTrue(result["excluded"])
+        self.assertEqual(result["label"], "numbered_listicle")
+
+    def test_ai_business_ideas_listicle_is_excluded(self):
+        source = {
+            "title": "AI Business Ideas: 15 Ways to Start in 2027",
+            "article_title": "AI Business Ideas: 15 Ways to Start in 2027",
+            "resolved_url": "https://example.in/ai-business-ideas",
+            "article_excerpt": "Entrepreneurs can start businesses using AI tools.",
+        }
+        self.assertEqual(research.source_quality_assessment(source)["label"], "numbered_listicle")
+
+    def test_business_automation_requires_concrete_workflow_process(self):
+        search = next(s for s in research.SEARCHES if s["id"] == "business_automation")
+        generic_ai_ideas = {
+            "title": "AI Business Ideas for Entrepreneurs",
+            "article_title": "AI Business Ideas for Entrepreneurs",
+            "article_excerpt": "Indian entrepreneurs can use AI tools to start new businesses and create products.",
+        }
+        practical_sme_workflow = {
+            "title": "Indian MSMEs automate invoice processing",
+            "article_title": "Indian MSMEs automate invoice processing",
+            "article_excerpt": "Indian small businesses are adopting workflow automation for invoice processing, bookkeeping and repetitive administrative work.",
+        }
+        self.assertFalse(research.article_relevance_details(generic_ai_ideas, search)["passes"])
+        self.assertTrue(research.article_relevance_details(practical_sme_workflow, search)["passes"])
+
+    def test_us_statistic_cannot_become_india_market_observation(self):
+        shopify = {
+            "source_id": "S23", "query_id": "small_business_india",
+            "verified_article": True, "resolved_url": "https://www.shopify.com/in/blog/ai-business-ideas",
+            "title": "AI Business Ideas for Indian Entrepreneurs",
+            "article_title": "AI Business Ideas for Indian Entrepreneurs",
+            "article_excerpt": "67% of US respondents said AI tools are making entrepreneurship more accessible. Indian merchants can explore AI business ideas.",
+        }
+        smestreet = {
+            "source_id": "S1", "query_id": "small_business_india",
+            "verified_article": True, "resolved_url": "https://smestreet.in/technology/ai-tools",
+            "title": "15 Best AI Tools for Small Businesses",
+            "article_title": "15 Best AI Tools for Small Businesses",
+            "article_excerpt": "Indian small businesses can use AI tools for customer support and productivity. The article does not report the 67% survey statistic.",
+        }
+        claim = "67% of US respondents said AI tools are making entrepreneurship more accessible."
+        result = research.validate_market_observation(claim, [shopify, smestreet])
+        self.assertFalse(result["passes"])
+        self.assertEqual(result["failure_reason"], "observation_claim_not_india_specific")
+        self.assertEqual(result["supported_sources"], [])
+
+    def test_shared_topic_words_do_not_corroborate_exact_statistic(self):
+        first = {
+            "source_id": "S1", "query_id": "business_automation",
+            "verified_article": True, "resolved_url": "https://one.example.in/article",
+            "title": "Indian MSMEs adopt workflow automation",
+            "article_excerpt": "Indian MSMEs use workflow automation to reduce manual invoice processing.",
+        }
+        second = {
+            "source_id": "S2", "query_id": "business_automation",
+            "verified_article": True, "resolved_url": "https://two.example.in/article",
+            "title": "AI tools for Indian small businesses",
+            "article_excerpt": "Indian small businesses are exploring AI tools for customer support and marketing.",
+        }
+        claim = "67% of Indian MSMEs use workflow automation for invoice processing."
+        result = research.validate_market_observation(claim, [first, second])
+        self.assertFalse(result["passes"])
+        self.assertEqual(result["failure_reason"], "insufficient_claim_level_support")
+        self.assertEqual(result["supported_sources"], [])
+
+    def test_claim_level_observation_needs_two_independent_direct_sources(self):
+        claim = "Indian MSMEs use workflow automation for invoice processing."
+        one = {
+            "source_id": "S1", "query_id": "business_automation",
+            "verified_article": True, "resolved_url": "https://one.example.in/article",
+            "geographic_scope": "india",
+            "article_excerpt": "Indian MSMEs use workflow automation for invoice processing and bookkeeping.",
+        }
+        copy = {
+            "source_id": "S2", "query_id": "business_automation",
+            "verified_article": True, "resolved_url": "https://news.one.example.in/copied",
+            "geographic_scope": "india",
+            "article_excerpt": "Indian MSMEs use workflow automation for invoice processing and bookkeeping.",
+        }
+        independent = {
+            "source_id": "S3", "query_id": "business_automation",
+            "verified_article": True, "resolved_url": "https://two.example.in/article",
+            "geographic_scope": "india",
+            "article_excerpt": "Indian MSMEs use workflow automation for invoice processing and bookkeeping.",
+        }
+        self.assertFalse(research.validate_market_observation(claim, [one, copy])["passes"])
+        result = research.validate_market_observation(claim, [one, independent])
+        self.assertTrue(result["passes"])
+        self.assertEqual({s["source_id"] for s in result["supported_sources"]}, {"S1", "S3"})
+
+    def test_market_observation_sources_cannot_mix_research_themes(self):
+        claim = "Indian MSMEs use workflow automation for invoice processing."
+        first = {
+            "source_id": "S1", "query_id": "business_automation",
+            "verified_article": True, "resolved_url": "https://one.example.in/article",
+            "article_excerpt": "Indian MSMEs use workflow automation for invoice processing.",
+        }
+        second = {
+            "source_id": "S2", "query_id": "small_business_india",
+            "verified_article": True, "resolved_url": "https://two.example.in/article",
+            "article_excerpt": "Indian MSMEs use workflow automation for invoice processing.",
+        }
+        result = research.validate_market_observation(claim, [first, second])
+        self.assertFalse(result["passes"])
+        self.assertEqual(result["failure_reason"], "mixed_research_themes")
 
 
 if __name__ == "__main__":

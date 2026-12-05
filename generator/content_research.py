@@ -75,7 +75,8 @@ SEARCHES = [
         "exclude": ["enterprise cybersecurity", "military", "weapons", "consumer gadget", "stock market", "crypto", "job opening"],
         "relevance_groups": {
             "sme_context": ["msme", "micro small medium", "small business", "small businesses", "sme", "small enterprise", "small enterprises", "microenterprise", "entrepreneur"],
-            "automation_problem": ["workflow automation", "business process automation", "automate", "automation", "artificial intelligence", "generative ai", "ai tools", "chatbot", "customer support", "invoice processing", "appointment scheduling", "inventory management", "operations"],
+            "workflow_process": ["workflow", "business process", "invoice processing", "appointment scheduling", "inventory management", "customer support", "order processing", "bookkeeping", "payroll", "data entry", "manual process", "repetitive task", "operations workflow"],
+            "automation_mechanism": ["workflow automation", "business process automation", "automate", "automation", "automated", "artificial intelligence", "generative ai", "ai assistant", "chatbot", "automation software"],
         },
     },
     {
@@ -220,17 +221,97 @@ def topic_terms(value):
     return set(re.findall(r"[a-z]{4,}", (value or "").lower())) - stop
 
 
+def geographic_scope_from_text(value):
+    """Classify explicit geographic references in a claim or evidence sentence."""
+    evidence = clean_text(value).lower()
+    india_patterns = (
+        r"\bindia\b", r"\bindian\b", r"\bbharat\b",
+        r"\binr\b", r"\bindian rupees?\b", r"\brupees?\b",
+    )
+    international_patterns = (
+        r"\bsingapore\b", r"\bmalaysia\b",
+        r"\bunited states(?: of america)?\b", r"\busa\b",
+        r"\bu\.?s\.?a?\.(?=\s|$|[,;:])",
+        r"\bus\s+(?:respondents|consumers|businesses|companies|adults|workers|entrepreneurs|firms|households|survey|market)\b",
+        r"\b(?:respondents|consumers|businesses|companies|adults|workers|entrepreneurs|firms|households)\s+in\s+the\s+us\b",
+        r"\b(?:survey|poll|study)\s+(?:of\s+)?(?:us|u\.s\.|american)\s+(?:respondents|consumers|adults|businesses|companies)\b",
+        r"\bamerican\s+(?:respondents|consumers|businesses|companies|adults|workers|entrepreneurs)\b",
+        r"\bunited kingdom\b", r"\buk\b", r"\baustralia\b", r"\bcanada\b",
+        r"\beurope\b", r"\bgermany\b", r"\bfrance\b", r"\bjapan\b",
+        r"\bsouth korea\b", r"\bdubai\b", r"\buae\b",
+        r"\bunited arab emirates\b", r"\bsaudi arabia\b", r"\bqatar\b",
+    )
+    has_india = any(re.search(pattern, evidence) for pattern in india_patterns)
+    has_other = any(re.search(pattern, evidence) for pattern in international_patterns)
+    return "mixed" if has_india and has_other else ("india" if has_india else ("international" if has_other else "unclear"))
+
+
 def geographic_scope_from_article(source):
     """Classify geography from article text only; publisher TLD is not evidence."""
-    evidence = " ".join([
+    evidence = " ".join(
         source.get(k, "") for k in
         ("title", "article_title", "article_description", "article_excerpt")
-    ]).lower()
-    india_terms = ("india", "indian", "bharat", "rupee", "inr", "msme.gov.in", "indian rupees")
-    other_terms = ("singapore", "malaysia", "united states", " u.s. ", "america", "united kingdom", " uk ", "australia", "canada", "europe", "germany", "france", "japan", "south korea", "dubai", "uae", "united arab emirates", "saudi arabia", "qatar")
-    has_india = any(term in evidence for term in india_terms)
-    has_other = any(term in evidence for term in other_terms)
-    return "mixed" if has_india and has_other else ("india" if has_india else ("international" if has_other else "unclear"))
+    )
+    return geographic_scope_from_text(evidence)
+
+
+def claim_supports_source(claim, source):
+    """Require one article sentence to directly support the claim, including exact figures."""
+    if not source.get("verified_article") or not source.get("resolved_url") or is_aggregator_source(source):
+        return False
+    article_scope = geographic_scope_from_article(source)
+    claim_scope = geographic_scope_from_text(claim)
+    if article_scope != "india" or claim_scope in ("international", "mixed"):
+        return False
+    excerpt = clean_text(source.get("article_excerpt", ""))
+    if not excerpt:
+        return False
+    claim_numbers = re.findall(r"(?<![A-Za-z])\d+(?:,\d{3})*(?:\.\d+)?\s*%?", claim)
+    claim_terms = topic_terms(claim)
+    if not claim_terms:
+        return False
+    sentences = re.split(r"(?<=[.!?])\s+", excerpt)
+    for sentence in sentences:
+        sentence = clean_text(sentence)
+        if not sentence:
+            continue
+        if geographic_scope_from_text(sentence) in ("international", "mixed"):
+            continue
+        sentence_numbers = re.findall(r"(?<![A-Za-z])\d+(?:,\d{3})*(?:\.\d+)?\s*%?", sentence)
+        if claim_numbers and not all(
+            re.sub(r"\s+", "", number) in {
+                re.sub(r"\s+", "", value) for value in sentence_numbers
+            }
+            for number in claim_numbers
+        ):
+            continue
+        overlap = claim_terms & topic_terms(sentence)
+        if len(overlap) >= min(2, len(claim_terms)):
+            return True
+    return False
+
+
+def validate_market_observation(observation, candidate_sources):
+    """Validate every cited source against the actual observation, not broad topic similarity."""
+    claim_scope = geographic_scope_from_text(observation)
+    candidates = [
+        source for source in candidate_sources
+        if source.get("verified_article") and source.get("resolved_url") and not is_aggregator_source(source)
+    ]
+    if claim_scope in ("international", "mixed"):
+        return {"passes": False, "supported_sources": [], "failure_reason": "observation_claim_not_india_specific", "claim_geographic_scope": claim_scope}
+    themes = {source.get("query_id") for source in candidates if source.get("query_id")}
+    if len(themes) > 1:
+        return {"passes": False, "supported_sources": [], "failure_reason": "mixed_research_themes", "claim_geographic_scope": claim_scope}
+    supported = [source for source in candidates if claim_supports_source(observation, source)]
+    domains = {canonical_domain(source.get("resolved_url")) for source in supported}
+    if len(supported) < 2:
+        reason = "insufficient_claim_level_support"
+    elif len(domains) < 2:
+        reason = "insufficient_independent_publisher_domains"
+    else:
+        reason = ""
+    return {"passes": not reason, "supported_sources": supported, "failure_reason": reason, "claim_geographic_scope": claim_scope}
 
 
 def classify_business_type(source):
@@ -580,10 +661,12 @@ def source_quality_assessment(source):
     promotional_title_signals = ("helping brands to", "helping businesses to", "agency announces", "announces expansion", "announces new services")
     directory_signals = ("top 10", "top 15", "top 20", "best agencies", "best agency", "best companies", "directory of", "ranked list")
     agency_roundup = re.search(r"\b(?:top|best)\s+\d*\s*(?:(?:digital marketing|marketing|seo|web design)\s+)?(?:agency|agencies|company|companies)\b", title)
+    numbered_listicle = re.search(r"\b\d+\s+(?:best|top|ways|tips|tools|ideas|steps|strategies|methods|reasons|examples|mistakes|trends)\b", title)
+    ranked_listicle = re.search(r"\b(?:top|best)\s+\d+\b", title)
     if host in promotional_domains or any(term in body for term in pr_signals) or any(term in title for term in promotional_title_signals):
         return {"label": "promotional_press_release", "excluded": True}
-    if any(term in title for term in directory_signals) or agency_roundup:
-        return {"label": "directory_or_listicle", "excluded": True}
+    if any(term in title for term in directory_signals) or agency_roundup or numbered_listicle or ranked_listicle:
+        return {"label": "numbered_listicle" if numbered_listicle or ranked_listicle else "directory_or_listicle", "excluded": True}
     return {"label": "editorial_or_primary_unassessed", "excluded": False}
 
 
@@ -759,7 +842,7 @@ def collect_sources():
             try:
                 response = requests.get(
                     feed_url, timeout=25,
-                    headers={"User-Agent": "EryxionContentResearch/3.6"},
+                    headers={"User-Agent": "EryxionContentResearch/3.7"},
                 )
                 response.raise_for_status()
                 root = ET.fromstring(response.content)
@@ -1030,7 +1113,7 @@ def fallback_report(sources, reason, status=None):
     if status is None:
         status = "ai_unavailable" if "AI" in reason or "Cloudflare" in reason else "no_relevant_sources"
     return {
-        "agent_version": "3.6",
+        "agent_version": "3.7",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "status": status,
         "research_window_days": MAX_AGE_DAYS,
@@ -1039,6 +1122,7 @@ def fallback_report(sources, reason, status=None):
         "research_diagnostics": dict(COLLECTION_DIAGNOSTICS),
         "rejected_sources": COLLECTION_DIAGNOSTICS.get("rejected_sources", []),
         "market_observations": [],
+        "rejected_observations": [],
         "opportunities": [],
         "limitations": [
             reason or "No recent sources passed the relevance filters.",
@@ -1227,12 +1311,11 @@ def analyse(sources):
             # Require topical support: at least one linked source must match the opportunity's subject.
             stop_words = {"with", "from", "that", "this", "their", "your", "about", "into", "more", "than", "when", "what", "how", "business", "small", "local", "owners", "customers", "content"}
             subject_terms = set(re.findall(r"[a-z]{4,}", (item.get("topic", "") + " " + item.get("content_angle", "")).lower())) - stop_words
-            relevant = []
-            for source in linked:
-                source_terms = set(re.findall(r"[a-z]{4,}", (source["title"] + " " + source["snippet"] + " " + source.get("article_excerpt", "")).lower())) - stop_words
-                overlap = subject_terms.intersection(source_terms)
-                if len(overlap) >= 2 or (len(subject_terms) == 1 and len(overlap) == 1):
-                    relevant.append(source)
+            topic_claim = clean_text(item.get("topic", ""))
+            relevant = [
+                source for source in linked
+                if claim_supports_source(topic_claim, source)
+            ]
             relevant = [
                 s for s in relevant
                 if s.get("verified_article")
@@ -1252,10 +1335,6 @@ def analyse(sources):
                 continue
             # Do not allow unsupported source IDs to inflate confidence.
             ids = [s["source_id"] for s in relevant]
-            evidence_text = " ".join(s["title"] + " " + s["snippet"] + " " + s.get("article_excerpt", "") for s in relevant).lower()
-            problem = clean_text(item.get("audience_problem", ""))
-            problem_terms = [t for t in re.findall(r"[a-z]{4,}", problem.lower()) if t not in {"business", "small", "local", "owners", "customers"}]
-            supported = bool(problem_terms and any(term in evidence_text for term in problem_terms))
             clean = dict(item)
             clean["source_ids"] = ids
             scopes = {s.get("geographic_scope", "unclear") for s in relevant}
@@ -1287,30 +1366,28 @@ def analyse(sources):
         opportunities = unique_opportunities
 
         observations = []
+        rejected_observations = []
         for obs in raw.get("market_observations", [])[:8]:
             observation = clean_text(obs.get("observation", ""))[:400]
-            obs_terms = set(re.findall(r"[a-z]{4,}", observation.lower()))
-            supported_sources = []
-            for source_id in dict.fromkeys(str(x) for x in obs.get("source_ids", []) if str(x) in source_by_id):
-                source = source_by_id[source_id]
-                if not source.get("verified_article") or not source.get("resolved_url"):
-                    continue
-                source_text = " ".join(source.get(k, "") for k in ("title", "snippet", "article_title", "article_description", "article_excerpt")).lower()
-                source_terms = set(re.findall(r"[a-z]{4,}", source_text))
-                if len(obs_terms.intersection(source_terms)) >= 2:
-                    supported_sources.append(source_id)
-            # A market observation requires corroboration from independent publishers
-            # covering the same subject. Single-article claims are omitted, not generalized.
-            supported = corroborated_source_cluster([source_by_id[sid] for sid in supported_sources])
-            if len(supported) < 2 or not has_independent_evidence(supported):
+            candidate_ids = list(dict.fromkeys(str(x) for x in obs.get("source_ids", []) if str(x) in source_by_id))
+            validation = validate_market_observation(observation, [source_by_id[source_id] for source_id in candidate_ids])
+            if not validation["passes"]:
+                rejected_observations.append({
+                    "observation": observation,
+                    "candidate_source_ids": candidate_ids,
+                    "supported_source_ids": [source["source_id"] for source in validation["supported_sources"]],
+                    "rejection_reason": validation["failure_reason"],
+                    "claim_geographic_scope": validation["claim_geographic_scope"],
+                })
                 continue
+            supported = validation["supported_sources"]
             observations.append({
                 "observation": observation,
-                "source_ids": [s["source_id"] for s in supported],
-                "evidence_scope": "corroborated_published_discussion"
+                "source_ids": [source["source_id"] for source in supported],
+                "evidence_scope": "claim_level_corroborated_published_discussion"
             })
         return {
-            "agent_version": "3.6",
+            "agent_version": "3.7",
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "status": "cloudflare_workers_ai",
             "model": MODEL,
@@ -1321,13 +1398,15 @@ def analyse(sources):
             "sources": sources,
             "filtered_source_count": len(sources),
             "market_observations": observations,
+            "rejected_observations": rejected_observations,
             "opportunities": opportunities[:5],
             "limitations": [
                 "Google News RSS is a discovery feed, not a representative market survey.",
                 "Public-page extraction is best-effort; inaccessible pages are labelled RSS-snippet-only.",
                 "Semantic theme matching uses Workers AI with a verbatim evidence-quote check; deterministic concept groups are the labelled fallback. Article verification, topical relevance, geography and publisher credibility remain separate dimensions.",
                 "Discovery relevance is a ranking signal only; article-level verification and semantic relevance decide whether an article can support research.",
-                "Market observations require corroboration from independent publisher domains; single-source claims are omitted.",
+                "Market observations require claim-level sentence support from each cited article, exact numeric agreement for statistics, India-specific claim geography and at least two independent publisher domains; rejected claims are listed with reasons.",
+                "Numbered best/top/ways/tools/ideas listicles are excluded from primary evidence; AI automation research requires SME context, a concrete workflow/process and an automation mechanism.",
                 "Confidence is assigned by transparent source-count, domain-diversity and relevance rules; it is not a prediction of content performance.",
                 "Audience problems marked as hypotheses are not verified customer research.",
                 "A human must open and review cited sources before using any idea."
@@ -1342,7 +1421,7 @@ def write_reports(report):
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     lines = [
-        f"# Eryxion Weekly Content Research — v{report.get('agent_version', '3.6')}", "",
+        f"# Eryxion Weekly Content Research — v{report.get('agent_version', '3.7')}", "",
         f"- Generated: {report.get('generated_at', 'unknown')}",
         f"- Status: {report.get('status', 'unknown')}",
         f"- Research window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
@@ -1355,6 +1434,15 @@ def write_reports(report):
         lines.append(f"- {obs.get('observation', '')} (Evidence scope: {obs.get('evidence_scope', 'not specified')}; sources: {', '.join(obs.get('source_ids', []))})")
     if not report.get("market_observations"):
         lines.append("- No source-linked observations available.")
+    if report.get("rejected_observations"):
+        lines += ["", "### Rejected market observations", ""]
+        for rejected in report.get("rejected_observations", []):
+            lines.append(
+                f"- {rejected.get('observation', '')} — {rejected.get('rejection_reason', 'rejected')}; "
+                f"claim geography: {rejected.get('claim_geographic_scope', 'unclear')}; "
+                f"candidate sources: {', '.join(rejected.get('candidate_source_ids', []))}; "
+                f"directly supporting sources: {', '.join(rejected.get('supported_source_ids', []))}"
+            )
     lines += ["", "## Proposed content opportunities", ""]
     for i, item in enumerate(report.get("opportunities", []), 1):
         lines += [
@@ -1430,7 +1518,7 @@ def main():
     sources = collect_sources()
     report = analyse(sources)
     write_reports(report)
-    print(f"CONTENT RESEARCH V3.6: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
+    print(f"CONTENT RESEARCH V3.7: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
 
 if __name__ == "__main__":
     main()
