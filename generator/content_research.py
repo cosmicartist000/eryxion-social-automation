@@ -80,7 +80,7 @@ SEARCHES = [
         "relevance_groups": {
             "sme_context": ["msme", "micro small medium", "small business", "small businesses", "sme", "small enterprise", "small enterprises", "microenterprise", "entrepreneur"],
             "workflow_process": ["workflow", "business process", "invoice processing", "appointment scheduling", "inventory management", "customer support", "order processing", "bookkeeping", "payroll", "data entry", "manual process", "repetitive task", "operations workflow"],
-            "automation_mechanism": ["workflow automation", "business process automation", "automate", "automation", "automated", "artificial intelligence", "generative ai", "ai assistant", "chatbot", "automation software"],
+            "automation_mechanism": ["workflow automation", "business process automation", "automate", "automation", "automated", "automatically processes", "automated processing", "automation software", "ai-powered automation"],
         },
     },
     {
@@ -1275,9 +1275,9 @@ def analyse(sources):
             "Only verified article text with article_relevance_pass=true and article_relevance_score >= 60 can support an opportunity. Semantic classifications must carry a verbatim article quote; the deterministic fallback is explicitly labelled. RSS titles/snippets are discovery signals, not verified article evidence.",
             "Exclude known aggregators and syndicated surfaces from independent evidence.",
             "Do not infer India relevance from a .in domain; require India signals in the article content.",
-            "At least two relevant sources must share the same research theme and a specific topic cluster; generic small-business keyword overlap is insufficient.",
-            "Each opportunity must be supported by at least two distinct verified articles from at least two independent registrable publisher domains, within the same research theme.",
-            "Require at least two independent verified articles that passed the theme-specific relevance gate and contain India-specific article evidence for every opportunity; otherwise return no opportunity.",
+            "Prefer two independent sources for corroboration, but do not discard a directly supported fact or useful content angle solely because only one credible source exists.",
+            "A single-source opportunity is permitted only when its source is an official, research, or established-media publisher, directly supports the topic, passes article-level relevance, and is clearly labelled single-source with low confidence; never describe it as a trend or corroborated finding.",
+            "When multiple sources are used, require the same research theme, a specific topic cluster, and independent registrable publisher domains; generic small-business keyword overlap is insufficient.",
             "Every observation and opportunity must cite source IDs that directly support its specific subject.",
             "Do not combine unrelated sources, product brands, local service businesses, technology vendors, and public programmes merely to increase source count.",
             "For local service-business website topics, the article must discuss a service-provider category AND an online discovery or website mechanism. Product-brand and social-commerce stories do not qualify.",
@@ -1331,14 +1331,31 @@ def analyse(sources):
                 and not is_aggregator_source(s)
                 and s.get("geographic_scope") == "india"
             ]
-            # Keep only sources in the corroborating topic cluster; discard unrelated
-            # articles even if the model attached them to the same proposed opportunity.
-            relevant = corroborated_source_cluster(relevant)
-            if len(relevant) < 2:
-                continue
+            # Keep only directly relevant sources. Corroboration is preferred, not
+            # a prerequisite for retaining a well-labelled single-source lead.
+            corroborated = corroborated_source_cluster(relevant)
+            if corroborated:
+                relevant = corroborated
+                evidence_status = "independently_corroborated"
+            else:
+                credible_single_sources = [
+                    source for source in relevant
+                    if source.get("publisher_tier") in MIN_SINGLE_SOURCE_TIER
+                ]
+                if not credible_single_sources:
+                    continue
+                relevant = [max(
+                    credible_single_sources,
+                    key=lambda source: source.get("article_relevance_score", 0)
+                )]
+                evidence_status = "single_source_only"
             independent_urls = {s.get("resolved_url") for s in relevant if s.get("resolved_url")}
             independent_domains = {canonical_domain(s.get("resolved_url")) for s in relevant if s.get("resolved_url")}
-            if len(independent_urls) < 2 or len(independent_domains) < 2 or not has_independent_evidence(relevant):
+            if not independent_urls or not independent_domains:
+                continue
+            if evidence_status == "independently_corroborated" and (
+                len(independent_urls) < 2 or len(independent_domains) < 2 or not has_independent_evidence(relevant)
+            ):
                 continue
             # Do not allow unsupported source IDs to inflate confidence.
             ids = [s["source_id"] for s in relevant]
@@ -1349,10 +1366,15 @@ def analyse(sources):
                 continue
             clean["problem_basis"] = "reasonable_hypothesis"
             clean["evidence_count"] = len(relevant)
-            clean["independent_domains"] = len({canonical_domain(s.get("resolved_url")) for s in relevant if s.get("resolved_url")})
+            clean["independent_domains"] = len(independent_domains)
             clean["geographic_scope"] = "india"
-            clean["confidence"] = confidence_from_evidence(relevant)
-            clean["evidence_note"] = "Verified article text from at least two independent India-relevant publisher domains"
+            clean["evidence_status"] = evidence_status
+            clean["confidence"] = confidence_from_evidence(relevant) if evidence_status == "independently_corroborated" else "low"
+            clean["evidence_note"] = (
+                "Verified article text from one credible publisher; single-source lead, not independently corroborated."
+                if evidence_status == "single_source_only"
+                else "Verified article text from at least two independent India-relevant publisher domains."
+            )
             opportunities.append(clean)
 
         unique_opportunities = []
@@ -1416,8 +1438,8 @@ def analyse(sources):
                 "Public-page extraction is best-effort; inaccessible pages are labelled RSS-snippet-only.",
                 "Semantic theme matching uses Workers AI with a verbatim evidence-quote check; deterministic concept groups are the labelled fallback. Article verification, topical relevance, geography and publisher credibility remain separate dimensions.",
                 "Discovery relevance is a ranking signal only; article-level verification and semantic relevance decide whether an article can support research.",
-                "Market observations require claim-level sentence support from each cited article, exact numeric agreement for statistics, India-specific claim geography and at least two independent publisher domains; rejected claims are listed with reasons.",
-                "Numbered best/top/ways/tools/ideas listicles are excluded from primary evidence; AI automation research requires SME context, a concrete workflow/process and an automation mechanism.",
+                "Market observations preserve directly supported single-source facts with an explicit single_source_only label; independently_corroborated is reserved for support from multiple independent publisher domains. Numeric claims require exact numeric agreement, India-specific claim geography and sentence-level support.",
+                "Numbered best/top/ways/tools/ideas listicles are excluded from primary evidence; AI/workflow automation requires SME context, a concrete workflow/process and an explicit automation mechanism, not a generic mention of AI.",
                 "Confidence is assigned by transparent source-count, domain-diversity and relevance rules; it is not a prediction of content performance.",
                 "Audience problems marked as hypotheses are not verified customer research.",
                 "A human must open and review cited sources before using any idea."
