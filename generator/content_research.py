@@ -707,7 +707,7 @@ def enrich_article(source):
         try:
             response = requests.get(
                 target_url, timeout=30, allow_redirects=True,
-                headers={"User-Agent": "Mozilla/5.0 (compatible; EryxionResearch/3.10)"}
+                headers={"User-Agent": "Mozilla/5.0 (compatible; EryxionResearch/3.11)"}
             )
             response.raise_for_status()
             content_type = response.headers.get("Content-Type", "").lower()
@@ -1780,7 +1780,7 @@ def write_reports(report):
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     lines = [
-        f"# Eryxion Weekly Content Research — v{report.get('agent_version', '3.10')}", "",
+        f"# Eryxion Weekly Content Research — v{report.get('agent_version', '3.11')}", "",
         f"- Generated: {report.get('generated_at', 'unknown')}",
         f"- Status: {report.get('status', 'unknown')}",
         f"- Recent-news window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
