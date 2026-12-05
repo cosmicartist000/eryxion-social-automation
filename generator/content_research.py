@@ -114,9 +114,9 @@ PUBLISHER_TIERS = {
 
 # Foundational research is separate from the rolling recent-news window.
 EVERGREEN_PRIMARY_SOURCES = [
-    {"source_id":"E-ICRIER-2025","title":"Annual Survey of Micro, Small and Medium Enterprises in India: The Role of Digitalisation in Enterprise Development","publisher":"Indian Council for Research on International Economic Relations (ICRIER)","url":"https://icrier.org/pdf/ES_Annual-Survey-MSMEs_India_2025.pdf","published_at":"2025-03-01T00:00:00+00:00","query_id":"small_business_india","source_scope":"foundational_evergreen"},
-    {"source_id":"E-INDIASME-2025","title":"State of Digitalisation in Indian MSMEs — META Report Card 2025","publisher":"India SME Forum","url":"https://indiasmeforum.org/digishaastra/assets/docs/Final-META-Report-Card-2025.pdf","published_at":"2025-12-01T00:00:00+00:00","query_id":"small_business_india","source_scope":"foundational_evergreen"},
-    {"source_id":"E-WEF-2025","title":"Transforming Small Businesses: An AI Playbook for India’s SMEs","publisher":"World Economic Forum","url":"https://www.psa.gov.in/CMS/web/sites/default/files/publication/WEF_Transforming_Small_Businesses_2025.pdf","published_at":"2025-08-01T00:00:00+00:00","query_id":"business_automation","source_scope":"foundational_evergreen"},
+    {"source_id":"E-ICRIER-2025","title":"Annual Survey of Micro, Small and Medium Enterprises in India: The Role of Digitalisation in Enterprise Development","publisher":"Indian Council for Research on International Economic Relations (ICRIER)","url":"https://icrier.org/pdf/ES_Annual-Survey-MSMEs_India_2025.pdf","published_at":"2025-03","query_id":"small_business_india","source_scope":"foundational_evergreen"},
+    {"source_id":"E-INDIASME-2025","title":"State of Digitalisation in Indian MSMEs — META Report Card 2025","publisher":"India SME Forum","url":"https://indiasmeforum.org/digishaastra/assets/docs/Final-META-Report-Card-2025.pdf","published_at":"2025-12","query_id":"small_business_india","source_scope":"foundational_evergreen"},
+    {"source_id":"E-WEF-2025","title":"Transforming Small Businesses: An AI Playbook for India’s SMEs","publisher":"World Economic Forum","url":"https://www.psa.gov.in/CMS/web/sites/default/files/publication/WEF_Transforming_Small_Businesses_2025.pdf","published_at":"2025-08","query_id":"business_automation","source_scope":"foundational_evergreen"},
 ]
 
 class ArticleText(HTMLParser):
