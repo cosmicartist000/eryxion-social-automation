@@ -638,7 +638,7 @@ def extract_methodology(source):
         elif "sampling" in lower:
             result["sampling_method"] = "Sampling design is described in the report; inspect the methodology section before generalising"
             result["limitations"].append("Representativeness cannot be established from the extracted methodology text.")
-    elif source_id == "E-WEF-2025":
+    elif source_id == "E-WEF-2025" or "world economic forum" in publisher:
         if any(term in lower for term in ("ethnographic", "multi-stakeholder", "multistakeholder", "expert interviews", "stakeholder workshops")):
             result["sampling_method"] = "Qualitative, multistakeholder research including ethnographic studies, workshops and expert interviews"
             result["population"] = "SMEs and ecosystem stakeholders consulted for the playbook"
@@ -670,7 +670,7 @@ def evergreen_evidence_quote(source):
         lower = value.lower()
         if len(value) >= 20 and any(term in lower for term in theme_terms) and any(term in lower for term in sme_terms):
             return value[:300]
-    return deterministic_evidence_quote(source)
+    return ""
 
 
 
