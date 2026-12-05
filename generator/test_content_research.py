@@ -790,5 +790,77 @@ class ResearchAgentV311Tests(unittest.TestCase):
         self.assertLess(len(research.topic_terms("Digitalisation for Indian MSMEs")), 3)
         self.assertGreaterEqual(len(research.topic_terms("Reducing missed appointments with automated clinic reminders")), 3)
 
+
+    def test_wef_methodology_detection_uses_actual_retained_source_id(self):
+        source = {
+            "source_id": "S34", "publisher": "World Economic Forum",
+            "article_title": "Transforming Small Businesses: An AI Playbook for India's SMEs",
+            "article_excerpt": "The methodology included ethnographic studies of SMEs in Bengaluru, Chennai, Coimbatore, Goa and Mumbai and consultations with industry experts.",
+        }
+        result = research.extract_methodology(source)
+        self.assertIn("Qualitative", result["sampling_method"])
+        self.assertIn("Bengaluru", result["geography"])
+
+    def test_full_collection_records_vendor_and_listicle_quality_rejections(self):
+        from datetime import datetime, timezone
+        from email.utils import format_datetime
+
+        vendor_link = "https://news.google.com/rss/articles/CBMiVendorToken"
+        listicle_link = "https://news.google.com/rss/articles/CBMiListicleToken"
+        published = format_datetime(datetime.now(timezone.utc))
+        vendor_title = "How a new AI platform is helping Indian MSMEs automate operations"
+        listicle_title = "25 Profitable Small Business Ideas in India for 2027"
+        items = (
+            f"<item><title>{vendor_title}</title><link>{vendor_link}</link>"
+            f"<description>Indian MSMEs and digital adoption</description><pubDate>{published}</pubDate>"
+            "<source url='https://publisher.example/vendor'>Publisher</source></item>"
+            f"<item><title>{listicle_title}</title><link>{listicle_link}</link>"
+            f"<description>Indian MSMEs and digital tools</description><pubDate>{published}</pubDate>"
+            "<source url='https://publisher.example/listicle'>Publisher</source></item>"
+        )
+        feed = Mock()
+        feed.content = f"<rss><channel>{items}</channel></rss>".encode()
+        feed.raise_for_status.return_value = None
+        search = {
+            "id": "small_business_india", "theme": "Small-business digital adoption",
+            "queries": ["India MSME digital adoption"],
+            "include": ["msme", "digital"], "exclude": [],
+            "relevance_groups": {"sme_context": ["msme"], "digital_growth": ["digital"]},
+        }
+
+        def fake_enrich(source):
+            result = dict(source)
+            result.update({
+                "verified_article": True,
+                "resolved_url": source.get("resolved_article_url") or source["url"],
+                "article_title": source["title"],
+                "article_excerpt": (
+                    "VMPL Ahmedabad: Founder and CEO said its platform helps Indian MSMEs automate sales and operations."
+                    if "Vendor" in source["url"] else
+                    "Indian MSMEs are adopting digital tools and online services. This list describes many possible ideas."
+                ),
+                "article_access": "verified_article_text",
+                "verification_status": "verified_title_body_and_article_url",
+                "geographic_scope": "india",
+            })
+            return result
+
+        with patch.object(research, "SEARCHES", [search]), \\
+             patch.object(research, "EVERGREEN_PRIMARY_SOURCES", []), \\
+             patch.object(research, "request_rss_with_retry", return_value=feed), \\
+             patch.object(research, "resolve_google_news_urls", return_value={
+                 vendor_link: "https://publisher.example/vendor",
+                 listicle_link: "https://publisher.example/listicle",
+             }), \\
+             patch.object(research, "enrich_article", side_effect=fake_enrich), \\
+             patch.object(research, "classify_sources_with_ai", return_value=({}, "test_fallback")):
+            research.collect_sources()
+
+        diagnostics = research.COLLECTION_DIAGNOSTICS
+        self.assertEqual(diagnostics["filter_counts"].get("excluded_source_quality"), 2)
+        rejected_titles = {item["title"] for item in diagnostics["rejected_sources"]}
+        self.assertIn(vendor_title, rejected_titles)
+        self.assertIn(listicle_title, rejected_titles)
+
 if __name__ == "__main__":
     unittest.main()
