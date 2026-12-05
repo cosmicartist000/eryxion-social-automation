@@ -1,37 +1,35 @@
 # Eryxion — AI Content Performance Analysis
 
-**Generated:** 2026-12-02T19:19:50.211379+00:00
+**Generated:** 2026-12-05T05:53:34.773183+00:00
 **Analysis source:** cloudflare_workers_ai
 **Published posts:** 1
 **Posts with usable Insights:** 0
 
 ## Evidence summary
 
-NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. No usable Instagram Insights available. Performance-based conclusions are not possible until Meta Insights access is restored.
+NO USABLE PERFORMANCE DATA. There are 6 queued posts and 1 published post. However, due to Meta API errors, there are no usable Instagram Insights for performance analysis. The hard evidence rule is blocked until Meta Insights access is restored. Performance-based conclusions are not possible until Meta Insights access is restored.
 
 ## What is working
 
+- Content mix and strategy metadata are available for analysis.
 
 ## Risks and gaps
 
 - Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.
-- Meta API error prevents access to Instagram Insights.
-- Only 1 published post exists, limiting category, format, and timing comparisons.
-- Sample size is inadequate for reliable performance trends.
-- No usable performance records available for analysis.
+- Performance-based learning is blocked due to lack of usable Instagram Insights.
+- Sample size is inadequate for reliable category, format, or timing comparisons.
+- Meta API errors may impact future data collection and analysis.
 
 ## Recommendations for review
 
 - Collect at least 3-5 measured posts before treating a pattern as a performance trend.
-- Restore Meta Insights access to enable performance analysis.
-- Increase the number of published posts to facilitate category, format, and timing comparisons.
-- Experiment with different content mix and strategy metadata to inform future content decisions.
+- Experiment with different content formats and timing to gather more data.
+- Verify Meta API access and resolve any errors to restore performance-based learning.
 
 ## Experiments to consider next week
 
-- Publish at least 3 new posts across different categories.
-- Test different campaign themes and strategic angles to inform future content decisions.
-- Analyze queue's content mix and strategy metadata to identify potential areas for improvement.
+- A/B testing of different post formats (e.g., image, video, carousel) to gather more data.
+- Experimenting with different timing and scheduling to optimize post visibility.
 
 ## Approval boundary
 
