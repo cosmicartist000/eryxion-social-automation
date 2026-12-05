@@ -586,5 +586,18 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         self.assertFalse(result["passes"])
 
 
+
+    def test_primary_indian_research_publishers_are_classified(self):
+        self.assertEqual(research.publisher_tier("https://icrier.org/report.pdf", "ICRIER"), "research")
+        self.assertEqual(research.publisher_tier("https://indiasmeforum.org/report.pdf", "India SME Forum"), "research")
+        self.assertEqual(research.publisher_tier("https://psa.gov.in/report.pdf", "Office of the Principal Scientific Adviser"), "official")
+
+    def test_discovery_includes_named_indian_primary_research(self):
+        queries = " ".join(q for search in research.SEARCHES for q in search.get("queries", []))
+        self.assertIn("ICRIER", queries)
+        self.assertIn("India SME Forum", queries)
+        self.assertIn("AI Playbook", queries)
+
+
 if __name__ == "__main__":
     unittest.main()
