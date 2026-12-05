@@ -633,7 +633,7 @@ def extract_methodology(source):
             if "across india" in lower:
                 result["geography"] = "India; survey respondents reported across the country"
         if any(term in lower for term in ("convenience", "voluntary participation", "self-selected", "non-probability")):
-            result["sampling_method"] = "Non-probability, convenience/voluntary participation through the India SME Forum network"
+            result["sampling_method"] = "Convenience-based, voluntary participation through the India SME Forum network (non-probability sample)"
             result["limitations"].append("Indicative survey results; not a statistically representative sample of all Indian MSMEs.")
         elif "sampling" in lower:
             result["sampling_method"] = "Sampling design is described in the report; inspect the methodology section before generalising"
@@ -1239,17 +1239,17 @@ def collect_sources():
             item["source_quality"] = quality["label"]
             semantic = ai_assessments.get(item.get("source_id"))
             if is_evergreen:
-                quote = evergreen_evidence_quote(item)
+                evidence_quote = evergreen_evidence_quote(item)
                 item["article_relevance_score"] = details["score"]
                 item["article_relevance_method"] = "deterministic_evergreen_theme_evidence_and_verbatim_quote"
                 item["article_relevance_reason"] = "Foundational report assessed against its declared research theme; recent-news thresholds are not applied."
-                item["article_relevance_evidence_quote"] = quote
+                item["article_relevance_evidence_quote"] = evidence_quote
                 item["article_subject_type"] = "msme_or_small_business"
                 item["ai_relevance"] = "not_assessed_foundational_evergreen"
                 item["ai_confidence"] = None
                 item["ai_subject_type"] = None
                 item["deterministic_subject_type"] = "msme_or_small_business"
-                item["evidence_quote_valid"] = bool(quote) and quote.lower() in clean_text(item.get("article_excerpt", "")).lower()
+                item["evidence_quote_valid"] = bool(evidence_quote) and evidence_quote.lower() in clean_text(item.get("article_excerpt", "")).lower()
                 item["evidence_quote_failure_reason"] = "" if item["evidence_quote_valid"] else "no verbatim theme-linked sentence found"
                 item["subject_conflict"] = False
                 item["semantic_failure_reasons"] = []
