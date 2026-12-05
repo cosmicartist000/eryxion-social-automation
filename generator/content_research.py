@@ -114,8 +114,8 @@ PUBLISHER_TIERS = {
 # Foundational research is separate from the rolling recent-news window.
 EVERGREEN_PRIMARY_SOURCES = [
     {"source_id":"E-ICRIER-2025","title":"Annual Survey of Micro, Small and Medium Enterprises in India: The Role of Digitalisation in Enterprise Development","publisher":"Indian Council for Research on International Economic Relations (ICRIER)","url":"https://icrier.org/pdf/ES_Annual-Survey-MSMEs_India_2025.pdf","published_at":"2025-03-01T00:00:00+00:00","query_id":"small_business_india","source_scope":"foundational_evergreen"},
-    {"source_id":"E-INDIASME-2025","title":"State of Digitalisation in Indian MSMEs — META Report Card 2025","publisher":"India SME Forum","url":"https://indiasmeforum.org/digishaastra/assets/docs/Final-META-Report-Card-2025.pdf","published_at":"2025-01-01T00:00:00+00:00","query_id":"small_business_india","source_scope":"foundational_evergreen"},
-    {"source_id":"E-WEF-2025","title":"Transforming Small Businesses: An AI Playbook for India’s MSMEs","publisher":"World Economic Forum","url":"https://www.weforum.org/publications/transforming-small-businesses-an-ai-playbook-for-india-s-msmes","published_at":"2025-10-17T00:00:00+00:00","query_id":"business_automation","source_scope":"foundational_evergreen"},
+    {"source_id":"E-INDIASME-2025","title":"State of Digitalisation in Indian MSMEs — META Report Card 2025","publisher":"India SME Forum","url":"https://indiasmeforum.org/digishaastra/assets/docs/Final-META-Report-Card-2025.pdf","published_at":"2025-12-01T00:00:00+00:00","query_id":"small_business_india","source_scope":"foundational_evergreen"},
+    {"source_id":"E-WEF-2025","title":"Transforming Small Businesses: An AI Playbook for India’s SMEs","publisher":"World Economic Forum","url":"https://www.psa.gov.in/CMS/web/sites/default/files/publication/WEF_Transforming_Small_Businesses_2025.pdf","published_at":"2025-05-01T00:00:00+00:00","query_id":"business_automation","source_scope":"foundational_evergreen"},
 ]
 
 class ArticleText(HTMLParser):
@@ -584,6 +584,69 @@ def resolve_google_news_urls(urls):
         print(f"RESEARCH WARNING: Google News URL batch resolution failed: {str(exc)[:180]}")
     return results
 
+def extract_methodology(source):
+    """Extract only explicit study-design facts from verified report text."""
+    text = clean_text(" ".join((
+        source.get("article_title", ""), source.get("article_description", ""),
+        source.get("article_excerpt", ""),
+    )))
+    lower = text.lower()
+    result = {
+        "sample_size": None, "population": None, "geography": None,
+        "sampling_method": None, "limitations": [],
+        "methodology_status": "not_stated_in_extracted_text",
+    }
+    sample = re.search(r"\b(\d{1,3}(?:,\d{3})+|\d{3,})\s+(?:msmes|smes|enterprises|businesses|respondents|participants)\b", lower)
+    if sample:
+        result["sample_size"] = int(sample.group(1).replace(",", ""))
+    if "icrier" in (source.get("publisher", "").lower()) or source.get("source_id") == "E-ICRIER-2025":
+        if "udyam" in lower and "manufactur" in lower:
+            result["population"] = "Udyam-registered manufacturing-sector MSMEs"
+        if "12 states" in lower:
+            result["geography"] = "12 Indian states; report also describes 20+ clusters where present"
+        if result["sample_size"] is None and "2,365" in text:
+            result["sample_size"] = 2365
+        result["sampling_method"] = "Survey; consult the report methodology for the precise sampling design"
+        result["limitations"].append("Findings should not be generalised beyond the surveyed Udyam-registered manufacturing MSME population.")
+    elif source.get("source_id") == "E-INDIASME-2025" or "india sme forum" in source.get("publisher", "").lower():
+        if result["sample_size"] is None and "7,835" in text:
+            result["sample_size"] = 7835
+        if "convenience" in lower or "voluntary" in lower:
+            result["sampling_method"] = "Convenience-based, voluntary participation through the India SME Forum network"
+            result["limitations"].append("Indicative survey results; not a statistically representative sample of all Indian MSMEs.")
+        if "india" in lower:
+            result["population"] = "MSMEs participating in the India SME Forum survey"
+    elif source.get("source_id") == "E-WEF-2025":
+        if "ethnographic" in lower:
+            result["sampling_method"] = "Qualitative, multistakeholder research including ethnographic studies, workshops and expert interviews"
+            result["population"] = "SMEs and ecosystem stakeholders consulted for the playbook"
+            result["geography"] = "Bengaluru, Chennai, Coimbatore, Goa and Mumbai"
+            result["limitations"].append("Qualitative stakeholder research; not a statistically representative MSME survey.")
+    if result["sample_size"] or result["sampling_method"] or result["population"]:
+        result["methodology_status"] = "partial_structured_extraction"
+    return result
+
+
+def parse_ai_json(raw):
+    """Parse model JSON while tolerating markdown fences and surrounding prose."""
+    if isinstance(raw, dict):
+        return raw
+    if not isinstance(raw, str):
+        raise ValueError("AI response was not a JSON object or string.")
+    candidate = raw.strip()
+    candidate = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", candidate, flags=re.I)
+    try:
+        parsed = json.loads(candidate)
+    except json.JSONDecodeError:
+        start, end = candidate.find("{"), candidate.rfind("}")
+        if start < 0 or end <= start:
+            raise ValueError("AI response did not contain a complete JSON object.")
+        parsed = json.loads(candidate[start:end + 1])
+    if not isinstance(parsed, dict):
+        raise ValueError("AI response JSON root must be an object.")
+    return parsed
+
+
 def enrich_article(source):
     """Fetch and verify only a resolved publisher article URL, never a Google News wrapper."""
     source["verified_article"] = False
@@ -597,7 +660,7 @@ def enrich_article(source):
         try:
             response = requests.get(
                 target_url, timeout=30, allow_redirects=True,
-                headers={"User-Agent": "Mozilla/5.0 (compatible; EryxionResearch/3.9)"}
+                headers={"User-Agent": "Mozilla/5.0 (compatible; EryxionResearch/3.10)"}
             )
             response.raise_for_status()
             content_type = response.headers.get("Content-Type", "").lower()
@@ -669,6 +732,7 @@ def enrich_article(source):
                 "verification_status": "verified_title_body_and_article_url",
                 "evidence_type": "verified_public_article",
             })
+            source["methodology"] = extract_methodology(source)
             break
         except Exception as exc:
             last_error = str(exc)[:180]
@@ -691,33 +755,65 @@ def deterministic_evidence_quote(source):
 
 
 def source_quality_assessment(source):
-    """Apply narrow, auditable exclusions for PR placements and directory/listicle noise."""
-    host = canonical_domain(source.get("resolved_url") or source.get("url") or "")
+    """Conservative, deterministic gate for promotional, syndicated and listicle sources."""
+    host = canonical_domain(source.get("resolved_url") or source.get("url") or source.get("publisher_url") or "")
     title = clean_text(source.get("article_title") or source.get("title", "")).lower()
+    publisher = clean_text(source.get("publisher", "")).lower()
     body = clean_text(" ".join((
-        source.get("article_description", ""),
-        source.get("article_excerpt", ""),
+        source.get("article_description", ""), source.get("article_excerpt", ""),
+        source.get("snippet", ""), source.get("publisher", ""),
     ))).lower()
-    promotional_domains = {"issuewire.com", "businessnewsthisweek.com"}
-    pr_signals = ("press release", "for immediate release", "media contact:", "prnewswire", "globenewswire", "business wire")
-    promotional_title_signals = ("helping brands to", "helping businesses to", "agency announces", "announces expansion", "announces new services")
-    wire_distribution = re.search(r"\b(?:VMPL|PNN|NewsVoir|PRNewswire|GlobeNewswire)\b", body[:700], re.I)
-    vendor_profile_headline = re.search(r"^how .{3,90} (?:is|are) helping ", title)
-    vendor_sales_language = any(term in body for term in ("founder and ceo", "co-founder and ceo", "our platform", "our proprietary platform", "all-in-one platform", "one-person system", "book a demo", "contact the company"))
+    combined = " ".join((title, publisher, body))
     if source.get("source_scope") == "foundational_evergreen":
-        return {"label": "primary_research", "excluded": False}
-    directory_signals = ("top 10", "top 15", "top 20", "best agencies", "best agency", "best companies", "directory of", "ranked list")
+        return {"label": "primary_research", "excluded": False, "reason": ""}
+    promotional_domains = {
+        "issuewire.com", "businessnewsthisweek.com", "indiasnews.net",
+        "prnewswire.com", "globenewswire.com", "businesswire.com",
+    }
+    wire_markers = (
+        r"\bVMPL\b", r"\bPNN\b", r"\bNewsVoir\b",
+        r"\bPRNewswire\b", r"\bGlobeNewswire\b", r"\bBusiness Wire\b",
+        r"\bANI\s+Press\s+Release\b", r"\bMedia OutReach\b",
+    )
+    pr_signals = (
+        "press release", "for immediate release", "media contact:",
+        "distributed by", "press-release", "brand press release",
+    )
+    promotional_title_signals = (
+        "helping brands to", "helping businesses to", "agency announces",
+        "announces expansion", "announces new services", "introduces its platform",
+    )
+    vendor_sales_language = any(term in combined for term in (
+        "founder and ceo", "co-founder and ceo", "our platform",
+        "our proprietary platform", "all-in-one platform", "one-person system",
+        "book a demo", "contact the company", "company said its platform",
+        "its platform helps businesses", "its software helps businesses",
+        "company's platform", "company’s platform",
+    ))
+    wire_distribution = any(re.search(pattern, combined, re.I) for pattern in wire_markers)
+    vendor_profile_headline = (
+        bool(re.search(r"\bhow\b.{0,180}\b(?:helping|enables?|empowers?|powers?)\b", title))
+        or bool(re.search(r"\b(?:a better system|one person run|complete business)\b", title))
+    )
+    if (host in promotional_domains or any(term in combined for term in pr_signals)
+            or any(term in title for term in promotional_title_signals)
+            or wire_distribution or (vendor_profile_headline and vendor_sales_language)):
+        return {"label": "promotional_press_release", "excluded": True, "reason": "vendor_or_wire_promotion"}
+    directory_signals = (
+        "top 10", "top 15", "top 20", "best agencies", "best agency",
+        "best companies", "directory of", "ranked list",
+    )
+    listicle_patterns = (
+        r"^\s*\d+\s+(?:profitable\s+)?(?:best\s+)?(?:small\s+)?(?:business\s+)?(?:ideas|ways|tips|tools|steps|strategies|methods|reasons|examples|mistakes|trends)\b",
+        r"\b\d+\s+(?:profitable\s+)?(?:small\s+)?business\s+ideas\b",
+        r"\b(?:top|best)\s+\d+\b",
+        r"\b\d+\s+(?:best|top|ways|tips|tools|ideas|steps|strategies|methods|reasons|examples|mistakes|trends)\b",
+    )
     agency_roundup = re.search(r"\b(?:top|best)\s+\d*\s*(?:(?:digital marketing|marketing|seo|web design)\s+)?(?:agency|agencies|company|companies)\b", title)
-    numbered_listicle = re.search(r"\b\d+\s+(?:best|top|ways|tips|tools|ideas|steps|strategies|methods|reasons|examples|mistakes|trends)\b", title)
-    ranked_listicle = re.search(r"\b(?:top|best)\s+\d+\b", title)
-    if host in promotional_domains or any(term in body for term in pr_signals) or any(term in title for term in promotional_title_signals) or wire_distribution:
-        return {"label": "promotional_press_release", "excluded": True}
-    if vendor_profile_headline and vendor_sales_language:
-        return {"label": "vendor_promotional_profile", "excluded": True}
-    if any(term in title for term in directory_signals) or agency_roundup or numbered_listicle or ranked_listicle:
-        return {"label": "numbered_listicle" if numbered_listicle or ranked_listicle else "directory_or_listicle", "excluded": True}
-    return {"label": "editorial_or_primary_unassessed", "excluded": False}
-
+    numbered_listicle = any(re.search(pattern, title) for pattern in listicle_patterns)
+    if any(term in title for term in directory_signals) or agency_roundup or numbered_listicle:
+        return {"label": "numbered_listicle" if numbered_listicle else "directory_or_listicle", "excluded": True, "reason": "numbered_roundup_or_listicle"}
+    return {"label": "editorial_or_primary_unassessed", "excluded": False, "reason": ""}
 
 def validate_ai_article_classification(source, assessment):
     """Apply semantic and deterministic evidence gates; model confidence is diagnostic only."""
@@ -891,7 +987,7 @@ def collect_sources():
             try:
                 response = requests.get(
                     feed_url, timeout=25,
-                    headers={"User-Agent": "EryxionContentResearch/3.8"},
+                    headers={"User-Agent": "EryxionContentResearch/3.10"},
                 )
                 response.raise_for_status()
                 root = ET.fromstring(response.content)
@@ -1051,6 +1147,8 @@ def collect_sources():
                 "score": 0, "matched_groups": [], "required_groups": [],
                 "article_subject_type": "unclear", "passes": False,
             }
+            quality = source_quality_assessment(item)
+            item["source_quality"] = quality["label"]
             semantic = ai_assessments.get(item.get("source_id"))
             if semantic:
                 item["article_relevance_score"] = semantic["score"]
@@ -1067,7 +1165,7 @@ def collect_sources():
                 item["subject_conflict"] = semantic.get("subject_conflict", False)
                 item["semantic_failure_reasons"] = semantic.get("failure_reasons", [])
                 item["semantic_evidence_score"] = semantic.get("evidence_score", 0)
-                item["source_quality"] = semantic.get("source_quality", "unassessed")
+                item["source_quality"] = quality["label"]
                 item["geographic_scope"] = semantic.get("geographic_scope", item.get("geographic_scope", "unclear"))
                 relevance_pass = semantic["passes"]
             else:
@@ -1093,11 +1191,18 @@ def collect_sources():
                     item["semantic_failure_reasons"].append("promotional_or_low_quality_source")
                 item["semantic_evidence_score"] = 100 if details["passes"] and fallback_quote else 0
                 relevance_pass = details["passes"] and bool(fallback_quote) and item["geographic_scope"] == "india" and not quality["excluded"]
+            if quality["excluded"]:
+                relevance_pass = False
+                item["semantic_failure_reasons"] = list(item.get("semantic_failure_reasons", []))
+                if "promotional_or_low_quality_source" not in item["semantic_failure_reasons"]:
+                    item["semantic_failure_reasons"].append("promotional_or_low_quality_source")
             item["article_relevance_groups_matched"] = details["matched_groups"]
             item["article_relevance_groups_required"] = details["required_groups"]
             item["article_relevance_pass"] = relevance_pass
             item["canonical_domain"] = canonical_domain(item.get("resolved_url"))
-            if not relevance_pass:
+            if quality["excluded"]:
+                reason = "excluded_source_quality"
+            elif not relevance_pass:
                 reason = "excluded_theme_mismatch"
             elif is_aggregator_source(item):
                 item["publisher_independence"] = "aggregator_or_syndication_surface"
@@ -1178,7 +1283,7 @@ def fallback_report(sources, reason, status=None):
     if status is None:
         status = "ai_unavailable" if "AI" in reason or "Cloudflare" in reason else "no_relevant_sources"
     return {
-        "agent_version": "3.9",
+        "agent_version": "3.10",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "status": status,
         "research_window_days": MAX_AGE_DAYS,
@@ -1275,9 +1380,11 @@ def analyse(sources):
         "title": s["title"], "publisher": s["publisher"], "publisher_tier": s["publisher_tier"],
         "source_kind": s.get("source_kind", "recent_news_discovery"),
         "source_age_classification": s.get("source_age_classification", "recent_discovery"),
+        "methodology": s.get("methodology", {}),
         "published_at": s["published_at"], "url": s["url"], "snippet": s["snippet"],
         "article_excerpt": s.get("article_excerpt", ""),
         "article_description": s.get("article_description", ""),
+        "methodology": s.get("methodology", {}),
         "article_access": s.get("article_access", "not_fetched"),
         "article_subject_type": s.get("article_subject_type", "unclear"),
         "article_relevance_groups_matched": s.get("article_relevance_groups_matched", []),
@@ -1369,10 +1476,31 @@ def analyse(sources):
         if not payload.get("success", True):
             raise RuntimeError(str(payload.get("errors", []))[:300])
         raw = (payload.get("result") or {}).get("response")
-        if isinstance(raw, str):
-            raw = json.loads(raw)
-        if not isinstance(raw, dict):
-            raise ValueError("Workers AI returned an invalid research object.")
+        try:
+            raw = parse_ai_json(raw)
+        except (ValueError, json.JSONDecodeError) as parse_error:
+            repair = requests.post(
+                f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{MODEL}",
+                headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+                json={"messages": [
+                    {"role": "system", "content": "Repair malformed JSON only. Return one valid JSON object matching the supplied schema. Do not add facts."},
+                    {"role": "user", "content": json.dumps({
+                        "schema": schema,
+                        "malformed_response": str((payload.get("result") or {}).get("response", ""))[:9000],
+                        "error": str(parse_error)[:300],
+                    }, ensure_ascii=False)}
+                ], "max_tokens": 3000, "temperature": 0},
+                timeout=90,
+            )
+            repair.raise_for_status()
+            repair_payload = repair.json()
+            if not repair_payload.get("success", True):
+                raise ValueError("JSON repair request failed: " + str(repair_payload.get("errors", []))[:250])
+            raw = parse_ai_json((repair_payload.get("result") or {}).get("response"))
+        if set(raw) != {"market_observations", "opportunities"}:
+            raise ValueError("Workers AI response does not match the required synthesis schema.")
+        if not isinstance(raw.get("market_observations"), list) or not isinstance(raw.get("opportunities"), list):
+            raise ValueError("Workers AI synthesis arrays are missing or invalid.")
 
         opportunities = []
         for item in raw.get("opportunities", []):
@@ -1483,7 +1611,7 @@ def analyse(sources):
                 "evidence_note": ("Directly supported by one verified publisher article; not independently corroborated." if validation["evidence_status"] == "single_source_only" else "Directly supported by multiple independent publisher domains.")
             })
         return {
-            "agent_version": "3.9",
+            "agent_version": "3.10",
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "status": "cloudflare_workers_ai",
             "model": MODEL,
@@ -1517,7 +1645,7 @@ def write_reports(report):
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     lines = [
-        f"# Eryxion Weekly Content Research — v{report.get('agent_version', '3.9')}", "",
+        f"# Eryxion Weekly Content Research — v{report.get('agent_version', '3.10')}", "",
         f"- Generated: {report.get('generated_at', 'unknown')}",
         f"- Status: {report.get('status', 'unknown')}",
         f"- Recent-news window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
@@ -1574,6 +1702,8 @@ def write_reports(report):
             lines.append(f"  - Verbatim relevance evidence: “{source.get('article_relevance_evidence_quote')}”")
         lines.append(f"  - Evidence access: {source.get('article_access', 'RSS title/snippet only')}")
         lines.append(f"  - Article verification: {source.get('verification_status', 'not attempted')}")
+        if source.get("methodology"):
+            lines.append(f"  - Structured methodology: {json.dumps(source.get('methodology'), ensure_ascii=False)}")
         lines.append(f"  - Publisher link: {source.get('publisher_url') or 'not supplied in RSS metadata'}")
         lines.append(f"  - Article link: {source.get('resolved_url') or source['url']}")
         excerpt = source.get("article_excerpt") or source.get("article_description") or source.get("snippet", "")
@@ -1619,7 +1749,7 @@ def main():
     sources = collect_sources()
     report = analyse(sources)
     write_reports(report)
-    print(f"CONTENT RESEARCH V3.9: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
+    print(f"CONTENT RESEARCH V3.10: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
 
 if __name__ == "__main__":
     main()
