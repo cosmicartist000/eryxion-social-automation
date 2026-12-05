@@ -31,6 +31,7 @@ MIN_ARTICLE_RELEVANCE = 60
 TLD_EXTRACT = tldextract.TLDExtract(suffix_list_urls=())
 COLLECTION_DIAGNOSTICS = {"candidate_count": 0, "filter_counts": {}, "rejected_sources": [], "feed_errors": []}
 MIN_OBSERVATION_DOMAINS = 2
+MIN_SINGLE_SOURCE_TIER = {"official", "research", "established_media"}
 
 SEARCHES = [
     {
@@ -40,6 +41,8 @@ SEARCHES = [
             '"India MSME" ("digital adoption" OR "online presence" OR "customer acquisition")',
             'India ("small business" OR MSME) (website OR "digital tools" OR "online sales")',
             '"Indian entrepreneurs" small business customer acquisition digital marketing',
+            '"ICRIER" "Annual Survey" MSME digitalisation India 2025',
+            '"India SME Forum" "META Report Card" 2025 digitalisation',
         ],
         "include": ["small business", "small businesses", "msme", "sme", "small enterprise", "entrepreneur", "digital adoption", "digital transformation", "customer acquisition", "online presence", "market access"],
         "exclude": ["credit card", "banking", "loan", "furniture market", "real estate market", "stock market", "crypto", "black friday", "consumer electronics"],
@@ -70,6 +73,7 @@ SEARCHES = [
             'India MSME ("workflow automation" OR automation) (AI OR operations OR productivity)',
             'India "small business" (automate OR automation) (invoices OR support OR inventory)',
             'Indian SMEs "business process automation" case study',
+            '"Transforming Small Businesses" "AI Playbook" India MSME',
         ],
         "include": ["workflow", "automation", "small business", "small businesses", "sme", "msme", "business process", "operations", "artificial intelligence", "generative ai", "agentic ai", "productivity"],
         "exclude": ["enterprise cybersecurity", "military", "weapons", "consumer gadget", "stock market", "crypto", "job opening"],
@@ -98,10 +102,10 @@ SEARCHES = [
 
 # These are transparent heuristics, not a definitive ranking of publishers.
 PUBLISHER_TIERS = {
-    "official": ["gov.in", "gov.uk", "europa.eu", "msme.gov.in", "meity.gov.in"],
-    "research": [".edu", ".ac.in", "arxiv.org", "nber.org", "oecd.org", "worldbank.org", "imf.org"],
+    "official": ["gov.in", "gov.uk", "europa.eu", "msme.gov.in", "meity.gov.in", "psa.gov.in", "pib.gov.in", "mospi.gov.in"],
+    "research": [".edu", ".ac.in", "arxiv.org", "nber.org", "oecd.org", "worldbank.org", "imf.org", "icrier.org", "ris.org.in"],
     "established_media": ["reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "thehindu.com", "indianexpress.com", "economictimes.indiatimes.com", "livemint.com", "business-standard.com", "yourstory.com", "inc42.com", "techcrunch.com"],
-    "industry_primary": ["about.fb.com", "facebook.com/business", "business.instagram.com", "google.com", "thinkwithgoogle.com", "salesforce.com", "microsoft.com", "aws.amazon.com", "openai.com"],
+    "industry_primary": ["about.fb.com", "facebook.com/business", "business.instagram.com", "google.com", "thinkwithgoogle.com", "salesforce.com", "microsoft.com", "aws.amazon.com", "openai.com", "indiasmeforum.org"],
 }
 
 class ArticleText(HTMLParser):
@@ -305,13 +309,16 @@ def validate_market_observation(observation, candidate_sources):
         return {"passes": False, "supported_sources": [], "failure_reason": "mixed_research_themes", "claim_geographic_scope": claim_scope}
     supported = [source for source in candidates if claim_supports_source(observation, source)]
     domains = {canonical_domain(source.get("resolved_url")) for source in supported}
-    if len(supported) < 2:
-        reason = "insufficient_claim_level_support"
-    elif len(domains) < 2:
-        reason = "insufficient_independent_publisher_domains"
+    if not supported:
+        reason = "no_direct_claim_level_support"
+        evidence_status = "unsupported"
+    elif len(domains) == 1:
+        reason = ""
+        evidence_status = "single_source_only"
     else:
         reason = ""
-    return {"passes": not reason, "supported_sources": supported, "failure_reason": reason, "claim_geographic_scope": claim_scope}
+        evidence_status = "independently_corroborated"
+    return {"passes": not reason, "supported_sources": supported, "failure_reason": reason, "claim_geographic_scope": claim_scope, "evidence_status": evidence_status, "independent_domain_count": len(domains)}
 
 
 def classify_business_type(source):
@@ -1113,7 +1120,7 @@ def fallback_report(sources, reason, status=None):
     if status is None:
         status = "ai_unavailable" if "AI" in reason or "Cloudflare" in reason else "no_relevant_sources"
     return {
-        "agent_version": "3.7",
+        "agent_version": "3.8",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "status": status,
         "research_window_days": MAX_AGE_DAYS,
@@ -1378,16 +1385,20 @@ def analyse(sources):
                     "supported_source_ids": [source["source_id"] for source in validation["supported_sources"]],
                     "rejection_reason": validation["failure_reason"],
                     "claim_geographic_scope": validation["claim_geographic_scope"],
+                    "evidence_status": validation.get("evidence_status", "unsupported"),
+                    "independent_domain_count": validation.get("independent_domain_count", 0),
                 })
                 continue
             supported = validation["supported_sources"]
             observations.append({
                 "observation": observation,
                 "source_ids": [source["source_id"] for source in supported],
-                "evidence_scope": "claim_level_corroborated_published_discussion"
+                "evidence_scope": validation["evidence_status"],
+                "independent_domain_count": validation["independent_domain_count"],
+                "evidence_note": ("Directly supported by one verified publisher article; not independently corroborated." if validation["evidence_status"] == "single_source_only" else "Directly supported by multiple independent publisher domains.")
             })
         return {
-            "agent_version": "3.7",
+            "agent_version": "3.8",
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "status": "cloudflare_workers_ai",
             "model": MODEL,
@@ -1421,7 +1432,7 @@ def write_reports(report):
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     lines = [
-        f"# Eryxion Weekly Content Research — v{report.get('agent_version', '3.7')}", "",
+        f"# Eryxion Weekly Content Research — v{report.get('agent_version', '3.8')}", "",
         f"- Generated: {report.get('generated_at', 'unknown')}",
         f"- Status: {report.get('status', 'unknown')}",
         f"- Research window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
@@ -1518,7 +1529,7 @@ def main():
     sources = collect_sources()
     report = analyse(sources)
     write_reports(report)
-    print(f"CONTENT RESEARCH V3.7: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
+    print(f"CONTENT RESEARCH V3.8: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
 
 if __name__ == "__main__":
     main()
