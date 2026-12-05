@@ -692,7 +692,7 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         result = research.extract_methodology(source)
         self.assertEqual(result["sample_size"], 2365)
         self.assertEqual(result["population"], "Udyam-registered manufacturing-sector MSMEs")
-        self.assertEqual(result["geography"], "12 Indian states; report also describes 20+ clusters where present")
+        self.assertEqual(result["geography"], "12 Indian states; 20+ clusters")
 
     def test_wef_methodology_is_qualitative_not_a_statistical_survey(self):
         source = {
@@ -711,6 +711,84 @@ class ResearchQualityRegressionTests(unittest.TestCase):
     def test_parse_ai_json_rejects_truncated_json(self):
         with self.assertRaises((ValueError, json.JSONDecodeError)):
             research.parse_ai_json('{"market_observations": [], "opportunities": [')
+
+
+class ResearchAgentV311Tests(unittest.TestCase):
+    def test_icrier_methodology_extracts_purposive_sampling_and_geography(self):
+        source = {
+            "publisher": "ICRIER",
+            "article_excerpt": "A survey of 2,365 Udyam-registered manufacturing-sector MSMEs was conducted in 2024. A purposive sampling technique was used to compare integrated and non-integrated businesses. The survey covered 12 states and 20+ clusters.",
+        }
+        result = research.extract_methodology(source)
+        self.assertEqual(result["sample_size"], 2365)
+        self.assertIn("Purposive sampling", result["sampling_method"])
+        self.assertEqual(result["geography"], "12 Indian states; 20+ clusters")
+        self.assertTrue(any("not a probability sample" in item for item in result["limitations"]))
+
+    def test_pdf_methodology_extractor_reads_pages_beyond_the_cover(self):
+        page1, page2, page3 = Mock(), Mock(), Mock()
+        page1.extract_text.return_value = "Cover and executive summary."
+        page2.extract_text.return_value = "Methodology and Survey Framework"
+        page3.extract_text.return_value = "The study used voluntary participation and convenience sampling."
+        reader = Mock()
+        reader.pages = [page1, page2, page3]
+        extracted = research.extract_pdf_methodology_text(reader)
+        self.assertIn("Methodology and Survey Framework", extracted)
+        self.assertIn("voluntary participation", extracted)
+
+    def test_wef_foundational_report_uses_evergreen_theme_gate_and_verbatim_quote(self):
+        source = {
+            "source_scope": "foundational_evergreen",
+            "query_id": "business_automation",
+            "title": "Transforming Small Businesses: An AI Playbook for India's SMEs",
+            "article_title": "Transforming Small Businesses: An AI Playbook for India's SMEs",
+            "article_excerpt": "This AI playbook explains how SMEs in India can apply artificial intelligence to improve business operations and productivity.",
+        }
+        details = research.evergreen_relevance_details(source)
+        quote = research.evergreen_evidence_quote(source)
+        self.assertTrue(details["passes"])
+        self.assertEqual(details["article_subject_type"], "msme_or_small_business")
+        self.assertEqual(quote, source["article_excerpt"])
+        self.assertIn(quote, source["article_excerpt"])
+
+    def test_wef_document_date_matches_august_2025_cover(self):
+        by_id = {item["source_id"]: item for item in research.EVERGREEN_PRIMARY_SOURCES}
+        self.assertEqual(by_id["E-WEF-2025"]["published_at"], "2025-08-01T00:00:00+00:00")
+
+    @patch.object(research.time, "sleep")
+    @patch.object(research.requests, "get")
+    def test_rss_request_retries_http_429(self, mock_get, _mock_sleep):
+        throttled = Mock()
+        throttled.status_code = 429
+        throttled.headers = {"Retry-After": "1"}
+        success = Mock()
+        success.status_code = 200
+        success.raise_for_status.return_value = None
+        mock_get.side_effect = [throttled, success]
+        self.assertIs(research.request_rss_with_retry("https://example.com/feed"), success)
+        self.assertEqual(mock_get.call_count, 2)
+
+    def test_bing_rss_is_used_after_google_rss_rate_limit(self):
+        empty = Mock()
+        empty.content = b"<rss><channel></channel></rss>"
+        empty.raise_for_status.return_value = None
+        search = {
+            "id": "small_business_india", "theme": "Small-business digital adoption",
+            "queries": ["India MSME digital adoption"],
+            "include": ["msme"], "exclude": [],
+            "relevance_groups": {"sme_context": ["msme"]},
+        }
+        with patch.object(research, "SEARCHES", [search]), \\
+             patch.object(research, "EVERGREEN_PRIMARY_SOURCES", []), \\
+             patch.object(research, "request_rss_with_retry", side_effect=[research.requests.RequestException("429"), empty]):
+            research.collect_sources()
+        diagnostic = research.COLLECTION_DIAGNOSTICS["query_diagnostics"][0]
+        self.assertEqual(diagnostic["feed_provider"], "bing_news_rss_fallback")
+        self.assertTrue(diagnostic["fallback_used"])
+
+    def test_broad_generic_topic_fails_opportunity_specificity_gate(self):
+        self.assertLess(len(research.topic_terms("Digitalisation for Indian MSMEs")), 3)
+        self.assertGreaterEqual(len(research.topic_terms("Reducing missed appointments with automated clinic reminders")), 3)
 
 if __name__ == "__main__":
     unittest.main()
