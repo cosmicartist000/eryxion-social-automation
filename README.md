@@ -107,16 +107,19 @@ The analyst reviews available metrics, campaign metadata and the content queue. 
 
 This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
 
-## 10. AI content research agent (v3.9)
+## 10. AI content research agent (v3.10)
 
 The content intelligence workflow discovers and verifies public research relevant to Eryxion's Indian small-business audience.
 
-Version 3.9 separates two evidence streams:
+Version 3.10 separates two evidence streams:
 - **Recent news:** Google News RSS results from a rolling 45-day window. RSS is discovery only; publisher article text must be retrieved and verified.
 - **Foundational evergreen research:** a maintained source registry independent of the 45-day window. It seeds ICRIER's 2025 MSME digitalisation survey, India SME Forum's 2025 META Report Card and the World Economic Forum's 2025 AI Playbook for India's MSMEs. These are not labelled as recent news and must pass article-body, geography and theme checks.
 - PDF reports are extracted with pypdf. A registry URL is not evidence unless document text is retrieved and verified. Scanned/image-only PDFs remain unverified.
 - Survey claims preserve the study population, geography, sample design and stated limitations. Convenience/voluntary samples are indicative, not statistically representative.
-- Vendor announcements, founder-led product profiles, paid placements and wire-distributed company stories are not independent market evidence. Product claims cannot be generalised into market demand or effectiveness.
+- Vendor announcements, founder-led product profiles, paid placements and wire-distributed company stories are rejected by a deterministic source-quality gate before retention, even when the semantic model marks them relevant. Wire markers are checked across the full extracted text, not only its first 700 characters.
+- Numbered listicles include profitable-business-ideas headlines and other numbered roundup formats; these are rejected before synthesis.
+- Verified evergreen reports carry structured methodology fields (sample size, population, geography, sampling method and limitations) where the document text explicitly supports extraction. The India SME Forum's voluntary convenience sample is labelled indicative, not representative.
+- AI synthesis JSON is parsed defensively and gets one constrained repair attempt. If it remains malformed, the report records a synthesis error rather than silently presenting an empty result as a successful run.
 - Source quality, article relevance, geography, verbatim quote validation and claim-level support are separate gates. Model confidence is diagnostic only.
 - Single-source findings are labelled single_source_only; independent corroboration requires multiple independent publisher domains.
 - Listicles are excluded from primary evidence. Practical AI/workflow automation requires SME context, a concrete process and an explicit automation mechanism.
