@@ -849,7 +849,7 @@ def collect_sources():
             try:
                 response = requests.get(
                     feed_url, timeout=25,
-                    headers={"User-Agent": "EryxionContentResearch/3.7"},
+                    headers={"User-Agent": "EryxionContentResearch/3.8"},
                 )
                 response.raise_for_status()
                 root = ET.fromstring(response.content)
