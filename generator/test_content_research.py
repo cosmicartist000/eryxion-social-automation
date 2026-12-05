@@ -330,7 +330,9 @@ class ResearchQualityRegressionTests(unittest.TestCase):
         self.assertEqual(len(result), 0)  # Article is unverified, not silently lost at discovery.
         self.assertEqual(research.COLLECTION_DIAGNOSTICS["feed_items_returned"], 1)
         self.assertEqual(research.COLLECTION_DIAGNOSTICS["candidate_count"], 1)
-        self.assertEqual(research.COLLECTION_DIAGNOSTICS["selected_count"], 1)
+        self.assertEqual(research.COLLECTION_DIAGNOSTICS["recent_selected_count"], 1)
+        self.assertEqual(research.COLLECTION_DIAGNOSTICS["evergreen_selected_count"], 3)
+        self.assertEqual(research.COLLECTION_DIAGNOSTICS["selected_count"], 4)
         self.assertEqual(research.COLLECTION_DIAGNOSTICS["filter_counts"]["excluded_unverified_article"], 1)
 
 
