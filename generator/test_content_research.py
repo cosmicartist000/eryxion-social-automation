@@ -836,7 +836,7 @@ class ResearchAgentV311Tests(unittest.TestCase):
                 "article_title": source["title"],
                 "article_excerpt": (
                     "VMPL Ahmedabad: Founder and CEO said its platform helps Indian MSMEs automate sales and operations."
-                    if "Vendor" in source["url"] else
+                    if "vendor" in source["url"].lower() else
                     "Indian MSMEs are adopting digital tools and online services. This list describes many possible ideas."
                 ),
                 "article_access": "verified_article_text",
