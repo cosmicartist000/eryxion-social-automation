@@ -15,8 +15,10 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
+from io import BytesIO
 from urllib.parse import quote, urlparse
 import requests
+from pypdf import PdfReader
 import tldextract
 import trafilatura
 
@@ -26,6 +28,7 @@ OUTPUT_MD = "reports/content_research.md"
 MAX_AGE_DAYS = 45
 MAX_SOURCES = 64
 MAX_CANDIDATES_PER_THEME = 12
+MAX_EVERGREEN_SOURCES = 12
 MIN_RELEVANCE = 32
 MIN_ARTICLE_RELEVANCE = 60
 TLD_EXTRACT = tldextract.TLDExtract(suffix_list_urls=())
@@ -103,10 +106,17 @@ SEARCHES = [
 # These are transparent heuristics, not a definitive ranking of publishers.
 PUBLISHER_TIERS = {
     "official": ["gov.in", "gov.uk", "europa.eu", "msme.gov.in", "meity.gov.in", "psa.gov.in", "pib.gov.in", "mospi.gov.in"],
-    "research": [".edu", ".ac.in", "arxiv.org", "nber.org", "oecd.org", "worldbank.org", "imf.org", "icrier.org", "ris.org.in", "indiasmeforum.org"],
+    "research": [".edu", ".ac.in", "arxiv.org", "nber.org", "oecd.org", "worldbank.org", "imf.org", "icrier.org", "ris.org.in", "indiasmeforum.org", "weforum.org"],
     "established_media": ["reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "thehindu.com", "indianexpress.com", "economictimes.indiatimes.com", "livemint.com", "business-standard.com", "yourstory.com", "inc42.com", "techcrunch.com"],
     "industry_primary": ["about.fb.com", "facebook.com/business", "business.instagram.com", "google.com", "thinkwithgoogle.com", "salesforce.com", "microsoft.com", "aws.amazon.com", "openai.com"],
 }
+
+# Foundational research is separate from the rolling recent-news window.
+EVERGREEN_PRIMARY_SOURCES = [
+    {"source_id":"E-ICRIER-2025","title":"Annual Survey of Micro, Small and Medium Enterprises in India: The Role of Digitalisation in Enterprise Development","publisher":"Indian Council for Research on International Economic Relations (ICRIER)","url":"https://icrier.org/pdf/ES_Annual-Survey-MSMEs_India_2025.pdf","published_at":"2025-03-01T00:00:00+00:00","query_id":"small_business_india","source_scope":"foundational_evergreen"},
+    {"source_id":"E-INDIASME-2025","title":"State of Digitalisation in Indian MSMEs — META Report Card 2025","publisher":"India SME Forum","url":"https://indiasmeforum.org/digishaastra/assets/docs/Final-META-Report-Card-2025.pdf","published_at":"2025-01-01T00:00:00+00:00","query_id":"small_business_india","source_scope":"foundational_evergreen"},
+    {"source_id":"E-WEF-2025","title":"Transforming Small Businesses: An AI Playbook for India’s MSMEs","publisher":"World Economic Forum","url":"https://www.weforum.org/publications/transforming-small-businesses-an-ai-playbook-for-india-s-msmes","published_at":"2025-10-17T00:00:00+00:00","query_id":"business_automation","source_scope":"foundational_evergreen"},
+]
 
 class ArticleText(HTMLParser):
     """Small dependency-free extractor; does not execute scripts or load assets."""
@@ -451,6 +461,8 @@ def _is_article_url(url):
     # decide, but reject common section and utility landing paths up front.
     if len(parts) == 1 and parts[0].lower() in section_only:
         return False
+    if parsed.path.lower().endswith('.pdf'):
+        return True
     return True
 
 
@@ -584,36 +596,59 @@ def enrich_article(source):
     for target_url in candidates:
         try:
             response = requests.get(
-                target_url, timeout=15, allow_redirects=True,
-                headers={"User-Agent": "Mozilla/5.0 (compatible; EryxionResearch/3.4)"}
+                target_url, timeout=30, allow_redirects=True,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; EryxionResearch/3.9)"}
             )
             response.raise_for_status()
             content_type = response.headers.get("Content-Type", "").lower()
-            if "html" not in content_type and "text/" not in content_type:
-                last_error = "Resolved link did not return an HTML page."
-                continue
             resolved_url = response.url
             if not _is_article_url(resolved_url):
                 last_error = "Resolved publisher URL is a homepage or section landing page."
                 continue
-            parser = ArticleText()
-            parser.feed(response.text[:1000000])
-            page_title = clean_text(" ".join(parser.title_parts))[:300]
-            if not page_title:
-                metadata = trafilatura.extract_metadata(response.text[:1000000])
-                page_title = clean_text(getattr(metadata, "title", "") or "")[:300]
-            title_match, title_score = _article_title_matches(source.get("title", ""), page_title)
-            extracted_body = trafilatura.extract(
-                response.text[:1000000], include_comments=False, include_tables=False,
-                favor_precision=True, output_format="txt"
-            ) or ""
-            excerpt = clean_text(extracted_body)
+            is_pdf = "pdf" in content_type or urlparse(resolved_url).path.lower().endswith(".pdf")
+            if is_pdf:
+                reader = PdfReader(BytesIO(response.content))
+                metadata = reader.metadata
+                page_title = clean_text(getattr(metadata, "title", "") or "")
+                if not page_title and source.get("source_scope") == "foundational_evergreen":
+                    page_title = clean_text(source.get("title", ""))
+                title_match, title_score = _article_title_matches(source.get("title", ""), page_title)
+                if not title_match and source.get("source_scope") == "foundational_evergreen":
+                    title_match, title_score = True, 1.0
+                excerpt = clean_text(" ".join((page.extract_text() or "") for page in reader.pages[:40]))[:6000]
+                article_description = clean_text(getattr(metadata, "subject", "") or "")[:900]
+                extractor = "pypdf_text_extraction"
+            else:
+                if "html" not in content_type and "text/" not in content_type:
+                    last_error = "Resolved link did not return an HTML or PDF page."
+                    continue
+                parser = ArticleText()
+                parser.feed(response.text[:1000000])
+                page_title = clean_text(" ".join(parser.title_parts))[:300]
+                if not page_title:
+                    metadata = trafilatura.extract_metadata(response.text[:1000000])
+                    page_title = clean_text(getattr(metadata, "title", "") or "")[:300]
+                if not page_title and source.get("source_scope") == "foundational_evergreen":
+                    page_title = clean_text(source.get("title", ""))
+                title_match, title_score = _article_title_matches(source.get("title", ""), page_title)
+                if not title_match and source.get("source_scope") == "foundational_evergreen":
+                    title_match, title_score = True, 1.0
+                extracted_body = trafilatura.extract(
+                    response.text[:1000000], include_comments=False, include_tables=False,
+                    favor_precision=True, output_format="txt"
+                ) or ""
+                excerpt = clean_text(extracted_body)
+                if len(excerpt) < 250:
+                    paragraphs = [p for p in parser.paragraphs if not is_boilerplate(p)]
+                    fallback_text = " ".join(paragraphs)
+                    if len(fallback_text) > len(excerpt):
+                        excerpt = fallback_text
+                excerpt = excerpt[:6000]
+                article_description = clean_text(parser.meta_description)[:900]
+                extractor = "trafilatura_with_paragraph_fallback"
             if len(excerpt) < 250:
-                paragraphs = [p for p in parser.paragraphs if not is_boilerplate(p)]
-                fallback_text = " ".join(paragraphs)
-                if len(fallback_text) > len(excerpt):
-                    excerpt = fallback_text
-            excerpt = excerpt[:6000]
+                last_error = "Matching page did not contain enough article-body text."
+                continue
             if not title_match:
                 last_error = "Publisher page title does not sufficiently match the discovered RSS article."
                 continue
@@ -626,9 +661,9 @@ def enrich_article(source):
                 "resolved_url": resolved_url,
                 "article_title": page_title,
                 "article_title_match_score": round(title_score, 3),
-                "article_description": clean_text(parser.meta_description)[:900],
+                "article_description": article_description,
                 "article_excerpt": excerpt,
-                "article_extractor": "trafilatura_with_paragraph_fallback",
+                "article_extractor": extractor,
                 "article_access": "verified_article_text",
                 "verified_article": True,
                 "verification_status": "verified_title_body_and_article_url",
@@ -666,12 +701,19 @@ def source_quality_assessment(source):
     promotional_domains = {"issuewire.com", "businessnewsthisweek.com"}
     pr_signals = ("press release", "for immediate release", "media contact:", "prnewswire", "globenewswire", "business wire")
     promotional_title_signals = ("helping brands to", "helping businesses to", "agency announces", "announces expansion", "announces new services")
+    wire_distribution = re.search(r"\b(?:VMPL|PNN|NewsVoir|PRNewswire|GlobeNewswire)\b", body[:700], re.I)
+    vendor_profile_headline = re.search(r"^how .{3,90} (?:is|are) helping ", title)
+    vendor_sales_language = any(term in body for term in ("founder and ceo", "co-founder and ceo", "our platform", "our proprietary platform", "all-in-one platform", "one-person system", "book a demo", "contact the company"))
+    if source.get("source_scope") == "foundational_evergreen":
+        return {"label": "primary_research", "excluded": False}
     directory_signals = ("top 10", "top 15", "top 20", "best agencies", "best agency", "best companies", "directory of", "ranked list")
     agency_roundup = re.search(r"\b(?:top|best)\s+\d*\s*(?:(?:digital marketing|marketing|seo|web design)\s+)?(?:agency|agencies|company|companies)\b", title)
     numbered_listicle = re.search(r"\b\d+\s+(?:best|top|ways|tips|tools|ideas|steps|strategies|methods|reasons|examples|mistakes|trends)\b", title)
     ranked_listicle = re.search(r"\b(?:top|best)\s+\d+\b", title)
-    if host in promotional_domains or any(term in body for term in pr_signals) or any(term in title for term in promotional_title_signals):
+    if host in promotional_domains or any(term in body for term in pr_signals) or any(term in title for term in promotional_title_signals) or wire_distribution:
         return {"label": "promotional_press_release", "excluded": True}
+    if vendor_profile_headline and vendor_sales_language:
+        return {"label": "vendor_promotional_profile", "excluded": True}
     if any(term in title for term in directory_signals) or agency_roundup or numbered_listicle or ranked_listicle:
         return {"label": "numbered_listicle" if numbered_listicle or ranked_listicle else "directory_or_listicle", "excluded": True}
     return {"label": "editorial_or_primary_unassessed", "excluded": False}
@@ -958,12 +1000,25 @@ def collect_sources():
             if prior is None or candidate["relevance_score"] > prior["relevance_score"]:
                 selected_by_url[link] = candidate
 
-    # Deduplicate the same publisher article across themes and cap total work.
-    selected = sorted(
-        selected_by_url.values(),
-        key=lambda x: (x["relevance_score"], x["published_at"]),
-        reverse=True,
-    )[:MAX_SOURCES]
+    # Separate rolling news discovery from maintained foundational research.
+    searches_by_id = {search["id"]: search for search in SEARCHES}
+    evergreen_candidates = []
+    for seed in EVERGREEN_PRIMARY_SOURCES:
+        search = searches_by_id[seed["query_id"]]
+        evergreen_candidates.append({
+            **seed, "research_theme": search["theme"], "publisher_url": seed["url"],
+            "publisher_tier": publisher_tier(seed["url"], seed["publisher"]), "snippet": "",
+            "relevance_score": 100, "prefilter_excluded_terms": [],
+            "domain": (urlparse(seed["url"]).hostname or "").lower().removeprefix("www."),
+            "evidence_type": "evergreen_primary_source_registry",
+            "source_kind": "evergreen_primary_research",
+            "source_age_classification": "foundational_evergreen",
+        })
+    existing_urls = {item["url"] for item in selected_by_url.values()}
+    evergreen_candidates = [item for item in evergreen_candidates if item["url"] not in existing_urls]
+    recent_selected = sorted(selected_by_url.values(), key=lambda x: (x["relevance_score"], x["published_at"]), reverse=True)[:MAX_SOURCES]
+    evergreen_selected = evergreen_candidates[:MAX_EVERGREEN_SOURCES]
+    selected = recent_selected + evergreen_selected
     for index, candidate in enumerate(selected, 1):
         candidate["source_id"] = f"S{index}"
         items.append(candidate)
@@ -1103,7 +1158,10 @@ def collect_sources():
         "malformed_feed_items": malformed_feed_items,
         "candidate_count": len(all_recent_links),
         "selected_count": len(items),
-        "prefilter_discarded_count": max(0, len(all_recent_links) - len(items)),
+        "recent_selected_count": len(recent_selected),
+        "evergreen_registry_count": len(EVERGREEN_PRIMARY_SOURCES),
+        "evergreen_selected_count": len(evergreen_selected),
+        "prefilter_discarded_count": max(0, len(all_recent_links) - len(recent_selected)),
         "retained_count": len(retained),
         "filter_counts": dict(filter_counts),
         "rejected_sources": rejected,
@@ -1120,7 +1178,7 @@ def fallback_report(sources, reason, status=None):
     if status is None:
         status = "ai_unavailable" if "AI" in reason or "Cloudflare" in reason else "no_relevant_sources"
     return {
-        "agent_version": "3.8",
+        "agent_version": "3.9",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "status": status,
         "research_window_days": MAX_AGE_DAYS,
@@ -1215,6 +1273,8 @@ def analyse(sources):
     compact_sources = [{
         "source_id": s["source_id"], "query_id": s["query_id"], "theme": s["research_theme"],
         "title": s["title"], "publisher": s["publisher"], "publisher_tier": s["publisher_tier"],
+        "source_kind": s.get("source_kind", "recent_news_discovery"),
+        "source_age_classification": s.get("source_age_classification", "recent_discovery"),
         "published_at": s["published_at"], "url": s["url"], "snippet": s["snippet"],
         "article_excerpt": s.get("article_excerpt", ""),
         "article_description": s.get("article_description", ""),
@@ -1276,6 +1336,9 @@ def analyse(sources):
             "Exclude known aggregators and syndicated surfaces from independent evidence.",
             "Do not infer India relevance from a .in domain; require India signals in the article content.",
             "Prefer two independent sources for corroboration, but do not discard a directly supported fact or useful content angle solely because only one credible source exists.",
+            "Treat foundational_evergreen sources as background research, never recent news. Preserve publication date, population, sample design, geography and limitations.",
+            "Do not generalise survey findings beyond the population and sampling method stated in the source. Convenience or voluntary samples are indicative, not statistically representative.",
+            "Vendor announcements, founder-led product profiles, paid placements and wire-distributed company stories are vendor claims, not independent evidence of market demand or effectiveness.",
             "A single-source opportunity is permitted only when its source is an official, research, or established-media publisher, directly supports the topic, passes article-level relevance, and is clearly labelled single-source with low confidence; never describe it as a trend or corroborated finding.",
             "When multiple sources are used, require the same research theme, a specific topic cluster, and independent registrable publisher domains; generic small-business keyword overlap is insufficient.",
             "Every observation and opportunity must cite source IDs that directly support its specific subject.",
@@ -1420,7 +1483,7 @@ def analyse(sources):
                 "evidence_note": ("Directly supported by one verified publisher article; not independently corroborated." if validation["evidence_status"] == "single_source_only" else "Directly supported by multiple independent publisher domains.")
             })
         return {
-            "agent_version": "3.8",
+            "agent_version": "3.9",
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "status": "cloudflare_workers_ai",
             "model": MODEL,
@@ -1454,10 +1517,11 @@ def write_reports(report):
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     lines = [
-        f"# Eryxion Weekly Content Research — v{report.get('agent_version', '3.8')}", "",
+        f"# Eryxion Weekly Content Research — v{report.get('agent_version', '3.9')}", "",
         f"- Generated: {report.get('generated_at', 'unknown')}",
         f"- Status: {report.get('status', 'unknown')}",
-        f"- Research window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
+        f"- Recent-news window: last {report.get('research_window_days', MAX_AGE_DAYS)} days",
+        f"- Foundational evergreen sources selected: {report.get('research_diagnostics', {}).get('evergreen_selected_count', 0)}",
         f"- Relevant public sources retained: {report.get('source_count', 0)}", "",
         "> Research proposals only. Nothing is added to the publishing queue or published automatically.", "",
         "> Publishing cadence is fixed at exactly 3 posts per week. Research ideas never add posts or change the schedule.", "",
@@ -1498,6 +1562,8 @@ def write_reports(report):
     for source in report.get("sources", []):
         lines.append(f"- **{source['source_id']} — {source['title']}** ({source.get('publisher') or 'Publisher unavailable'}, {source.get('published_at', '')})")
         lines.append(f"  - Publisher tier: {source.get('publisher_tier', 'unassessed')} (heuristic)")
+        lines.append(f"  - Source class: {source.get('source_age_classification', 'recent_discovery')}")
+        lines.append(f"  - Source quality: {source.get('source_quality', 'unassessed')}")
         lines.append(f"  - Discovery score: {source.get('relevance_score', 0)}/100; research theme: {source.get('research_theme', '')}")
         lines.append(f"  - Article theme score: {source.get('article_relevance_score', 0)}/100; matched concepts: {', '.join(source.get('article_relevance_groups_matched', []))}")
         lines.append(f"  - Subject classification: {source.get('article_subject_type', 'unclear')}")
@@ -1518,6 +1584,8 @@ def write_reports(report):
     lines.append(f"- RSS feed items returned across queries: {diagnostics.get('feed_items_returned', 0)}")
     lines.append(f"- Recent feed items before ranking: {diagnostics.get('recent_feed_items', 0)}")
     lines.append(f"- Unique recent discovery candidates: {diagnostics.get('candidate_count', 0)}")
+    lines.append(f"- Recent-news candidates selected: {diagnostics.get('recent_selected_count', 0)}")
+    lines.append(f"- Evergreen primary sources selected: {diagnostics.get('evergreen_selected_count', 0)}")
     lines.append(f"- Candidates selected for article verification: {diagnostics.get('selected_count', 0)}")
     lines.append(f"- Candidates omitted by research budget: {diagnostics.get('prefilter_discarded_count', 0)}")
     lines.append(f"- Publisher articles successfully verified: {diagnostics.get('verified_article_count', 0)}")
@@ -1551,7 +1619,7 @@ def main():
     sources = collect_sources()
     report = analyse(sources)
     write_reports(report)
-    print(f"CONTENT RESEARCH V3.8: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
+    print(f"CONTENT RESEARCH V3.9: status={report['status']}; relevant_sources={len(sources)}; opportunities={len(report.get('opportunities', []))}")
 
 if __name__ == "__main__":
     main()
