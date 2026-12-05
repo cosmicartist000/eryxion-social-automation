@@ -520,7 +520,10 @@ class ResearchQualityRegressionTests(unittest.TestCase):
             "geographic_scope": "india",
             "article_excerpt": "Indian MSMEs use workflow automation for invoice processing and bookkeeping.",
         }
-        self.assertFalse(research.validate_market_observation(claim, [one, copy])["passes"])
+        same_publisher = research.validate_market_observation(claim, [one, copy])
+        self.assertTrue(same_publisher["passes"])
+        self.assertEqual(same_publisher["evidence_status"], "single_source_only")
+        self.assertEqual(same_publisher["independent_domain_count"], 1)
         result = research.validate_market_observation(claim, [one, independent])
         self.assertTrue(result["passes"])
         self.assertEqual({s["source_id"] for s in result["supported_sources"]}, {"S1", "S3"})
