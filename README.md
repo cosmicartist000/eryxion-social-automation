@@ -107,22 +107,33 @@ The analyst reviews available metrics, campaign metadata and the content queue. 
 
 This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
 
-## 10. AI content research agent (v3.1)
+## 10. AI content research agent (v3.11)
 
-The content intelligence workflow runs `generator/content_research.py` to discover public articles relevant to Eryxion's Indian small-business audience and services.
+The content intelligence workflow discovers and verifies public research relevant to Eryxion's Indian small-business audience.
 
-Version 3.1 improves evidence retrieval and conservatism:
-- Reads the publisher URL from Google News RSS source metadata and attempts the publisher page directly before using the Google News link as a fallback.
-- Stores the publisher URL, resolved article URL and publisher domain separately so source identity and domain diversity are not confused with the Google News aggregator.
-- Keeps article excerpts only when public-page text or metadata is actually retrieved; otherwise the source remains explicitly RSS-snippet-only.
-- Narrows market observations to source-specific claims rather than allowing unrelated articles to be combined into broad observations.
-- Allows zero content opportunities when no proposal passes the evidence checks; the AI schema no longer requires an opportunity to be invented.
-- Retains conservative geographic relevance, relevance filters, deduplication and code-assigned evidence confidence.
+Version 3.11 separates two evidence streams:
+- **Recent news:** Google News RSS results from a rolling 45-day window. RSS is discovery only; publisher article text must be retrieved and verified.
+- **Foundational evergreen research:** a maintained source registry independent of the 45-day window. It seeds ICRIER's 2025 MSME digitalisation survey, India SME Forum's 2025 META Report Card and the World Economic Forum's 2025 AI Playbook for India's MSMEs. These are not labelled as recent news and must pass article-body, geography and theme checks.
+- PDF reports are extracted with pypdf. A registry URL is not evidence unless document text is retrieved and verified. Scanned/image-only PDFs remain unverified.
+- Foundational evergreen reports use a separate theme-specific assessment and verbatim theme-linked evidence quote; they are not forced through recent-news classifier thresholds. The WEF AI Playbook is dated August 2025, matching the report cover.
+- PDF extraction retains methodology-section pages separately from the opening excerpt so sample design, geography and stated limitations can be extracted from the relevant pages.
+- Google News RSS requests retry transient HTTP 429/5xx responses and fall back to Bing News RSS when the primary feed remains unavailable. Per-query diagnostics identify the feed provider.
+- Recent-news and evergreen retention counts are reported separately. Zero recent sources is shown transparently rather than hidden by evergreen sources.
+- Opportunities must identify a concrete audience problem and include practical steps, tool categories and a measurable success indicator. Generic themes without actionable evidence are discarded.
+- Survey claims preserve the study population, geography, sample design and stated limitations. Convenience/voluntary samples are indicative, not statistically representative.
+- Vendor announcements, founder-led product profiles, paid placements and wire-distributed company stories are rejected by a deterministic source-quality gate before retention, even when the semantic model marks them relevant. Wire markers are checked across the full extracted text, not only its first 700 characters.
+- Numbered listicles include profitable-business-ideas headlines and other numbered roundup formats; these are rejected before synthesis.
+- Verified evergreen reports carry structured methodology fields (sample size, population, geography, sampling method and limitations) where the document text explicitly supports extraction. The India SME Forum's voluntary convenience sample is labelled indicative, not representative.
+- AI synthesis JSON is parsed defensively and gets one constrained repair attempt. If it remains malformed, the report records a synthesis error rather than silently presenting an empty result as a successful run.
+- Source quality, article relevance, geography, verbatim quote validation and claim-level support are separate gates. Model confidence is diagnostic only.
+- Single-source findings are labelled single_source_only; independent corroboration requires multiple independent publisher domains.
+- Listicles are excluded from primary evidence. Practical AI/workflow automation requires SME context, a concrete process and an explicit automation mechanism.
+- Zero opportunities remains valid when evidence does not support a proposal.
 
-It creates:
-- `reports/content_research.md` — readable research brief with evidence notes and source register.
-- `reports/content_research.json` — structured source and opportunity data.
+Outputs:
+- reports/content_research.md — readable research brief and source register.
+- reports/content_research.json — structured evidence and opportunity data.
 
-Important limitations: Google News RSS is a discovery feed, not a representative market survey. Publisher URLs may be missing or inaccessible; public-page extraction remains best-effort and does not bypass paywalls or access controls. Keyword relevance and publisher tiers are heuristics, not independent fact-checking. Evidence confidence is not a prediction of post performance. Review each linked source before using an idea.
+Limitations: Google News RSS is not a representative market survey. Public-page extraction is best-effort and does not bypass paywalls or access controls. PDF extraction may fail for scanned documents. Semantic relevance does not verify factual truth. Human review of sources and methodology remains mandatory.
 
 This remains a research-only workflow. It does not change topics.json, the publishing queue, captions, images, approval states, schedules or Meta publishing. Eryxion's publishing cadence remains exactly three posts per week; research opportunities are suggestions, not extra posts. A human must review and approve ideas before they are used.
