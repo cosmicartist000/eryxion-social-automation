@@ -753,7 +753,7 @@ class ResearchAgentV311Tests(unittest.TestCase):
 
     def test_wef_document_date_matches_august_2025_cover(self):
         by_id = {item["source_id"]: item for item in research.EVERGREEN_PRIMARY_SOURCES}
-        self.assertEqual(by_id["E-WEF-2025"]["published_at"], "2025-08-01T00:00:00+00:00")
+        self.assertEqual(by_id["E-WEF-2025"]["published_at"], "2025-08")
 
     @patch.object(research.time, "sleep")
     @patch.object(research.requests, "get")
