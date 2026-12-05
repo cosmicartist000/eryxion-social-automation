@@ -107,18 +107,18 @@ The analyst reviews available metrics, campaign metadata and the content queue. 
 
 This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
 
-## 10. AI content research agent (v3.7)
+## 10. AI content research agent (v3.8)
 
 The content intelligence workflow runs `generator/content_research.py` to discover public articles relevant to Eryxion's Indian small-business audience and services.
 
-Version 3.7 tightens claim-level evidence and removes broad-topic corroboration:
+Version 3.8 preserves directly supported single-source evidence while reserving the term independently corroborated for claims supported by multiple independent publishers:
 - Retains the v3.6 deterministic article gates: model confidence is diagnostic only; acceptance requires semantic relevance, a verbatim article quote, all theme-specific evidence groups, India article scope and source-quality checks.
 - Detects explicit US/U.S./USA and respondent-location wording. An Indian edition or an article mentioning India cannot convert a US-only survey result into Indian market evidence; mixed-geography article evidence is rejected from India-only research.
 - Validates every market-observation source against the actual claim at sentence level. Numeric claims require the exact same numeric value in each supporting source; a second article that merely discusses AI or small businesses cannot corroborate a statistic.
-- Requires at least two independent registrable publisher domains that each directly support the observation and belong to the same research theme. Unsupported observations are retained in a rejected-observations diagnostic with explicit reasons instead of being silently dropped or promoted.
+- Keeps a directly supported fact when one verified article supports it, but labels it `single_source_only`; it is never described as independently corroborated. A claim supported by multiple independent registrable publisher domains is labelled `independently_corroborated`. Unsupported claims are rejected with `no_direct_claim_level_support`, distinct from single-source evidence.
 - Excludes numbered best/top/ways/tips/tools/ideas listicles from primary evidence, including headlines such as “15 Best AI Tools” and “15 Ways to Start”.
 - Requires practical AI/workflow automation evidence to include SME context, a concrete business workflow/process and an automation mechanism. Generic AI tool roundups and AI startup-idea lists cannot satisfy this theme.
-- Applies claim-level direct support to proposed opportunity topics before independent-source clustering; generic keyword overlap is not enough.
+- Allows a clearly labelled single-source content lead only when it is directly supported by a verified article from an official, research, or established-media publisher; it is marked low confidence and not corroborated. Multi-source leads still require independent domains and a same-theme topic cluster.
 - Preserves article URL/title/body verification, aggregator and syndication checks, local-service subject/evidence requirements, transparent diagnostics and human review.
 - Keeps discovery broad: RSS title/snippet matches rank candidates but do not replace article-level verification and evidence gates. No opportunity is fabricated to fill a quota; zero remains a valid result.
 
@@ -127,5 +127,7 @@ It creates:
 - `reports/content_research.json` — structured source and opportunity data.
 
 Important limitations: Google News RSS is a discovery feed, not a representative market survey. Public-page extraction is best-effort and does not bypass paywalls or access controls. Semantic relevance does not verify factual truth; publisher/source-quality exclusions are transparent heuristics, not a universal credibility ranking. Review each linked source before using an idea.
+
+The discovery queries include targeted searches for primary Indian MSME research, including ICRIER's 2025 annual survey, India SME Forum's 2025 digitalisation survey, and the Government/WEF AI playbook for Indian SMEs. These are discovery targets, not hardcoded findings: each result must still resolve to and pass article-level verification.
 
 This remains a research-only workflow. It does not change topics.json, the publishing queue, captions, images, approval states, schedules or Meta publishing. Eryxion's publishing cadence remains exactly three posts per week; research opportunities are suggestions, not extra posts. A human must review and approve ideas before they are used.
