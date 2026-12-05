@@ -103,9 +103,9 @@ SEARCHES = [
 # These are transparent heuristics, not a definitive ranking of publishers.
 PUBLISHER_TIERS = {
     "official": ["gov.in", "gov.uk", "europa.eu", "msme.gov.in", "meity.gov.in", "psa.gov.in", "pib.gov.in", "mospi.gov.in"],
-    "research": [".edu", ".ac.in", "arxiv.org", "nber.org", "oecd.org", "worldbank.org", "imf.org", "icrier.org", "ris.org.in"],
+    "research": [".edu", ".ac.in", "arxiv.org", "nber.org", "oecd.org", "worldbank.org", "imf.org", "icrier.org", "ris.org.in", "indiasmeforum.org"],
     "established_media": ["reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "thehindu.com", "indianexpress.com", "economictimes.indiatimes.com", "livemint.com", "business-standard.com", "yourstory.com", "inc42.com", "techcrunch.com"],
-    "industry_primary": ["about.fb.com", "facebook.com/business", "business.instagram.com", "google.com", "thinkwithgoogle.com", "salesforce.com", "microsoft.com", "aws.amazon.com", "openai.com", "indiasmeforum.org"],
+    "industry_primary": ["about.fb.com", "facebook.com/business", "business.instagram.com", "google.com", "thinkwithgoogle.com", "salesforce.com", "microsoft.com", "aws.amazon.com", "openai.com"],
 }
 
 class ArticleText(HTMLParser):
