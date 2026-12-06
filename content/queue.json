@@ -38,8 +38,8 @@
         "#BusinessGrowth"
       ],
       "scheduled_at": "2026-11-30T18:30:00+05:30",
-      "image_file": "docs/media/ERY2611302-20261202232454569285.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2611302-20261202232454569285.jpg",
+      "image_file": "docs/media/ERY2611302-20261206100607249509.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2611302-20261206100607249509.jpg",
       "approval_status": "pending_review",
       "instagram_status": "pending",
       "instagram_media_id": "",
@@ -68,7 +68,7 @@
         "edge_luminance_mean": 38.92
       },
       "qa_issues": [],
-      "qa_inspected_at": "2026-12-02T17:54:54.602342+00:00",
+      "qa_inspected_at": "2026-12-06T04:36:07.275085+00:00",
       "campaign_theme": "Digital Growth Strategy",
       "strategic_angle": "Measuring Digital Marketing Effectiveness",
       "target_audience": "Business Owners and Marketing Managers",
@@ -90,8 +90,8 @@
         "#Productivity"
       ],
       "scheduled_at": "2026-12-02T18:30:00+05:30",
-      "image_file": "docs/media/ERY2612023-20261202232454952736.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612023-20261202232454952736.jpg",
+      "image_file": "docs/media/ERY2612023-20261206100607486520.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612023-20261206100607486520.jpg",
       "approval_status": "pending_review",
       "instagram_status": "pending",
       "instagram_media_id": "",
@@ -120,7 +120,7 @@
         "edge_luminance_mean": 38.19
       },
       "qa_issues": [],
-      "qa_inspected_at": "2026-12-02T17:54:54.984703+00:00",
+      "qa_inspected_at": "2026-12-06T04:36:07.511722+00:00",
       "campaign_theme": "Digital Growth Strategy",
       "strategic_angle": "Streamlining Business Operations",
       "target_audience": "Business Decision Makers and Operations Managers",
@@ -142,8 +142,8 @@
         "#BusinessOnline"
       ],
       "scheduled_at": "2026-12-04T18:30:00+05:30",
-      "image_file": "docs/media/ERY2612041-20261202232455322098.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612041-20261202232455322098.jpg",
+      "image_file": "docs/media/ERY2612041-20261206100607719024.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612041-20261206100607719024.jpg",
       "image_width": 1080,
       "image_height": 1350,
       "approval_status": "pending_review",
@@ -172,7 +172,7 @@
         "edge_luminance_mean": 74.37
       },
       "qa_issues": [],
-      "qa_inspected_at": "2026-12-02T17:54:55.355700+00:00",
+      "qa_inspected_at": "2026-12-06T04:36:07.744842+00:00",
       "campaign_theme": "Digital Growth Strategy",
       "strategic_angle": "Optimizing Digital Presence",
       "target_audience": "Business Owners and Web Developers",
@@ -194,8 +194,8 @@
         "#CreativeStrategy"
       ],
       "scheduled_at": "2026-12-07T18:30:00+05:30",
-      "image_file": "docs/media/ERY2612071-20261202232455809740.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612071-20261202232455809740.jpg",
+      "image_file": "docs/media/ERY2612071-20261206100608024743.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612071-20261206100608024743.jpg",
       "image_width": 1080,
       "image_height": 1350,
       "approval_status": "pending_review",
@@ -224,7 +224,7 @@
         "edge_luminance_mean": 37.92
       },
       "qa_issues": [],
-      "qa_inspected_at": "2026-12-02T17:54:55.844628+00:00",
+      "qa_inspected_at": "2026-12-06T04:36:08.051623+00:00",
       "campaign_theme": "Digital Growth Strategy",
       "strategic_angle": "Building Brand Identity",
       "target_audience": "Business Owners and Marketing Managers",
@@ -246,8 +246,8 @@
         "#PerformanceMarketing"
       ],
       "scheduled_at": "2026-12-09T18:30:00+05:30",
-      "image_file": "docs/media/ERY2612091-20261202232456174942.jpg",
-      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612091-20261202232456174942.jpg",
+      "image_file": "docs/media/ERY2612091-20261206100608252889.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612091-20261206100608252889.jpg",
       "image_width": 1080,
       "image_height": 1350,
       "approval_status": "pending_review",
@@ -276,7 +276,7 @@
         "edge_luminance_mean": 38.67
       },
       "qa_issues": [],
-      "qa_inspected_at": "2026-12-02T17:54:56.205337+00:00",
+      "qa_inspected_at": "2026-12-06T04:36:08.277582+00:00",
       "campaign_theme": "Digital Growth Strategy",
       "strategic_angle": "Maximizing Meta Ads Performance",
       "target_audience": "Digital Marketing Professionals and Business Owners",
@@ -284,6 +284,57 @@
       "strategy_rationale": "Highlight the importance of planning and optimizing Meta ads campaigns for better performance.",
       "content_source": "cloudflare_workers_ai",
       "copywriter_model": "@cf/meta/llama-3.1-8b-instruct"
+    },
+    {
+      "post_id": "ERY2612111",
+      "category": "Business Consulting",
+      "headline": "MAKE BETTER DECISIONS, FASTER",
+      "caption": "Good business decisions start with clarity. A clear business strategy helps you make faster, more informed decisions. Learn how to prioritize your business goals with Eryxion's expert guidance. Start by scheduling a consultation with us.\n\n#Eryxion #businessstrategy #decisionmaking #productivity\n\nhttps://eryxion.in",
+      "campaign_theme": "Optimizing Business Efficiency",
+      "strategic_angle": "Streamlining Decision Making",
+      "target_audience": "Founders and Business Owners",
+      "funnel_stage": "awareness",
+      "content_source": "cloudflare_workers_ai",
+      "copywriter_model": "@cf/meta/llama-3.1-8b-instruct",
+      "strategy_rationale": "Founders and business owners often struggle with making decisions due to a lack of clarity around their business goals and priorities.",
+      "hashtags": [
+        "#Eryxion",
+        "#businessstrategy",
+        "#decisionmaking",
+        "#productivity"
+      ],
+      "scheduled_at": "2026-12-11T18:30:00+05:30",
+      "image_file": "docs/media/ERY2612111-20261206100610048718.jpg",
+      "image_url": "https://cosmicartist000.github.io/eryxion-social-automation/media/ERY2612111-20261206100610048718.jpg",
+      "image_width": 1080,
+      "image_height": 1350,
+      "qa_status": "passed",
+      "qa_score": 100,
+      "qa_checks": {
+        "file_exists": true,
+        "image_decodes": true,
+        "format": "JPEG",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "correct_dimensions": true,
+        "file_size_bytes": 188317,
+        "reasonable_file_size": true,
+        "visual_variation": 51.78,
+        "not_blank": true,
+        "top_band_gold_pixels": 75,
+        "brand_mark_signal": true,
+        "edge_luminance_mean": 47.98
+      },
+      "qa_issues": [],
+      "qa_inspected_at": "2026-12-06T04:36:10.075729+00:00",
+      "approval_status": "pending_review",
+      "instagram_status": "pending",
+      "instagram_media_id": "",
+      "facebook_status": "pending",
+      "facebook_post_id": "",
+      "last_error": ""
     }
   ]
 }
