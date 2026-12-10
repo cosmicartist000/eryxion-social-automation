@@ -85,13 +85,32 @@ class GoogleSearchParsingTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "automated-traffic challenge"):
             research.google_search("test query", "last_30_days")
 
-    def test_customer_questions_are_not_labeled_as_measured_demand(self):
-        report = {
-            "people_also_ask": [{"question": "How do I get more leads?"}],
-            "content_research_notes": [],
-        }
-        self.assertIn("people_also_ask", report)
-        self.assertIn("Google People also ask questions are search-interest clues", " ".join(research.collect_google_intelligence.__doc__ or [])) if False else None
+    @patch.object(research.time, "sleep")
+    @patch.object(research, "google_search")
+    @patch.object(research.legacy, "enrich_article")
+    def test_report_keeps_paa_as_search_interest_not_verified_demand(self, mock_enrich, mock_search, _mock_sleep):
+        mock_search.return_value = (
+            [{"url":"https://publisher.example/story","title":"India small business digital marketing trends","snippet":"Indian small businesses are using digital channels."}],
+            ["How do small businesses get more customers online?"],
+            "https://www.google.com/search?q=sample",
+        )
+        def enrich(source):
+            source.update({"verified_article":True,"verification_status":"verified_title_body_and_article_url",
+                           "article_excerpt":"Indian small businesses use digital channels to reach customers.",
+                           "resolved_url":source["url"],"article_access":"verified_article_text"})
+            return source
+        mock_enrich.side_effect = enrich
+        report = research.collect_google_intelligence()
+        self.assertTrue(report["people_also_ask"])
+        self.assertIn("not measured customer demand", " ".join(report["content_research_notes"]))
+        self.assertGreater(report["verified_article_count"], 0)
+
+    def test_agent_does_not_use_non_google_discovery_fallbacks(self):
+        path = os.path.join(os.path.dirname(__file__), "google_market_research.py")
+        with open(path, encoding="utf-8") as handle:
+            source = handle.read()
+        self.assertNotIn("bing.com", source.lower())
+        self.assertNotIn("news.google.com/rss", source.lower())
 
 
 if __name__ == "__main__":
