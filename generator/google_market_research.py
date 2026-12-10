@@ -143,20 +143,46 @@ class GoogleResultsParser(HTMLParser):
                 self.questions.append(value[:300])
 
 def parse_google_results(document):
-    parser = GoogleResultsParser()
-    parser.feed(document or "")
-    if not parser.results:
-        pattern = re.compile(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', re.I | re.S)
-        for href, raw_title in pattern.findall(document or ""):
-            url, title = unwrap_google_url(href), clean_text(raw_title)
-            if url and len(title) >= 8:
-                parser.results.append({"url":url,"title":title[:300],"snippet":""})
-    unique, seen = [], set()
-    for item in parser.results:
-        if item.get("url") and item["url"] not in seen:
-            seen.add(item["url"])
-            unique.append(item)
-    return unique, list(dict.fromkeys(q for q in parser.questions if q.endswith("?")))
+    """Parse organic result anchors and PAA data attributes without relying on CSS layout."""
+    document = document or ""
+    anchor_pattern = re.compile(
+        r'<a\\b[^>]*href=["\\']([^"\\']+)["\\'][^>]*>(.*?)</a>',
+        re.I | re.S,
+    )
+    results, seen = [], set()
+    for href, raw_title in anchor_pattern.findall(document):
+        url = unwrap_google_url(href)
+        title = clean_text(raw_title)
+        if url and len(title) >= 8 and url not in seen:
+            seen.add(url)
+            results.append({"url": url, "title": title[:300], "snippet": ""})
+
+    snippet_pattern = re.compile(
+        r'<(?:div|span)\\b[^>]*class=["\\'][^"\\']*(?:VwiC3b|IsZvec|s3v9rd)[^"\\']*["\\'][^>]*>(.*?)</(?:div|span)>',
+        re.I | re.S,
+    )
+    snippets = [clean_text(value)[:900] for value in snippet_pattern.findall(document)]
+    for index, snippet in enumerate(snippets):
+        if index < len(results) and snippet:
+            results[index]["snippet"] = snippet
+
+    question_pattern = re.compile(r'\\bdata-(?:q|question)=["\\']([^"\\']+\\?)["\\']', re.I)
+    questions = []
+    for raw_question in question_pattern.findall(document):
+        question = clean_text(raw_question)
+        if len(question) > 12:
+            questions.append(question[:300])
+    # Some Google layouts expose PAA questions as button/heading text without data-q.
+    paa_blocks = re.findall(
+        r'<(?:div|span)[^>]*(?:related-question-pair|Cpkphb)[^>]*>(.*?)</(?:div|span)>',
+        document, re.I | re.S,
+    )
+    for block in paa_blocks:
+        for candidate in re.findall(r'>([^<>]{12,220}\\?)<', block):
+            question = clean_text(candidate)
+            if question:
+                questions.append(question[:300])
+    return results, list(dict.fromkeys(q for q in questions if q.endswith("?")))
 
 def google_search(query, freshness):
     params = {"q":query,"hl":"en","gl":"in","num":str(MAX_RESULTS_PER_QUERY)}
