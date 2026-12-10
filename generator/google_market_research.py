@@ -15,6 +15,9 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from urllib.parse import parse_qs, unquote, urlparse
 
+import sys
+from urllib.parse import quote_plus
+
 import requests
 import content_research as legacy
 
@@ -26,6 +29,10 @@ MAX_RESULTS_PER_QUERY = 10
 MAX_ARTICLES_TO_VERIFY = 35
 REQUEST_TIMEOUT = 25
 REQUEST_DELAY_SECONDS = 1.2
+SERPER_URL = "https://google.serper.dev/search"
+SERPER_RETRIES = 2
+# A run is only trusted if at least this share of queries returned results.
+MIN_QUERY_SUCCESS_RATIO = 0.5
 
 RESEARCH_AREAS = [
     {"id":"social_media_trends","label":"Social media trends","freshness":"last_30_days",
@@ -208,7 +215,11 @@ def google_search(query, freshness):
     page_markers = {
         "consent_page": any(marker in lowered for marker in ("before you continue to google", "consent.google.com")),
         "captcha_page": any(marker in lowered for marker in ("recaptcha", "unusual traffic", "automated queries")),
-        "javascript_shell": ("enable javascript" in lowered and len(response.text) < 50000),
+        # Google serves this interstitial to non-browser clients: no results, only
+        # a "click here if you are not redirected" link to /httpservice/retry/enablejs.
+        "javascript_shell": any(marker in lowered for marker in (
+            "/httpservice/retry/enablejs", "enablejs?sei=",
+            "if you are not redirected within a few seconds", "enable javascript")),
     }
     results, questions = parse_google_results(response.text)
     if not results and any(page_markers.values()):
@@ -238,6 +249,76 @@ def google_search(query, freshness):
         "body_preview": body_preview,
     }
 
+def serper_search(query, freshness):
+    """Query Google via the Serper.dev API (real Google results as JSON, incl. People also ask).
+
+    Returns the same tuple shape as google_search(): results, questions, search_url, diagnostics.
+    """
+    api_key = os.environ.get("SERPER_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("SERPER_API_KEY is not set.")
+    payload = {"q": query, "gl": "in", "hl": "en", "num": MAX_RESULTS_PER_QUERY}
+    if freshness == "last_30_days":
+        payload["tbs"] = "qdr:m"
+    elif freshness == "last_12_months":
+        payload["tbs"] = "qdr:y"
+    last_error = None
+    for attempt in range(SERPER_RETRIES + 1):
+        try:
+            response = requests.post(
+                SERPER_URL, json=payload, timeout=REQUEST_TIMEOUT,
+                headers={"X-API-KEY": api_key, "Content-Type": "application/json"},
+            )
+            if response.status_code in (401, 403):
+                raise RuntimeError(f"Serper rejected the API key (HTTP {response.status_code}).")
+            if response.status_code == 429 or response.status_code >= 500:
+                last_error = RuntimeError(f"Serper HTTP {response.status_code}")
+                time.sleep(2 * (attempt + 1))
+                continue
+            response.raise_for_status()
+            data = response.json()
+            break
+        except RuntimeError:
+            raise
+        except (requests.RequestException, ValueError) as exc:
+            last_error = exc
+            time.sleep(2 * (attempt + 1))
+    else:
+        raise RuntimeError(f"Serper request failed after retries: {last_error}")
+
+    results = []
+    for rank, item in enumerate(data.get("organic") or [], 1):
+        url = unwrap_google_url(item.get("link") or "")
+        title = clean_text(item.get("title"))
+        if url and title:
+            results.append({"url": url, "title": title[:300], "snippet": clean_text(item.get("snippet"))[:900]})
+    questions = []
+    for item in data.get("peopleAlsoAsk") or []:
+        question = clean_text(item.get("question"))
+        if len(question) > 12:
+            questions.append(question[:300])
+    questions = list(dict.fromkeys(questions))
+    search_url = f"https://www.google.com/search?q={quote_plus(query)}&gl=in&hl=en"
+    return results, questions, search_url, {
+        "response_status": response.status_code,
+        "response_bytes": len(response.content),
+        "response_title": "Serper (Google) JSON",
+        "response_markers": {"consent_page": False, "captcha_page": False, "javascript_shell": False},
+        "parsed_result_count": len(results),
+        "raw_anchor_count": len(data.get("organic") or []),
+        "anchor_samples": [],
+        "body_preview": "",
+    }
+
+def active_provider():
+    return "Serper (Google Search API)" if os.environ.get("SERPER_API_KEY", "").strip() else "Google Search HTML (unreliable: blocked for non-browser clients)"
+
+def run_search(query, freshness):
+    """Use the Serper API when a key is configured; otherwise fall back to HTML scraping."""
+    if os.environ.get("SERPER_API_KEY", "").strip():
+        return serper_search(query, freshness)
+    return google_search(query, freshness)
+
 SERVICE_TERMS = {
     "Digital marketing":("digital marketing","online marketing","customer acquisition","online visibility","marketing strategy"),
     "Meta ads":("meta ads","facebook ads","instagram ads","paid social","social advertising","cost per lead"),
@@ -256,7 +337,7 @@ def service_match(area, title, snippet):
 def collect_google_intelligence():
     """Search Google only; verify relevant publisher articles and retain PAA separately."""
     sources, questions, seen = [], [], set()
-    diagnostics = {"search_provider":"Google Search HTML","google_queries_attempted":0,"google_queries_succeeded":0,
+    diagnostics = {"search_provider":active_provider(),"queries_with_results":0,"google_queries_attempted":0,"google_queries_succeeded":0,
                    "google_results_seen":0,"unique_result_urls":0,"people_also_ask_questions":0,
                    "articles_selected_for_verification":0,"articles_verified":0,"google_errors":[],"query_diagnostics":[]}
     for area in RESEARCH_AREAS:
@@ -264,9 +345,11 @@ def collect_google_intelligence():
             diagnostics["google_queries_attempted"] += 1
             qdiag = {"area":area["id"],"query":query,"freshness_filter":area["freshness"],"results":0,"paa_questions":0,"status":"not_run"}
             try:
-                results, paa, search_url, response_diagnostics = google_search(query, area["freshness"])
+                results, paa, search_url, response_diagnostics = run_search(query, area["freshness"])
                 diagnostics["google_queries_succeeded"] += 1
                 diagnostics["google_results_seen"] += len(results)
+                if results:
+                    diagnostics["queries_with_results"] += 1
                 qdiag.update({"results":len(results),"paa_questions":len(paa),"status":"ok" if results else "empty_results",
                               "google_search_url":search_url,"response_diagnostics":response_diagnostics})
                 for question in paa:
@@ -418,10 +501,30 @@ def write_reports(report):
     with open(OUTPUT_MD,"w",encoding="utf-8") as handle:
         handle.write("\n".join(lines)+"\n")
 
+def run_is_trustworthy(report):
+    """A run only counts if enough queries actually returned results."""
+    diag = report["diagnostics"]
+    attempted = diag.get("google_queries_attempted", 0)
+    return bool(attempted) and diag.get("queries_with_results", 0) / attempted >= MIN_QUERY_SUCCESS_RATIO
+
 def main():
     report = collect_google_intelligence()
+    diag = report["diagnostics"]
+    print(f"GOOGLE MARKET RESEARCH: provider={diag['search_provider']}; status={report['status']}; "
+          f"queries_with_results={diag['queries_with_results']}/{diag['google_queries_attempted']}; "
+          f"sources={report['source_count']}; verified={report['verified_article_count']}; paa={len(report['people_also_ask'])}")
+    if not run_is_trustworthy(report):
+        # Do not overwrite the last good report with an empty one.
+        print("ERROR: too few Google queries returned results; keeping the previous report.", file=sys.stderr)
+        for error in diag.get("google_errors", [])[:5]:
+            print(f"  - {error}", file=sys.stderr)
+        for qd in diag.get("query_diagnostics", [])[:3]:
+            markers = qd.get("response_diagnostics", {}).get("response_markers")
+            print(f"  - {qd['query']!r}: {qd['status']} markers={markers}", file=sys.stderr)
+        if not os.environ.get("SERPER_API_KEY", "").strip():
+            print("  Hint: set the SERPER_API_KEY secret; plain HTML scraping of Google is blocked.", file=sys.stderr)
+        sys.exit(1)
     write_reports(report)
-    print(f"GOOGLE MARKET RESEARCH: status={report['status']}; sources={report['source_count']}; verified={report['verified_article_count']}; paa={len(report['people_also_ask'])}")
 
 if __name__ == "__main__":
     main()

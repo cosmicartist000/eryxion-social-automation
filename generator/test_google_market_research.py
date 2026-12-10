@@ -141,5 +141,56 @@ class GoogleSearchParsingTests(unittest.TestCase):
         self.assertNotIn("news.google.com/rss", source.lower())
 
 
+class SerperAndFailureTests(unittest.TestCase):
+    @patch.dict(os.environ, {"SERPER_API_KEY": "test-key"})
+    @patch.object(research.requests, "post")
+    def test_serper_returns_results_and_paa(self, mock_post):
+        response = Mock(status_code=200, content=b"{}")
+        response.json.return_value = {
+            "organic": [{"title": "Small business ads in India", "link": "https://publisher.example/a", "snippet": "Snippet text"}],
+            "peopleAlsoAsk": [{"question": "How much should a small business spend on ads?"}],
+        }
+        response.raise_for_status.return_value = None
+        mock_post.return_value = response
+        results, questions, url, diag = research.serper_search("test query", "last_30_days")
+        self.assertEqual(results[0]["url"], "https://publisher.example/a")
+        self.assertEqual(questions, ["How much should a small business spend on ads?"])
+        self.assertEqual(diag["parsed_result_count"], 1)
+        body = mock_post.call_args.kwargs["json"]
+        self.assertEqual((body["gl"], body["tbs"]), ("in", "qdr:m"))
+        self.assertEqual(mock_post.call_args.kwargs["headers"]["X-API-KEY"], "test-key")
+
+    @patch.dict(os.environ, {"SERPER_API_KEY": "bad"})
+    @patch.object(research.requests, "post")
+    def test_serper_bad_key_raises(self, mock_post):
+        mock_post.return_value = Mock(status_code=403)
+        with self.assertRaises(RuntimeError):
+            research.serper_search("q", "last_12_months")
+
+    @patch.dict(os.environ, {"SERPER_API_KEY": "k"})
+    def test_run_search_prefers_serper_when_key_set(self):
+        with patch.object(research, "serper_search", return_value=([], [], "u", {})) as serper, \
+             patch.object(research, "google_search") as html:
+            research.run_search("q", "last_30_days")
+        serper.assert_called_once()
+        html.assert_not_called()
+
+    def test_enablejs_shell_page_is_flagged_as_blocked(self):
+        shell = ('<html><head><title>Google Search</title></head><body>Please click '
+                 '<a href="/httpservice/retry/enablejs?sei=abc">here</a> if you are not redirected within a few seconds.</body></html>')
+        response = Mock(status_code=200, text=shell, content=shell.encode(), url="https://www.google.com/search?q=t")
+        response.raise_for_status.return_value = None
+        with patch.object(research.requests, "get", return_value=response):
+            with self.assertRaises(RuntimeError) as ctx:
+                research.google_search("t", "last_30_days")
+        self.assertIn("javascript_shell': True", str(ctx.exception))
+
+    def test_run_is_not_trustworthy_when_most_queries_empty(self):
+        bad = {"diagnostics": {"google_queries_attempted": 21, "queries_with_results": 0}}
+        good = {"diagnostics": {"google_queries_attempted": 21, "queries_with_results": 20}}
+        self.assertFalse(research.run_is_trustworthy(bad))
+        self.assertTrue(research.run_is_trustworthy(good))
+
+
 if __name__ == "__main__":
     unittest.main()
