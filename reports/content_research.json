@@ -1,6 +1,6 @@
 {
   "agent_version": "4.0-google-market-intelligence",
-  "generated_at": "2026-12-10T05:31:20.188033+00:00",
+  "generated_at": "2026-12-10T06:02:25.540836+00:00",
   "status": "google_results_unavailable",
   "research_method": "Google Search results + Google People also ask + publisher article verification",
   "research_window": {
@@ -90,14 +90,30 @@
         "google_search_url": "https://www.google.com/search?q=India+Instagram+trends+for+businesses+creators+brands+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96417,
+          "response_bytes": 94863,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=VkAaa8ubMrvX5NoPkNXHsAI",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=India+Instagram+trends+for+businesses+creators+brands+2026&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:m&sxsrf=AKL5yDgMpr2ZLDTlRjwAxCUluxLmLn137Q:1796882518830&emsg=SG_REL&sei=VkAaa8ubMrvX5NoPkNXHsAI",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -110,14 +126,30 @@
         "google_search_url": "https://www.google.com/search?q=Instagram+Reels+trends+small+businesses+India+latest&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96435,
+          "response_bytes": 94902,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=WEAaa5iUBobX5NoP7uAb",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=Instagram+Reels+trends+small+businesses+India+latest&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:m&sxsrf=AKL5yDgEs4wVU7woJvIubalsoJUGnQEC5A:1796882520107&emsg=SG_REL&sei=WEAaa5iUBobX5NoP7uAb",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -130,14 +162,30 @@
         "google_search_url": "https://www.google.com/search?q=Meta+Ads+Instagram+advertising+updates+businesses+latest+India&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96292,
+          "response_bytes": 94951,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=WUAaa9iuF66i5NoPupDAqAM",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=Meta+Ads+Instagram+advertising+updates+businesses+latest+India&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:m&sxsrf=AKL5yDixZNDftmvSqkgF8-TA-7mt8Ma86Q:1796882521390&emsg=SG_REL&sei=WUAaa9iuF66i5NoPupDAqAM",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -150,14 +198,30 @@
         "google_search_url": "https://www.google.com/search?q=social+media+consumer+behaviour+trends+India+small+businesses+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96346,
+          "response_bytes": 94911,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=WkAaa8mXKKTm5NoPotbgkQw",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=social+media+consumer+behaviour+trends+India+small+businesses+2026&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:m&sxsrf=AKL5yDhWgWTwX-9Vjmenotb3mDJ_NF2meA:1796882522666&emsg=SG_REL&sei=WkAaa8mXKKTm5NoPotbgkQw",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -170,14 +234,30 @@
         "google_search_url": "https://www.google.com/search?q=India+latest+business+policy+economy+consumer+news+MSME+digital+business&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96572,
+          "response_bytes": 94904,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=W0Aaa-_9OJKe5NoPwNvToAI",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=India+latest+business+policy+economy+consumer+news+MSME+digital+business&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:m&sxsrf=AKL5yDgLcCxgxTjw7jm3XsXZGZxauryrMQ:1796882523940&emsg=SG_REL&sei=W0Aaa-_9OJKe5NoPwNvToAI",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -190,14 +270,30 @@
         "google_search_url": "https://www.google.com/search?q=India+latest+government+announcements+affecting+small+businesses+advertising+digital+services&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96392,
+          "response_bytes": 94906,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=XUAaa4vADIfS5NoP6ICL8Qw",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=India+latest+government+announcements+affecting+small+businesses+advertising+digital+services&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:m&sxsrf=AKL5yDjCFO2WkDgjuVsE9OPszoM_MDF5Rg:1796882525211&emsg=SG_REL&sei=XUAaa4vADIfS5NoP6ICL8Qw",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -210,14 +306,30 @@
         "google_search_url": "https://www.google.com/search?q=India+technology+regulation+data+privacy+AI+policy+latest+business+impact&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96391,
+          "response_bytes": 94886,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=XkAaa_KtHZvR5NoP-5eRkAM",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=India+technology+regulation+data+privacy+AI+policy+latest+business+impact&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:m&sxsrf=AKL5yDjYTQZbSr8FdwgundCzzQnj_ItDeg:1796882526487&emsg=SG_REL&sei=XkAaa_KtHZvR5NoP-5eRkAM",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -230,14 +342,30 @@
         "google_search_url": "https://www.google.com/search?q=India+small+business+trends+customer+acquisition+digital+marketing+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96471,
+          "response_bytes": 94744,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=X0Aaa5LsLbfQ5NoPqKmk0As",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=India+small+business+trends+customer+acquisition+digital+marketing+2026&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDiiGa6p4-UgU-o7j5Ulh7sHLo41wA:1796882527759&emsg=SG_REL&sei=X0Aaa5LsLbfQ5NoPqKmk0As",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -250,14 +378,30 @@
         "google_search_url": "https://www.google.com/search?q=Indian+SMEs+AI+automation+adoption+business+operations+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96349,
+          "response_bytes": 94560,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=YUAaa77IAfGu5NoPnuvVgQg",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=Indian+SMEs+AI+automation+adoption+business+operations+2026&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDjJp_yERZywuJDVvax4GM2p5-cibQ:1796882529034&emsg=SG_REL&sei=YUAaa77IAfGu5NoPnuvVgQg",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -270,14 +414,30 @@
         "google_search_url": "https://www.google.com/search?q=local+service+businesses+India+website+online+booking+WhatsApp+customer+trends&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96337,
+          "response_bytes": 94763,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=YkAaa9qvEo_l5NoPnI-K8Ac",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=local+service+businesses+India+website+online+booking+WhatsApp+customer+trends&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDgSqilAypsmvx_iyBlyXdgiSvkpIw:1796882530308&emsg=SG_REL&sei=YkAaa9qvEo_l5NoPnI-K8Ac",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -290,14 +450,30 @@
         "google_search_url": "https://www.google.com/search?q=small+business+branding+website+digital+presence+India+trends&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96319,
+          "response_bytes": 95047,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=Y0Aaa6vyIpCh5NoPz--LgA0",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=small+business+branding+website+digital+presence+India+trends&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDj8SfYJxofTbmAFMVQ9eHB-hc3bXA:1796882531577&emsg=SG_REL&sei=Y0Aaa6vyIpCh5NoPz--LgA0",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -310,14 +486,30 @@
         "google_search_url": "https://www.google.com/search?q=how+do+small+businesses+get+more+customers+online+in+India&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96264,
+          "response_bytes": 94839,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=ZEAaa66eM4bY5NoP08CyyAo",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=how+do+small+businesses+get+more+customers+online+in+India&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDhGUwf_EpogT7Ut2VsG9HGbW7x5UQ:1796882532846&emsg=SG_REL&sei=ZEAaa66eM4bY5NoP08CyyAo",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -330,14 +522,30 @@
         "google_search_url": "https://www.google.com/search?q=how+much+should+a+small+business+spend+on+Meta+Facebook+Instagram+ads+India&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96373,
+          "response_bytes": 94837,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=ZkAaa4TxBszl5NoPu-iXwAE",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=how+much+should+a+small+business+spend+on+Meta+Facebook+Instagram+ads+India&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDhHE8HyEEMB_OEbXgNzEi10lihOOQ:1796882534120&emsg=SG_REL&sei=ZkAaa4TxBszl5NoPu-iXwAE",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -350,14 +558,30 @@
         "google_search_url": "https://www.google.com/search?q=do+local+service+businesses+need+a+website+to+get+customers+India&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96217,
+          "response_bytes": 95061,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=Z0Aaa8KwF5esiLMP4KKQ4Q0",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=do+local+service+businesses+need+a+website+to+get+customers+India&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDicW0ZeoEMhRe9NImVfnqD19Ckpkg:1796882535389&emsg=SG_REL&sei=Z0Aaa8KwF5esiLMP4KKQ4Q0",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -370,14 +594,30 @@
         "google_search_url": "https://www.google.com/search?q=how+can+businesses+automate+customer+enquiries+WhatsApp+appointments+India&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96200,
+          "response_bytes": 94982,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=aEAaa8jWJ7-x5NoPx73PuAk",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=how+can+businesses+automate+customer+enquiries+WhatsApp+appointments+India&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDiMv8ejzP8pXJBZoWqp5YhwGE_okQ:1796882536658&emsg=SG_REL&sei=aEAaa8jWJ7-x5NoPx73PuAk",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -390,14 +630,30 @@
         "google_search_url": "https://www.google.com/search?q=how+to+choose+a+digital+marketing+agency+for+a+small+business+India&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96457,
+          "response_bytes": 95175,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=aUAaa6fROJ7Y5NoPrfXrwQo",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=how+to+choose+a+digital+marketing+agency+for+a+small+business+India&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDjpq3AhknDRCjXAeHNltOc7myDJTQ:1796882537936&emsg=SG_REL&sei=aUAaa6fROJ7Y5NoPrfXrwQo",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -410,14 +666,30 @@
         "google_search_url": "https://www.google.com/search?q=India+digital+advertising+market+growth+2026+small+business+Meta+ads&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96263,
+          "response_bytes": 94921,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=a0Aaa_KzDNzl5NoP69Xt2QE",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=India+digital+advertising+market+growth+2026+small+business+Meta+ads&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDiXjkJMWMIqoNVAcabBMKqJfpOH-w:1796882539210&emsg=SG_REL&sei=a0Aaa_KzDNzl5NoP69Xt2QE",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -430,14 +702,30 @@
         "google_search_url": "https://www.google.com/search?q=India+social+media+advertising+spend+market+report+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96414,
+          "response_bytes": 94811,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=bEAaa56gHeGl5NoPlu6NgAE",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=India+social+media+advertising+spend+market+report+2026&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDhWN4SulkGk0bU-6gTEy4uBS-KpmA:1796882540487&emsg=SG_REL&sei=bEAaa56gHeGl5NoPlu6NgAE",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -450,14 +738,30 @@
         "google_search_url": "https://www.google.com/search?q=India+website+design+demand+small+businesses+local+services+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96312,
+          "response_bytes": 95054,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=bUAaa8LbLfDZ5NoPw8HH4Ak",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=India+website+design+demand+small+businesses+local+services+2026&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDgPYuP6JBfzt8fJFqKpI8OqBANrpg:1796882541755&emsg=SG_REL&sei=bUAaa8LbLfDZ5NoPw8HH4Ak",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -470,14 +774,30 @@
         "google_search_url": "https://www.google.com/search?q=India+AI+automation+market+small+and+medium+businesses+adoption+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96299,
+          "response_bytes": 94892,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=b0Aaa_ndAYmk5NoPo_2HiA0",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=India+AI+automation+market+small+and+medium+businesses+adoption+2026&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDjGABRSEjHV3Rhsl6oCUxbewBY3Wg:1796882543035&emsg=SG_REL&sei=b0Aaa_ndAYmk5NoPo_2HiA0",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       },
       {
@@ -490,14 +810,30 @@
         "google_search_url": "https://www.google.com/search?q=India+digital+marketing+services+demand+small+businesses+competition+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
         "response_diagnostics": {
           "response_status": 200,
-          "response_bytes": 96521,
+          "response_bytes": 95009,
           "response_title": "Google Search",
           "response_markers": {
             "consent_page": false,
             "captcha_page": false,
             "javascript_shell": false
           },
-          "parsed_result_count": 0
+          "parsed_result_count": 0,
+          "raw_anchor_count": 12,
+          "anchor_samples": [
+            {
+              "href": "/httpservice/retry/enablejs?sei=cEAaa5qREvDZ5NoPw8HH4Ak",
+              "title": "here"
+            },
+            {
+              "href": "/search?q=India+digital+marketing+services+demand+small+businesses+competition+2026&sca_esv=03be170b7d3caa4c&hl=en&gl=in&gbv=1&tbs=qdr:y&sxsrf=AKL5yDidCmaYoWC8h80kB2CQDnz21EMx8g:1796882544304&emsg=SG_REL&sei=cEAaa5qREvDZ5NoPw8HH4Ak",
+              "title": "click here"
+            },
+            {
+              "href": "https://support.google.com/websearch",
+              "title": "feedback"
+            }
+          ],
+          "body_preview": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
         }
       }
     ]

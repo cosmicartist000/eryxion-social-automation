@@ -1,13 +1,13 @@
 # Eryxion — AI Content Performance Analysis
 
-**Generated:** 2026-12-10T05:30:51.949843+00:00
+**Generated:** 2026-12-10T06:01:57.949122+00:00
 **Analysis source:** cloudflare_workers_ai
 **Published posts:** 1
 **Posts with usable Insights:** 0
 
 ## Evidence summary
 
-NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. No usable Instagram Insights available. Collect at least 3-5 measured posts before treating a pattern as a performance trend. Performance-based conclusions are not possible until Meta Insights access is restored.
+NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. No usable Instagram Insights available. Queue contains 6 posts across 6 categories. Performance-based conclusions are not possible until Meta Insights access is restored.
 
 ## What is working
 
@@ -15,19 +15,19 @@ NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. No usabl
 ## Risks and gaps
 
 - Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.
-- Meta API 400 error for post ERY2611271
-- No usable performance records for any category, post, or format
+- Meta API error prevents Instagram Insights access. No performance records available for analysis. Queue content mix and strategy metadata can be analyzed, but performance-based learning is blocked.
+- Inadequate sample size for category, format, or timing comparisons. Collect at least 3-5 measured posts before treating a pattern as a performance trend.
 
 ## Recommendations for review
 
 - Collect at least 3-5 measured posts before treating a pattern as a performance trend.
-- Verify Meta API access and resolve the error for post ERY2611271.
-- Publish at least one post to gather usable Instagram Insights.
+- Restore Meta Insights access to enable performance-based learning.
+- Analyze queue's content mix and strategy metadata to identify potential areas for improvement.
 
 ## Experiments to consider next week
 
-- Publish a new post with a clear campaign theme, strategic angle, and target audience.
-- Monitor the post's performance and gather usable Instagram Insights.
+- Publish a minimum of 3-5 posts with complete metadata to establish a baseline for performance analysis.
+- Monitor Meta API for resolution of the error preventing Instagram Insights access.
 
 ## Approval boundary
 
