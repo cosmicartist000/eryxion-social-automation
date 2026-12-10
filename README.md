@@ -107,33 +107,28 @@ The analyst reviews available metrics, campaign metadata and the content queue. 
 
 This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
 
-## 10. AI content research agent (v3.11)
+## 10. Google-only market and content research agent (v4.0)
 
-The content intelligence workflow discovers and verifies public research relevant to Eryxion's Indian small-business audience.
+The weekly content-intelligence workflow runs a dedicated research agent focused only on Eryxion's services and the market/audience signals that can inform useful content.
 
-Version 3.11 separates two evidence streams:
-- **Recent news:** Google News RSS results from a rolling 45-day window. RSS is discovery only; publisher article text must be retrieved and verified.
-- **Foundational evergreen research:** a maintained source registry independent of the 45-day window. It seeds ICRIER's 2025 MSME digitalisation survey, India SME Forum's 2025 META Report Card and the World Economic Forum's 2025 AI Playbook for India's MSMEs. These are not labelled as recent news and must pass article-body, geography and theme checks.
-- PDF reports are extracted with pypdf. A registry URL is not evidence unless document text is retrieved and verified. Scanned/image-only PDFs remain unverified.
-- Foundational evergreen reports use a separate theme-specific assessment and verbatim theme-linked evidence quote; they are not forced through recent-news classifier thresholds. The WEF AI Playbook is dated August 2025, matching the report cover.
-- PDF extraction retains methodology-section pages separately from the opening excerpt so sample design, geography and stated limitations can be extracted from the relevant pages.
-- Google News RSS requests retry transient HTTP 429/5xx responses and fall back to Bing News RSS when the primary feed remains unavailable. Per-query diagnostics identify the feed provider.
-- Recent-news and evergreen retention counts are reported separately. Zero recent sources is shown transparently rather than hidden by evergreen sources.
-- Opportunities must identify a concrete audience problem and include practical steps, tool categories and a measurable success indicator. Generic themes without actionable evidence are discarded.
-- Survey claims preserve the study population, geography, sample design and stated limitations. Convenience/voluntary samples are indicative, not statistically representative.
-- Vendor announcements, founder-led product profiles, paid placements and wire-distributed company stories are rejected by a deterministic source-quality gate before retention, even when the semantic model marks them relevant. Wire markers are checked across the full extracted text, not only its first 700 characters.
-- Numbered listicles include profitable-business-ideas headlines and other numbered roundup formats; these are rejected before synthesis.
-- Verified evergreen reports carry structured methodology fields (sample size, population, geography, sampling method and limitations) where the document text explicitly supports extraction. The India SME Forum's voluntary convenience sample is labelled indicative, not representative.
-- AI synthesis JSON is parsed defensively and gets one constrained repair attempt. If it remains malformed, the report records a synthesis error rather than silently presenting an empty result as a successful run.
-- Source quality, article relevance, geography, verbatim quote validation and claim-level support are separate gates. Model confidence is diagnostic only.
-- Single-source findings are labelled single_source_only; independent corroboration requires multiple independent publisher domains.
-- Listicles are excluded from primary evidence. Practical AI/workflow automation requires SME context, a concrete process and an explicit automation mechanism.
-- Zero opportunities remains valid when evidence does not support a proposal.
+### Research scope
+- **Social media trends:** Instagram, Reels, Meta advertising changes, content formats and audience behaviour.
+- **Current affairs:** Indian business, economic, policy, technology and regulatory developments that affect businesses and digital services.
+- **Business trends:** small-business growth, customer acquisition, websites, branding, digital adoption and AI/workflow automation.
+- **Customer demands:** problems, buying questions and information needs revealed by Google search questions.
+- **Market status:** demand signals, competition, adoption and market developments relevant to Eryxion's services.
 
-Outputs:
-- reports/content_research.md — readable research brief and source register.
-- reports/content_research.json — structured evidence and opportunity data.
+### Research and source rules
+- Google Search is the only discovery source. Searches use India localisation and explicit recentness filters: last 30 days for social-media trends/current affairs and last 12 months for business trends, customer questions and market status.
+- Google **People also ask** questions are captured as customer-question/search-interest signals and linked to the Google query that exposed them.
+- Publisher articles are opened only when discovered through Google Search. The agent checks that the destination is an article-level page and attempts to verify its title and body before treating the text as article evidence.
+- Google result titles/snippets remain discovery leads when the publisher article cannot be verified. They are never presented as verified article evidence.
+- Search rank is not treated as credibility, popularity, market size or proof of demand. PAA questions are not treated as survey data or proof of purchase intent.
+- The agent does not crawl social platforms, use other search engines or RSS feeds, or access private customer messages, lead records or account analytics.
+- Google may rate-limit automated requests or change its page layout. Errors and missing PAA panels are reported; the agent does not silently switch to another search provider.
 
-Limitations: Google News RSS is not a representative market survey. Public-page extraction is best-effort and does not bypass paywalls or access controls. PDF extraction may fail for scanned documents. Semantic relevance does not verify factual truth. Human review of sources and methodology remains mandatory.
+### Reports
+- `reports/content_research.md` — readable market research brief with PAA questions, article links, verification status, service fit and diagnostics.
+- `reports/content_research.json` — structured results for later analysis.
 
-This remains a research-only workflow. It does not change topics.json, the publishing queue, captions, images, approval states, schedules or Meta publishing. Eryxion's publishing cadence remains exactly three posts per week; research opportunities are suggestions, not extra posts. A human must review and approve ideas before they are used.
+This is a research-only agent. It does not generate creatives, write to the publishing queue, approve content, change schedules or publish posts. The publishing cadence remains exactly three posts per week, with human review and approval required before any research idea is used.
