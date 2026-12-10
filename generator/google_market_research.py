@@ -33,6 +33,9 @@ SERPER_URL = "https://google.serper.dev/search"
 SERPER_RETRIES = 2
 # A run is only trusted if at least this share of queries returned results.
 MIN_QUERY_SUCCESS_RATIO = 0.5
+# Social/video pages can never be verified as article text and crowd out real publishers.
+EXCLUDED_RESULT_DOMAINS = ("instagram.com", "facebook.com", "fb.com", "youtube.com", "youtu.be",
+                           "tiktok.com", "twitter.com", "x.com", "pinterest.com")
 
 RESEARCH_AREAS = [
     {"id":"social_media_trends","label":"Social media trends","freshness":"last_30_days",
@@ -44,7 +47,7 @@ RESEARCH_AREAS = [
     {"id":"business_trends","label":"Business and technology trends","freshness":"last_12_months",
      "queries":["India small business trends customer acquisition digital marketing 2026","Indian SMEs AI automation adoption business operations 2026","local service businesses India website online booking WhatsApp customer trends","small business branding website digital presence India trends"],
      "services":["Web design","Digital marketing","AI automation","Branding","Business consulting"]},
-    {"id":"customer_demands","label":"Customer demands and questions","freshness":"last_12_months",
+    {"id":"customer_demands","label":"Customer demands and questions","freshness":"any",
      "queries":["how do small businesses get more customers online in India","how much should a small business spend on Meta Facebook Instagram ads India","do local service businesses need a website to get customers India","how can businesses automate customer enquiries WhatsApp appointments India","how to choose a digital marketing agency for a small business India"],
      "services":["Digital marketing","Meta ads","Web design","AI automation","Business consulting"]},
     {"id":"market_status","label":"Market status and demand signals","freshness":"last_12_months",
@@ -257,7 +260,8 @@ def serper_search(query, freshness):
     api_key = os.environ.get("SERPER_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("SERPER_API_KEY is not set.")
-    payload = {"q": query, "gl": "in", "hl": "en", "num": MAX_RESULTS_PER_QUERY}
+    exclusions = " ".join(f"-site:{d}" for d in ("instagram.com", "facebook.com", "youtube.com"))
+    payload = {"q": f"{query} {exclusions}", "gl": "in", "hl": "en", "num": MAX_RESULTS_PER_QUERY}
     if freshness == "last_30_days":
         payload["tbs"] = "qdr:m"
     elif freshness == "last_12_months":
@@ -286,12 +290,24 @@ def serper_search(query, freshness):
     else:
         raise RuntimeError(f"Serper request failed after retries: {last_error}")
 
-    results = []
-    for rank, item in enumerate(data.get("organic") or [], 1):
-        url = unwrap_google_url(item.get("link") or "")
+    results, dropped = [], []
+    organic = data.get("organic") or []
+    for item in organic:
+        link = (item.get("link") or "").strip()
+        url = unwrap_google_url(link)
         title = clean_text(item.get("title"))
-        if url and title:
-            results.append({"url": url, "title": title[:300], "snippet": clean_text(item.get("snippet"))[:900]})
+        host = (urlparse(url).hostname or "").lower() if url else ""
+        reason = ""
+        if not url:
+            reason = "no_usable_link"
+        elif not title:
+            reason = "no_title"
+        elif any(host == d or host.endswith("." + d) for d in EXCLUDED_RESULT_DOMAINS):
+            reason = "excluded_social_domain"
+        if reason:
+            dropped.append({"reason": reason, "link": link[:160], "title": title[:80]})
+            continue
+        results.append({"url": url, "title": title[:300], "snippet": clean_text(item.get("snippet"))[:900]})
     questions = []
     for item in data.get("peopleAlsoAsk") or []:
         question = clean_text(item.get("question"))
@@ -305,7 +321,11 @@ def serper_search(query, freshness):
         "response_title": "Serper (Google) JSON",
         "response_markers": {"consent_page": False, "captcha_page": False, "javascript_shell": False},
         "parsed_result_count": len(results),
-        "raw_anchor_count": len(data.get("organic") or []),
+        "raw_anchor_count": len(organic),
+        "organic_count": len(organic),
+        "dropped_count": len(dropped),
+        "dropped_samples": dropped[:4],
+        "response_keys": sorted(data.keys())[:12],
         "anchor_samples": [],
         "body_preview": "",
     }
@@ -415,7 +435,7 @@ def collect_google_intelligence():
         "research_window":{"social_media_trends":"Google Search filtered to last 30 days",
                            "current_affairs":"Google Search filtered to last 30 days",
                            "business_trends":"Google Search filtered to last 12 months",
-                           "customer_demands":"Google Search filtered to last 12 months; PAA captured where exposed",
+                           "customer_demands":"Google Search, no date filter (Google hides People also ask on date-filtered searches)",
                            "market_status":"Google Search filtered to last 12 months"},
         "research_areas":[{"id":a["id"],"label":a["label"],"services":a["services"],"query_count":len(a["queries"])} for a in RESEARCH_AREAS],
         "diagnostics":diagnostics,"source_count":len(sources),"verified_article_count":diagnostics["articles_verified"],
@@ -490,6 +510,9 @@ def write_reports(report):
             f"raw anchors: {response.get('raw_anchor_count','n/a')}; "
             f"markers: {markers}"
         )
+        if response.get("dropped_count"):
+            lines.append(f"  - Dropped {response['dropped_count']} of {response.get('organic_count')} results: "
+                         + "; ".join(f"{d['reason']} ({d['link'][:60]})" for d in response.get("dropped_samples", [])))
         for anchor in response.get("anchor_samples", [])[:4]:
             lines.append(f"  - Anchor sample: {anchor.get('title','')[:120]} — {anchor.get('href','')[:240]}")
         if response.get("body_preview"):
