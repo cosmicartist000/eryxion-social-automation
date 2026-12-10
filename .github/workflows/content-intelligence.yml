@@ -36,15 +36,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: python generator/content_analyst.py
       - name: Validate research agent syntax
-        run: python -m py_compile generator/content_research.py
+        run: python -m py_compile generator/content_research.py generator/google_market_research.py
       - name: Test research article resolver
         run: python -m unittest discover -s generator -p 'test_*.py' -v
       - name: Research content opportunities
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          GOOGLE_NEWS_SOCS_COOKIE: ${{ secrets.GOOGLE_NEWS_SOCS_COOKIE }}
-        run: python generator/content_research.py
+        run: python generator/google_market_research.py
       - name: Commit report
         run: |
           git config user.name "github-actions[bot]"
