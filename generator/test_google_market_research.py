@@ -88,6 +88,30 @@ class GoogleSearchParsingTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "automated-traffic challenge"):
             research.google_search("test query", "last_30_days")
 
+    @patch.object(research.requests, "get")
+    def test_google_search_returns_bounded_live_response_diagnostics(self, mock_get):
+        html = """
+        <html><head><title>Google Search</title></head>
+        <body><div>Results for a test query</div>
+        <a href="https://publisher.example/real-story"><h3>Real publisher story about small business</h3></a>
+        </body></html>
+        """
+        response = Mock()
+        response.text = html
+        response.content = html.encode("utf-8")
+        response.status_code = 200
+        response.url = "https://www.google.com/search?q=test"
+        response.raise_for_status.return_value = None
+        mock_get.return_value = response
+
+        results, questions, _, diagnostics = research.google_search("test query", "last_30_days")
+
+        self.assertEqual(len(results), 1)
+        self.assertEqual(diagnostics["raw_anchor_count"], 1)
+        self.assertEqual(diagnostics["anchor_samples"][0]["href"], "https://publisher.example/real-story")
+        self.assertIn("Results for a test query", diagnostics["body_preview"])
+        self.assertLessEqual(len(diagnostics["body_preview"]), 900)
+
     @patch.object(research.time, "sleep")
     @patch.object(research, "google_search")
     @patch.object(research.legacy, "enrich_article")
