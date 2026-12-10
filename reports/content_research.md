@@ -1,10 +1,10 @@
 # Eryxion Market & Content Research — 4.0-google-market-intelligence
 
-- Generated: 2026-12-10T07:04:37.995098+00:00
+- Generated: 2026-12-10T07:13:47.997449+00:00
 - Status: completed
 - Research method: Google Search results + Google People also ask + publisher article verification
-- Unique Google Search results: 43
-- Publisher articles verified: 23
+- Unique Google Search results: 160
+- Publisher articles verified: 28
 - Google People also ask questions captured: 0
 
 > Research only. This agent does not create posts, change the queue, approve content or publish anything.
@@ -53,342 +53,1163 @@
   - Eryxion service fit: Meta ads
   - Geography signal: international
   - Verified article excerpt: Every Meta Ads change that affects your campaigns, updated twice a month. November brought Graph API and Marketing API v27.0, which can switch on Product showcase and wider device reach by default for ads made through the API. Meta can also add promo codes from your website to your ads unless you turn that off in Commerce Manager, and ThruPlay gained a 6-second option. Meta's new ad terms stay on hold into 2027. Below you'll find November and October in full, with action items and upcoming deadlines. Latest Meta Ads News (Updated December 1, 2026) The five November changes most likely to affect your campaigns, newest first: - Nov 17 to 24: Muse shopping reached Australia, Canada, and the UK,
-- **G005 — [Social Media Marketing Trends Businesses Should Prepare](https://www.tryonedigitallabsind.com/blog/social-media-marketing-trends-2027)**
+- **G005 — [Tips and Tools for Using Facebook Ads vs. Instagram Ads](https://www.shopify.com/blog/facebook-ads-vs-instagram-ads)**
+  - Publisher/domain: shopify.com
+  - Google query: 'Meta Ads Instagram advertising updates businesses latest India'; rank: 2
+  - Research status: verified article — verified_title_body_and_article_url
+  - Eryxion service fit: Meta ads
+  - Geography signal: unclear
+  - Verified article excerpt: The vast user base of popular social media platforms like Instagram and Facebook makes social media advertising a compelling option for ecommerce businesses. According to a 2025 Sprout Social report, 80% of marketers plan to double down by allocating marketing budget away from other channels toward social media. According to another 2025 survey, Facebook is the most popular social media platform for marketers, followed closely by Instagram. The platforms share Meta as a parent company and use a unified back end, simplifying the process of running ecommerce ads across both Facebook and Instagram. This unified back end doesn’t mean that ecommerce advertising strategies are the same across both
+- **G006 — [A Guide to Facebook Marketing in 2027](https://www.coursera.org/in/articles/facebook-marketing)**
+  - Publisher/domain: coursera.org
+  - Google query: 'Meta Ads Instagram advertising updates businesses latest India'; rank: 3
+  - Research status: verified article — verified_title_body_and_article_url
+  - Eryxion service fit: 
+  - Geography signal: india
+  - Verified article excerpt: Learn how to build your brand and reach customers using Facebook marketing. Facebook currently has 3.065 billion monthly users [1]. Businesses of all sizes worldwide use Facebookâs platform to market their product or service to prospective customers. Many brands already have a presence on social media to establish credibility. However, as a business decision, Facebook, Instagram, and other platforms can be powerful tools for promoting products and penetrating new markets. Once a strategy and plan are implemented, your brand can benefit from consistent messaging through content marketing and Facebook advertising to reach targeted audiences.Â This article will offer an overview of what Faceboo
+- **G007 — [Social Media Marketing Trends Businesses Should Prepare](https://www.tryonedigitallabsind.com/blog/social-media-marketing-trends-2027)**
   - Publisher/domain: tryonedigitallabsind.com
   - Google query: 'social media consumer behaviour trends India small businesses 2026'; rank: 1
   - Research status: verified article — verified_title_body_and_article_url
   - Eryxion service fit: 
   - Geography signal: unclear
   - Verified article excerpt: Social Media Marketing Trends Businesses Should Prepare for in 2027 Social media marketing continues to evolve as consumer behaviour, content formats and digital technologies change. Discover the important social media marketing trends businesses should prepare for in 2027 to improve brand visibility, customer engagement and business growth. Introduction Social media has become an essential part of how businesses communicate with customers, promote products and build brand recognition. Platforms such as Instagram, Facebook, YouTube and LinkedIn provide businesses with opportunities to reach audiences, develop communities and generate enquiries. However, social media marketing is constantly c
+- **G008 — [12 Major Social Media Trends in 2027](https://www.coursera.org/articles/social-media-trends)**
+  - Publisher/domain: coursera.org
+  - Google query: 'social media consumer behaviour trends India small businesses 2026'; rank: 2
+  - Research status: verified article — verified_title_body_and_article_url
+  - Eryxion service fit: Advertising creatives
+  - Geography signal: unclear
+  - Verified article excerpt: Stay ahead in 2027 with social media marketing insights about artificial intelligence (AI), video production, channel expansion, authentic connections, and more. The latest social media trends include using AI for content creation and marketing analytics, developing short-form videos, and building more authentic connections with followers. Social media trends are emerging patterns, behaviors, features, and content types, and staying informed of them helps you expand your channelâs success. Current social media trends also focus on delivering information and entertainment to followers rather than simply promotional marketing. Relying on influencers to build brand authenticity and personalizin
+- **G009 — [10 Social Media Marketing Trends to Watch in 2027](https://seoily.com/blog/social-media-marketing-trends-2027/)**
+  - Publisher/domain: seoily.com
+  - Google query: 'social media consumer behaviour trends India small businesses 2026'; rank: 3
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Advertising creatives
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The social media trends to plan for in 2027 are AI-assisted content, short-form video, influencer partnerships, social search, social commerce and reporting ...
+- **G077 — [November 2026 Social Media Updates You Need](https://www.finnpartners.com/news-insights/boom-scroll-november-2026-social-media-updates/)**
+  - Publisher/domain: finnpartners.com
+  - Google query: 'India Instagram trends for businesses creators brands 2026'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): LinkedIn opens creator earnings, Instagram tests 90-minute video, TikTok adds in-feed checkout, and Meta faces a $25B ruling. Get Nov 2026 social news.
+- **G078 — [What Is Trending on Instagram in 2026](https://lightreel.ai/blogs/whats-trending-on-instagram)**
+  - Publisher/domain: lightreel.ai
+  - Google query: 'India Instagram trends for businesses creators brands 2026'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Advertising creatives
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Instagram's clearest trend this week is polarization: either ultra-short, loopable Reels or minute-long narrative videos with conflict and proof.
+- **G079 — [24 Top Social Media Platforms and Apps to Grow Your ...](https://buffer.com/resources/social-media-platforms/)**
+  - Publisher/domain: buffer.com
+  - Google query: 'India Instagram trends for businesses creators brands 2026'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): This guide compares 24 social media platforms in 2026, covering their audience sizes, popular content formats, and what they're best suited for. Instagram and ...
+- **G080 — [Top Instagram Reels Trends to Try in 2026 (Updated Weekly)](https://later.com/blog/instagram-reels-trends/)**
+  - Publisher/domain: later.com
+  - Google query: 'India Instagram trends for businesses creators brands 2026'; rank: 8
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Advertising creatives
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Looking for Instagram Reels inspo? Discover your go-to resource for trending Instagram Reels audio & songs to elevate your IG strategy. Updated weekly!
+- **G081 — [Instagram Features: The Ultimate 2027 Plan for Smart Brands](https://www.punkystarfish.com/instagram-features-2027/)**
+  - Publisher/domain: punkystarfish.com
+  - Google query: 'India Instagram trends for businesses creators brands 2026'; rank: 9
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Advertising creatives
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Instagram Features now allows 90-minute videos. Here's how brands can plan long-form content and Clips as Reels for 2027, with formats to try and FAQs.
+- **G082 — [Instagram Reels trends 2027: 20 formats for brands & ...](https://planable.io/blog/instagram-reels-trends/)**
+  - Publisher/domain: planable.io
+  - Google query: 'Instagram Reels trends small businesses India latest'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Advertising creatives
+  - Geography signal: unclear
+  - Google snippet (not verified article text): We've rounded up 20 Reels formats for 2027, if you're a small business owner, this type of Reel might do wonders for your business account. Fits: consultants, ...
+- **G083 — [THE EFFECTIVENESS OF INSTAGRAM REELS AS A ...](https://www.researchgate.net/publication/364286672_THE_EFFECTIVENESS_OF_INSTAGRAM_REELS_AS_A_MODERN_INTERNET_MARKETING_TOOL)**
+  - Publisher/domain: researchgate.net
+  - Google query: 'Instagram Reels trends small businesses India latest'; rank: 9
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Advertising creatives
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The purpose of this article is to study the effectiveness of Instagram reels, one of the modern trends in internet marketing tools. The object of study is ...
+- **G084 — [14 Instagram best practices to grow your audience and reach](https://funnel.io/blog/instagram-ads-best-practices-high-conversion)**
+  - Publisher/domain: funnel.io
+  - Google query: 'Meta Ads Instagram advertising updates businesses latest India'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Meta ads
+  - Geography signal: unclear
+  - Google snippet (not verified article text): In this guide, we walk you through the best practices that can help you address these issues and get more out of your Instagram ads.
+- **G085 — [Meta Ads Updates 2026: November News & Rollout Status](https://admanage.ai/blog/meta-ads-update)**
+  - Publisher/domain: admanage.ai
+  - Google query: 'Meta Ads Instagram advertising updates businesses latest India'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Meta ads
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Instagram creators can now add up to 30 shoppable products in a single Reel, while Facebook is rolling out affiliate partnerships starting with Amazon
+- **G086 — [Meta Ads Agency in India | Facebook and Instagram Ads](https://www.socioshoot.com/performance-marketing/meta-ads/)**
+  - Publisher/domain: socioshoot.com
+  - Google query: 'Meta Ads Instagram advertising updates businesses latest India'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Meta ads, Advertising creatives
+  - Geography signal: unclear
+  - Google snippet (not verified article text): We run Facebook and Instagram campaigns for D2C brands, clinics, schools and B2B companies, built around constant creative testing and clear audience structure.
+- **G087 — [Meta Ads Manager - App Store](https://apps.apple.com/ph/app/meta-ads-manager/id964397083)**
+  - Publisher/domain: apps.apple.com
+  - Google query: 'Meta Ads Instagram advertising updates businesses latest India'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Meta ads
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Create, edit and get insights from ads across the entire Facebook family of apps, including Facebook, Instagram, Messenger, WhatsApp and more.
+- **G088 — [Meta & Instagram Ads Management India](https://www.launcherdesk.com/services/meta-instagram-ads)**
+  - Publisher/domain: launcherdesk.com
+  - Google query: 'Meta Ads Instagram advertising updates businesses latest India'; rank: 8
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Meta ads, Branding
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Facebook and Instagram advertising for Indian businesses. Targeted Meta Ads campaigns that drive leads, sales and brand awareness.
+- **G089 — [Meta Ads Agency in India for Facebook and Instagram Leads](https://muffinmedia.co/meta-ads-agency)**
+  - Publisher/domain: muffinmedia.co
+  - Google query: 'Meta Ads Instagram advertising updates businesses latest India'; rank: 9
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Meta ads
+  - Geography signal: unclear
+  - Google snippet (not verified article text): A Meta ads agency plans, designs and runs paid campaigns on Facebook and Instagram, which Meta runs from one ad account. The work is creative-led: on Meta, ...
+- **G090 — [Social Media Marketing Trends Every Indian Business ...](https://jobistaan.com/social-media-marketing-trends-every-indian-business-should-know-in-2027/)**
+  - Publisher/domain: jobistaan.com
+  - Google query: 'social media consumer behaviour trends India small businesses 2026'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Advertising creatives
+  - Geography signal: unclear
+  - Google snippet (not verified article text): 1. AI-Powered Content Creation Will Grow · 2. Short-Form Videos Will Continue to Dominate · 3. Regional Language Content Will Attract More Customers · 4.
+- **G091 — [the impact of social media on consumer behaviour: trends ...](https://www.researchgate.net/publication/383520229_THE_IMPACT_OF_SOCIAL_MEDIA_ON_CONSUMER_BEHAVIOUR_TRENDS_CHALLENGES_AND_OPPORTUNITIES)**
+  - Publisher/domain: researchgate.net
+  - Google query: 'social media consumer behaviour trends India small businesses 2026'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Social media has fundamentally transformed the landscape of consumer behavior, influencing the way consumers interact with brands, make purchasing decisions ...
+- **G092 — [Social Commerce Market Size, Share & Trends Report, 2034](https://www.fortunebusinessinsights.com/social-commerce-market-107058)**
+  - Publisher/domain: fortunebusinessinsights.com
+  - Google query: 'social media consumer behaviour trends India small businesses 2026'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The market is projected to grow from USD 2.21 billion in 2026 to USD 27.52 billion by 2034, exhibiting a CAGR of 37.04% during the forecast period. North ...
+- **G093 — [How Social Media Marketing Is Changing](https://www.business.com/articles/how-new-age-social-media-marketing-is-changing-and-what-you-need-to-know/)**
+  - Publisher/domain: business.com
+  - Google query: 'social media consumer behaviour trends India small businesses 2026'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): According to Aspire's State of Influencer Marketing 2026 report, nano-influencers, who have between 2,500 and 25,000 followers, average a 6.29 percent ...
+- **G094 — [6 Consumer And Retail Trends That Will Shape Shopping ...](https://www.forbes.com/sites/shelleykohan/2026/11/11/6-consumer-trends-that-will-shape-how-people-shop-in-2027/)**
+  - Publisher/domain: forbes.com
+  - Google query: 'social media consumer behaviour trends India small businesses 2026'; rank: 8
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): From AI shopping agents to Gen Z's desire for real-world connections, discover six consumer trends expected to reshape retail and shopping in 2027.
+- **G095 — [Social Media Trends:What's Hot and What's Not](https://www.simplilearn.com/social-media-trends-article)**
+  - Publisher/domain: simplilearn.com
+  - Google query: 'social media consumer behaviour trends India small businesses 2026'; rank: 9
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Discover top Social Media Trends: From TikTok's rise to Instagram's new features, find out what's trending and how to leverage it for your brand!
 ### Current affairs affecting businesses
 
-- **G006 — [Enterprises by business size](https://www.oecd.org/en/data/indicators/enterprises-by-business-size.html)**
+- **G010 — [Enterprises by business size](https://www.oecd.org/en/data/indicators/enterprises-by-business-size.html)**
   - Publisher/domain: oecd.org
   - Google query: 'India latest business policy economy consumer news MSME digital business'; rank: 1
   - Research status: discovery lead only — 403 Client Error: Forbidden for url: https://www.oecd.org/en/data/indicators/enterprises-by-business-size.html
   - Eryxion service fit: 
   - Geography signal: unclear
   - Google snippet (not verified article text): SMEs are further subdivided into micro enterprises (fewer than 10 employees), small enterprises (10 to 49 employees), medium-sized enterprises (50 to 249 ...
-- **G007 — [Introducing Businesses in ChatGPT](https://openai.com/index/introducing-businesses-chatgpt/)**
-  - Publisher/domain: openai.com
+- **G011 — [Helping Americans Build Wealth Through Small-Business ...](https://www.americanprogress.org/article/executive-summary-helping-americans-build-wealth-through-small-business-growth/)**
+  - Publisher/domain: americanprogress.org
   - Google query: 'India latest government announcements affecting small businesses advertising digital services'; rank: 1
+  - Research status: verified article — verified_title_body_and_article_url
+  - Eryxion service fit: Business consulting
+  - Geography signal: unclear
+  - Verified article excerpt: Small-business ownership is one of the surest pathways to wealth creation and economic mobility. Small businesses are boons for local economies, responsible for nearly half of private sector employment, and have a major role in job creation. Since the COVID-19 pandemic recession, Americans have been applying to start new businesses at historic rates. Yet small businesses are struggling under the Trump administration’s policies, with 75 percent of small-business owners surveyed reporting that the economy in late 2026 is “one of the hardest economies of their careers.” Targeted investments in small businesses are critical to reinvigorate and jumpstart local economies and labor markets, especia
+- **G012 — [India's New E-Commerce Rules for 2027](https://www.ideastoreach.com/india-ecommerce-rules-digital-marketing)**
+  - Publisher/domain: ideastoreach.com
+  - Google query: 'India latest government announcements affecting small businesses advertising digital services'; rank: 2
+  - Research status: verified article — verified_title_body_and_article_url
+  - Eryxion service fit: 
+  - Geography signal: india
+  - Verified article excerpt: Imagine you're searching online for a hotel room. You find one that looks perfect. The location is convenient. The photographs are attractive. The price is ₹4,500 per night. Then a message appears. "Only 2 rooms left!" Another follows. "17 people are viewing this property right now." Suddenly, you're in a hurry. You weren't planning to book immediately. You wanted to compare a few hotels. But what if someone else books the room first? You click. By the time you reach the payment page, the price has increased. There are additional charges. Perhaps travel insurance has already been selected. You didn't ask for it. But you're already halfway through the booking. Do you abandon it? Or do you pay
+- **G013 — [Introducing Businesses in ChatGPT](https://openai.com/index/introducing-businesses-chatgpt/)**
+  - Publisher/domain: openai.com
+  - Google query: 'India latest government announcements affecting small businesses advertising digital services'; rank: 3
   - Research status: verified article — verified_title_body_and_article_url
   - Eryxion service fit: 
   - Geography signal: international
   - Verified article excerpt: Update on December 7, 2026: Businesses can share a direct link to their Business Agent to help answer customer questions. To find your link, navigate to the Overview section in Business Hub(opens in a new window) and click Share your business. Update on November 19, 2026: Ecommerce and online service businesses based outside the U.S. are now eligible to claim their business and publish agents in ChatGPT. Originally published on November 10, 2026 We’re introducing Businesses in ChatGPT in beta, giving businesses a new way to connect with the 1.2 billion people who use ChatGPT each week. Through Business Hub(opens in a new window), businesses can claim their business, manage their information,
-- **G008 — [U.S. Chamber of Commerce](https://www.uschamber.com/)**
+- **G014 — [U.S. Chamber of Commerce](https://www.uschamber.com/)**
   - Publisher/domain: uschamber.com
-  - Google query: 'India latest government announcements affecting small businesses advertising digital services'; rank: 2
+  - Google query: 'India latest government announcements affecting small businesses advertising digital services'; rank: 5
   - Research status: discovery lead only — Google News did not resolve to an article-level publisher URL.
   - Eryxion service fit: 
   - Geography signal: international
   - Google snippet (not verified article text): Together, we'll work for government policies that help you run and grow your business, eliminate bureaucratic barriers, and strengthen America's economy. You'll ...
-- **G009 — [India's AI rulebook: what now and what next?](https://www.freshfields.com/en/our-thinking/blogs/risk-and-compliance/indias-ai-rulebook-what-now-and-what-next-102obmz)**
+- **G015 — [India's AI rulebook: what now and what next?](https://www.freshfields.com/en/our-thinking/blogs/risk-and-compliance/indias-ai-rulebook-what-now-and-what-next-102obmz)**
   - Publisher/domain: freshfields.com
   - Google query: 'India technology regulation data privacy AI policy latest business impact'; rank: 1
   - Research status: verified article — verified_title_body_and_article_url
   - Eryxion service fit: 
   - Geography signal: india
   - Verified article excerpt: India’s AI rulebook: what now and what next? India does not have a standalone AI law. Authorities are applying existing technology, criminal and data protection laws, together with ministry guidance, to AI. They have indicated that more regulation may follow, but its shape is unclear. How India regulates online content Most online content in India is governed by the Information Technology Act 2000 (IT Act) and the 2021 Information Technology Rules (IT Rules). The legal regime is built around “intermediaries”, which are businesses that receive, store or transmit content for others. An intermediary can claim “safe harbour”, which protects it from liability for third-party content on its servic
+- **G016 — [Is your data ready for AI? Why data quality alone is not enough](https://nttdata-solutions.com/bnl/blog/is-your-data-ready-for-ai-why-data-quality-alone-is-not-enough/)**
+  - Publisher/domain: nttdata-solutions.com
+  - Google query: 'India technology regulation data privacy AI policy latest business impact'; rank: 2
+  - Research status: verified article — verified_title_body_and_article_url
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Verified article excerpt: AI-ready data is data that an AI system can use reliably, in context, and within the rules of the business to produce an intended outcome. That definition matters because “Is our data ready for AI?” is often treated as a technical question with a binary answer. In reality, no organization has to make every dataset perfect before it can create value with AI. The more useful question is: Is the data required for this AI use case sufficiently accurate, understandable, accessible, governed, and current for the decision or action we expect AI to make? That distinction changes the investment conversation. Instead of funding an open-ended “data cleanup program,” leaders can prioritize the data doma
+- **G017 — [(PDF) The Legal Implications of Data Protection Laws, AI ...](https://www.researchgate.net/publication/385998726_The_Legal_Implications_of_Data_Protection_Laws_AI_Regulation_and_Cybersecurity_Measures_on_Privacy_Rights_in_2024)**
+  - Publisher/domain: researchgate.net
+  - Google query: 'India technology regulation data privacy AI policy latest business impact'; rank: 3
+  - Research status: discovery lead only — 403 Client Error: Forbidden for url: https://www.researchgate.net/publication/385998726_The_Legal_Implications_of_Data_Protection_Laws_AI_Regulation_and_Cybersecurity_Measures_on_P
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): India's Digital Personal Data Protection Act of 2023, is crucial for boosting consumer confidence and regulating data processing.
+- **G096 — [Techathon 7.0 | Problem Statement 1: AI for every business](https://www.ey.com/en_in/techathon-7/problem-statement-1-ai-for-every-business)**
+  - Publisher/domain: ey.com
+  - Google query: 'India latest business policy economy consumer news MSME digital business'; rank: 2
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Explore Techathon 7.0's First challenge, using voice-first AI to help Indian MSMEs navigate government registrations and compliance requirements.
+- **G097 — [US Economy Shows Resilience as Strong Employment ...](https://worldonomics.in/us-economy-shows-resilience-as-strong-employment-and-consumer-spending-support-growth/)**
+  - Publisher/domain: worldonomics.in
+  - Google query: 'India latest business policy economy consumer news MSME digital business'; rank: 3
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Online shopping, digital payments and personalised services are creating new opportunities for businesses to reach customers and improve operational efficiency.
+- **G098 — [India's 94.7M Small Businesses: Economic Growth ...](https://www.linkedin.com/posts/sumeet-dubey-690565198_indianeconomy-economicgrowth-msme-activity-7531415551269818368-WTDt)**
+  - Publisher/domain: linkedin.com
+  - Google query: 'India latest business policy economy consumer news MSME digital business'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): 83.73% establishments use the internet for business purposes. 79.81% establishments have adopted cashless transactions. These numbers highlight the ...
+- **G099 — [ASEAN member countries sign Digital Economy ...](https://tradetreasurypayments.com/news/asean-member-countries-sign-digital-economy-framework-agreement-in-manila)**
+  - Publisher/domain: tradetreasurypayments.com
+  - Google query: 'India latest business policy economy consumer news MSME digital business'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The agreement aims to facilitate digital payments and cross-border data flows, enable paperless trade, enhance consumer protection, and support electronic ...
+- **G100 — [Marketing and Strategy in India: Adapting to a Diverse and ...](https://www.researchgate.net/publication/400652225_Marketing_and_Strategy_in_India_Adapting_to_a_Diverse_and_Evolving_Market_Environment)**
+  - Publisher/domain: researchgate.net
+  - Google query: 'India latest business policy economy consumer news MSME digital business'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): This paper explores how businesses in India can adapt their marketing strategies to effectively target diverse audiences, leverage digital platforms, and ...
+- **G101 — [The Big Brand Blitz: Are small businesses being pushed ...](https://thesouthfirst.com/opinion/the-big-brand-blitz-are-small-businesses-being-pushed-out-of-the-advertising-space/)**
+  - Publisher/domain: thesouthfirst.com
+  - Google query: 'India latest business policy economy consumer news MSME digital business'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Synopsis: Massive digital ad spending by MNCs is reshaping consumer behaviour, challenging rural shopkeepers, and sidelining small businesses. As MSMEs ...
+- **G102 — [Privacy Rule: Marketing](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/marketing/index.html)**
+  - Publisher/domain: hhs.gov
+  - Google query: 'India latest government announcements affecting small businesses advertising digital services'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The HIPAA Privacy Rule gives individuals important controls over whether and how their protected health information is used and disclosed for marketing ...
+- **G103 — [2027 Banking and Capital Markets Outlook](https://www.deloitte.com/us/en/insights/industry/financial-services/financial-services-industry-outlooks/banking-industry-outlook.html)**
+  - Publisher/domain: deloitte.com
+  - Google query: 'India latest government announcements affecting small businesses advertising digital services'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): US banks enter 2027 poised for growth as AI and digital assets transform the industry. Get the latest financial services research and insights delivered
+- **G104 — [How the City of Barrie is transforming local government ...](https://www.microsoft.com/en-us/microsoft-cloud/blog/government/2026/12/08/frontier-transformation-in-local-government-the-city-of-barrie/)**
+  - Publisher/domain: microsoft.com
+  - Google query: 'India latest government announcements affecting small businesses advertising digital services'; rank: 8
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): See how the City of Barrie uses Microsoft Copilot and AI agents to empower employees, improve public services, and advance responsible AI.
+- **G105 — [E-GATE in West Africa | Helping Small Businesses Access ...](https://www.worldbank.org/en/brief/2026/11/13/e-gate-in-west-africa-helping-small-businesses-access-digital-markets)**
+  - Publisher/domain: worldbank.org
+  - Google query: 'India latest government announcements affecting small businesses advertising digital services'; rank: 9
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): E-GATE (Elevating Global Access Through E-commerce) is a World Bank Group program that helps small and medium-sized enterprises (SMEs) use digital platforms ...
+- **G106 — [14 Types of Advertising](https://www.indeed.com/career-advice/career-development/types-of-advertising)**
+  - Publisher/domain: indeed.com
+  - Google query: 'India latest government announcements affecting small businesses advertising digital services'; rank: 10
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Learn all about the 14 common types of advertising formats that businesses can utilize to reach their target consumers and promote their products and ...
+- **G107 — [The Data Chronicles Podcast and Video Series](https://www.hlc.com/en/publications/the-data-chronicles-podcast-and-video-series)**
+  - Publisher/domain: hlc.com
+  - Google query: 'India technology regulation data privacy AI policy latest business impact'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): India will have a new comprehensive privacy law, which will shake up the data protection world in the region and require companies to rethink their global ...
+- **G108 — [Italy AI Regulation: New Rules and Risks for Businesses](https://www.clearygottlieb.com/news-and-insights/publication-listing/italy-ai-regulation-new-rules-and-risks-for-businesses)**
+  - Publisher/domain: clearygottlieb.com
+  - Google query: 'India technology regulation data privacy AI policy latest business impact'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Other significant changes for businesses concern safeguards for workers in AI-driven decision-making and the protection of trade secrets used in AI training.
+- **G109 — [Nearly seven in ten U.S. businesses report AI failure as ...](https://www.bsigroup.com/en-US/insights-and-media/media-center/press-releases/2026/october/nearly-seven-in-ten-us-businesses-report-ai-failure-as-investment-rises/)**
+  - Publisher/domain: bsigroup.com
+  - Google query: 'India technology regulation data privacy AI policy latest business impact'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Nearly seven in ten (69%) U.S. businesses have experienced an AI failure in the past 12 months, according to new research from BSI.
+- **G110 — [Policy in Practice: State Privacy and AI Rules for Digital ...](https://www.iab.com/events/policy-in-practice-state-privacy-and-ai-rules-for-digital-advertising-workshop/)**
+  - Publisher/domain: iab.com
+  - Google query: 'India technology regulation data privacy AI policy latest business impact'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Privacy and artificial intelligence laws are advancing quickly at the state level, and the digital advertising ecosystem is feeling the impact.
+- **G111 — [Silicon to Sovereignty: China's Bid to Control the AI Stack ...](https://www.uscc.gov/annual-report/2026/chapter-8-silicon-to-sovereignty-chinas-bid-to-control-the-ai-tech-stack)**
+  - Publisher/domain: uscc.gov
+  - Google query: 'India technology regulation data privacy AI policy latest business impact'; rank: 8
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Clear disclosure would help consumers, businesses, and investors assess potential risks to data security, privacy, service reliability, and national security.
+- **G112 — [Comply with India's privacy law by leveraging EU and US ...](https://iapp.org/resources/article/comply-with-indias-privacy-law-by-leveraging-eu-and-us-compliance-programs)**
+  - Publisher/domain: iapp.org
+  - Google query: 'India technology regulation data privacy AI policy latest business impact'; rank: 9
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Substantive obligations under India's DPDPA, including notice and consent, breach notification and data subject rights take effect in May 2027.
 ### Business and technology trends
 
-- **G010 — [Marketing Trends in India 2026: What Will Shape Digital ...](https://clickup.com/blog/marketing-trends-india-2026/)**
+- **G018 — [Marketing Trends in India 2026: What Will Shape Digital ...](https://clickup.com/blog/marketing-trends-india-2026/)**
   - Publisher/domain: clickup.com
   - Google query: 'India small business trends customer acquisition digital marketing 2026'; rank: 1
   - Research status: verified article — verified_title_body_and_article_url
   - Eryxion service fit: Digital marketing
   - Geography signal: india
   - Verified article excerpt: India’s digital economy will cross $1 trillion by 2030, with the bulk of new users and transactions emerging in 2026 and beyond. That’s a lot of smartphones, a lot of internet users, and a lot of people who will ignore your ads if you get it wrong. The basics are shifting. Voice search is taking over because typing is exhausting. Tier-2 cities have buying power that rivals metros. Influencer marketing has gone from Instagram celebrities to your neighbor reviewing mobile phones on YouTube. If your strategy still looks like it did two years ago, you’re already behind. This guide covers digital marketing trends in India, what’s changing, and what you need to do about it. We’ll also look at how 
-- **G011 — [2026 Marketing Statistics, Trends, & Data](https://www.hubspot.com/marketing-statistics)**
+- **G019 — [2026 Marketing Statistics, Trends, & Data](https://www.hubspot.com/marketing-statistics)**
   - Publisher/domain: hubspot.com
   - Google query: 'India small business trends customer acquisition digital marketing 2026'; rank: 2
   - Research status: verified article — verified_title_body_and_article_url
   - Eryxion service fit: 
   - Geography signal: unclear
   - Verified article excerpt: Nothing in marketing sits still. The latest trends, technologies, and tactics are always changing with consumers, culture, and even society. Keeping an eye on the newest marketing statistics is critical to stay competitive and relevant. Whether you’re focused on content marketing, advertising, or marketing tech, I’ve collected the stats you need to connect with your customers. I’ll also dive into search engine optimization, or SEO, so you can see how consumers find information about your brand online. With this info, you can increase your website’s visibility on search engine results pages (SERPs). The following marketing statistics will help you fine-tune your SEO strategy, increase website
-- **G012 — [Digital Marketing Trends 2026: The Future of Business ...](https://www.linkedin.com/pulse/future-digital-marketing-2026-trends-every-business-should-basapati-80ekf)**
-  - Publisher/domain: linkedin.com
+- **G020 — [Top Digital Marketing Trends](https://www.simplilearn.com/online-digital-marketing-trends-article)**
+  - Publisher/domain: simplilearn.com
   - Google query: 'India small business trends customer acquisition digital marketing 2026'; rank: 3
   - Research status: verified article — verified_title_body_and_article_url
-  - Eryxion service fit: Digital marketing, Business consulting
-  - Geography signal: unclear
-  - Verified article excerpt: Introduction The way businesses connect with customers has changed significantly over the past few years. Today, having a good product or service is not enough to succeed in a competitive market. Businesses also need a strong online presence, effective communication, and the right digital marketing strategy to reach their target audience. As we move through 2026, digital marketing is becoming smarter, more personalised, and increasingly technology-driven. Artificial Intelligence (AI), changing search behaviour, short-form videos, social media platforms, and marketing automation are transforming how brands attract customers and generate sales. For small businesses, startups, and established b
-- **G013 — [How Indian SMEs Can Adopt AI in 2026](https://bitpixelcoders.com/blog/how-indian-smes-can-adopt-ai-2026)**
-  - Publisher/domain: bitpixelcoders.com
-  - Google query: 'Indian SMEs AI automation adoption business operations 2026'; rank: 1
-  - Research status: verified article — verified_title_body_and_article_url
-  - Eryxion service fit: 
+  - Eryxion service fit: Digital marketing
   - Geography signal: india
-  - Verified article excerpt: The AI opportunity is no longer the exclusive domain of large enterprises with dedicated data science teams and eight-figure technology budgets. In 2026, the barriers to AI adoption for Indian SMEs have dropped dramatically â and the competitive pressure to adopt has never been higher. The State of AI for Indian SMEs in 2026 - AI tools are now available as affordable SaaS subscriptions â many under â¹10,000/month - Implementation no longer requires data scientists â many solutions are no-code or low-code - ROI timelines have compressed from years to months for well-scoped use cases - India-specific AI solutions now address local language, GST compliance, and SME workflow requirements - The S
-- **G014 — [Why Indian SMEs Are Finally Adopting AI in 2026 ? And ...](https://www.linkedin.com/pulse/why-indian-smes-finally-adopting-ai-2026-whats-holding-rest-back-uoguc)**
-  - Publisher/domain: linkedin.com
+  - Verified article excerpt: TL;DR: Digital marketing is driven by AI-powered personalization, social commerce, voice-enabled discovery, short-form video, AR-based product experiences, and omnichannel engagement. Marketers who embrace automation, interactive content, and data-driven customer journeys will stand out. This guide breaks down the top digital marketing trends shaping consumer behavior and brand growth. Digital marketing trends and strategies are continually evolving, and before you even know it, a new digital marketing trend will be on its way. If time travel were possible, every marketer would fast-forward to the new year for clues on whatâs next in digital marketing. Since we still reside in the age of p
+- **G021 — [AI Automation for SMEs: Use Cases, Cost & ROI (2026) | 7code](https://www.7code.tech/resources/ai-automation-for-smes)**
+  - Publisher/domain: 7code.tech
   - Google query: 'Indian SMEs AI automation adoption business operations 2026'; rank: 2
   - Research status: verified article — verified_title_body_and_article_url
-  - Eryxion service fit: 
-  - Geography signal: mixed
-  - Verified article excerpt: Something has quietly shifted in Indian business over the past 18 months. The conversations we have with founders and operations heads have changed. Two years ago, the question was: "Is AI actually useful for a business like ours?" Today, the question is: "Where do we start?" That is not a small shift. That is a mindset change and the numbers back it up. According to IBM, 59% of enterprise-scale organisations in India now have AI actively in use. Among smaller businesses, 59% of Indian SMBs have already implemented AI-driven solutions in their operations. India's AI market is growing at 25 to 35% per year, and the World Economic Forum estimates AI has the potential to unlock over $500 billio
-- **G015 — [Full article: Exploring paradoxical barriers to AI adoption ...](https://www.tandfonline.com/doi/full/10.1080/13215906.2026.2701701)**
-  - Publisher/domain: tandfonline.com
-  - Google query: 'Indian SMEs AI automation adoption business operations 2026'; rank: 3
-  - Research status: discovery lead only — 403 Client Error: Forbidden for url: https://www.tandfonline.com/doi/full/10.1080/13215906.2026.2701701
-  - Eryxion service fit: 
-  - Geography signal: unclear
-  - Google snippet (not verified article text): by F Shahzad · 2026 · Cited by 4 — Prior studies have noted that SMEs face significant challenges in adopting AI, mainly because of limited data, insufficient technological infrastructure, and ...
-- **G016 — [WhatsApp Business for Local Businesses: Real Use Cases ...](https://www.linkedin.com/pulse/whatsapp-business-local-businesses-real-use-cases-xtnbc)**
+  - Eryxion service fit: AI automation
+  - Geography signal: international
+  - Verified article excerpt: Published 2026-05-12 · Updated 2026-11-13 · 7code AI Engineering Artificial intelligence is no longer the exclusive territory of enterprises with eight-figure technology budgets. In 2026, small and medium-sized enterprises across the UK, EU, and beyond are deploying AI automation across operations, finance, HR, and customer service — and doing so at a cost and speed that would have been unimaginable three years ago. This guide is written for business owners, operations directors, and technology leads at SMEs who want a clear-eyed view of what AI automation actually means in practice: what it can do, what it costs, how long it takes, and how to avoid the pitfalls. 7code builds AI workflow aut
+- **G022 — [WhatsApp Business for Local Businesses: Real Use Cases ...](https://www.linkedin.com/pulse/whatsapp-business-local-businesses-real-use-cases-xtnbc)**
   - Publisher/domain: linkedin.com
   - Google query: 'local service businesses India website online booking WhatsApp customer trends'; rank: 1
   - Research status: verified article — verified_title_body_and_article_url
   - Eryxion service fit: 
   - Geography signal: india
   - Verified article excerpt: SMS? Repetitive E-mails? Outdated! Whatsapp? A perfect solution for upscaling your local business. You will be surprised to know how some local businesses are outdoing the big giants with the help of WhatsApp Business. It adds a touch of personalization with customized greetings and offers that companies like Amazon just cannot compete with. Local Business Marketing Made Easy with WhatsApp Business A hint of technology incorporated with your life’s work is the perfect recipe to skyrocket your success! WhatsApp Business enables users like you to do more than just interact with your customers. The automated journey will make WhatsApp customers go through- CTWAs (Click to Whatsapp Ads) - carous
-- **G017 — [WhatsApp Marketing: The Complete 2026 Guide](https://www.braze.com/resources/articles/whatsapp-marketing)**
+- **G023 — [WhatsApp Marketing: The Complete 2026 Guide](https://www.braze.com/resources/articles/whatsapp-marketing)**
   - Publisher/domain: braze.com
   - Google query: 'local service businesses India website online booking WhatsApp customer trends'; rank: 2
   - Research status: verified article — verified_title_body_and_article_url
   - Eryxion service fit: 
   - Geography signal: unclear
   - Verified article excerpt: Team Braze Contents WhatsApp marketing is the practice of reaching customers with personalized, interactive, two-way conversations on the WhatsApp Business Platform, as part of cross-channel campaigns. WhatsApp is estimated to have reached almost 3.3 billion unique active users worldwide in June 2025, and it's opened more often than any other social media app, with an average daily open rate of 82.7% on Android globally in February 2026. Added to a wider channel mix, WhatsApp has been shown to drive a 190% increase in first purchase rate and a 137% increase in average user lifetime. This guide covers what WhatsApp marketing is, who it's for, the features and formats available, the benefits, 
-- **G018 — [The ultimate guide to WhatsApp Business](https://www.zendesk.com/sg/blog/whatsapp-business/)**
+- **G024 — [The ultimate guide to WhatsApp Business](https://www.zendesk.com/au/blog/messaging-and-chat/apps/whatsapp-business/)**
   - Publisher/domain: zendesk.com
   - Google query: 'local service businesses India website online booking WhatsApp customer trends'; rank: 3
+  - Research status: verified article — verified_title_body_and_article_url
+  - Eryxion service fit: 
+  - Geography signal: international
+  - Verified article excerpt: WhatsApp is the world's most popular messaging platform. But for companies, the Business version unlocks a suite of professional tools. This guide covers everything you need to know to set up, manage, and enhance your brand’s presence on WhatsApp Business. Last updated 12 March 2026 In the era of AI, the demand for seamless, conversational service is at an all-time high. Customers expect to message a brand as easily as they text a friend, and they reward businesses that offer this convenience. Business texting can lead to higher loyalty and faster conversions. Considering this, WhatsApp has become more than just a chat app. Half a billion businesses use WhatsApp Business as a sales or suppor
+- **G025 — [Best Social Media Platforms for Growing Businesses (2027)](https://www.salesforce.com/blog/small-business/best-social-media-platforms-to-grow-business/?bc=OTH)**
+  - Publisher/domain: salesforce.com
+  - Google query: 'small business branding website digital presence India trends'; rank: 2
+  - Research status: verified article — verified_title_body_and_article_url
+  - Eryxion service fit: Business consulting
+  - Geography signal: international
+  - Verified article excerpt: Starting a small and medium-sized businesses (SMBs) today is like setting sail on a journey, where social media serves as the wind in your sails. According to Salesforce research, 48% of customers prefer using social media to learn about small businesses. Social media looks enticing to everyone. But then the reality of social media reels in and it’s not as easy as it seems. This is where artificial intelligence (AI) steps in to help. AI allow small business owners, just like you, to focus on what they do best — running their business. In fact, 75% of marketers are already experimenting with AI or are fully implementing it. Let’s dig in. Why SMBs need social media marketing Social media marke
+- **G113 — [5 trends that will define small-business marketing in 2026](https://americanmarketer.com/2025/12/30/5-trends-that-will-define-small-business-marketing-in-2026/)**
+  - Publisher/domain: americanmarketer.com
+  - Google query: 'India small business trends customer acquisition digital marketing 2026'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): In 2026, integrated reporting that connects promotions to sales and customer behavior will be essential for small businesses looking to optimize ROI.
+- **G114 — [16 Business Trends for 2027: How to Stay Ahead](https://www.coursera.org/articles/business-trends)**
+  - Publisher/domain: coursera.org
+  - Google query: 'India small business trends customer acquisition digital marketing 2026'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: AI automation
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Growing business trends include generative AI, sustainability, subscription-based pricing, and personalized customer experiences.
+- **G115 — [Digital Marketing Trends 2026: The Future of Business ...](https://www.linkedin.com/pulse/future-digital-marketing-2026-trends-every-business-should-basapati-80ekf)**
+  - Publisher/domain: linkedin.com
+  - Google query: 'India small business trends customer acquisition digital marketing 2026'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Discover the top digital marketing trends in 2026, from AI and SEO to GEO, Google Ads, Meta Ads and social media marketing strategies for business growth.
+- **G116 — [7 Digital Marketing Strategies for Small Business That ...](https://sparkndscale.in/7-digital-marketing-strategies-for-small-business-that-actually-work-in-2026/)**
+  - Publisher/domain: sparkndscale.in
+  - Google query: 'India small business trends customer acquisition digital marketing 2026'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): 7 Digital Marketing Strategies for Small Business That Actually Work in 2026 · 1. Build a Strong and Consistent Online Brand · 2. Create Content That Solves ...
+- **G117 — [Digital Marketing Trends & Predictions 2026](https://neilpatel.com/blog/digital-marketing-trends-predictions/)**
+  - Publisher/domain: neilpatel.com
+  - Google query: 'India small business trends customer acquisition digital marketing 2026'; rank: 8
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): In 2026, customer journeys are becoming shorter and increasingly influenced in real time by AI systems. It may seem shocking at first, but it makes sense when ...
+- **G118 — [Marketing Trends: 3 Things to Know for 2026](https://www.salesforce.com/in/blog/marketing-trends/)**
+  - Publisher/domain: salesforce.com
+  - Google query: 'India small business trends customer acquisition digital marketing 2026'; rank: 9
   - Research status: discovery lead only — not_attempted
   - Eryxion service fit: 
   - Geography signal: unclear
-  - Google snippet (not verified article text): Learn how global support teams are using WhatsApp Business to instantly serve customers.
-- **G019 — [Top Social Media Statistics and Trends of 2026 - Business](https://www.forbes.com/advisor/business/social-media-statistics/)**
+  - Google snippet (not verified article text): 1. Successful AI implementation leads 2026 marketing trends · 2. Trustworthy data powers genuine customer connection · 3. Marketers are all in on personalisation.
+- **G119 — [Why Indian SMEs Are Finally Adopting AI in 2026 ? And ...](https://www.linkedin.com/pulse/why-indian-smes-finally-adopting-ai-2026-whats-holding-rest-back-uoguc)**
+  - Publisher/domain: linkedin.com
+  - Google query: 'Indian SMEs AI automation adoption business operations 2026'; rank: 1
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): According to IBM, 59% of enterprise-scale organisations in India now have AI actively in use. Among smaller businesses, 59% of Indian SMBs have already ...
+- **G120 — [Understanding the use of AI among small businesses](https://www.jpmorganchase.com/institute/all-topics/business-growth-and-entrepreneurship/understanding-ai-use-by-small-businesses)**
+  - Publisher/domain: jpmorganchase.com
+  - Google query: 'Indian SMEs AI automation adoption business operations 2026'; rank: 3
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): AI adoption among small businesses has shown a steady upward trend between 2019 and 2025, with a notable uptick in adoption beginning around 2023.2
+- **G121 — [Full article: Exploring paradoxical barriers to AI adoption ...](https://www.tandfonline.com/doi/full/10.1080/13215906.2026.2701701)**
+  - Publisher/domain: tandfonline.com
+  - Google query: 'Indian SMEs AI automation adoption business operations 2026'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): by F Shahzad · 2026 · Cited by 4 — Prior studies have noted that SMEs face significant challenges in adopting AI, mainly because of limited data, insufficient technological infrastructure, and ...
+- **G122 — [AI adoption by small and medium‑sized enterprises](https://www.oecd.org/en/publications/ai-adoption-by-small-and-medium-sized-enterprises_426399c1-en.html)**
+  - Publisher/domain: oecd.org
+  - Google query: 'Indian SMEs AI automation adoption business operations 2026'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): It introduces a taxonomy of SME AI adopters based on digital maturity, complexity of use, and scope of application, with a view to supporting targeted policy ...
+- **G123 — [How Indian SMEs Can Adopt AI in 2026](https://bitpixelcoders.com/blog/how-indian-smes-can-adopt-ai-2026)**
+  - Publisher/domain: bitpixelcoders.com
+  - Google query: 'Indian SMEs AI automation adoption business operations 2026'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): A practical AI adoption roadmap for Indian SMEs in 2026. Phases, common mistakes, quick wins, and funding options — everything to start your AI journey.
+- **G124 — [AI automation statistics 2026: UK adoption, ROI and agents](https://aristral.com/blog/ai-automation-statistics-2026)**
+  - Publisher/domain: aristral.com
+  - Google query: 'Indian SMEs AI automation adoption business operations 2026'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: AI automation
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The Office for National Statistics found 29.7% used at least one AI technology in September 2026, up from 9.4% in September 2023. The government's AI adoption ...
+- **G125 — [AI Marketing for Local Businesses in India - GrowNextAI](https://www.grownextai.com/for/local-businesses)**
+  - Publisher/domain: grownextai.com
+  - Google query: 'local service businesses India website online booking WhatsApp customer trends'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): GrowNextAI is an all-in-one AI marketing platform for Indian local businesses — content, WhatsApp, Google Business, chatbots, ads and automation, in your ...
+- **G126 — [Marketing for Local Service Businesses India | PMG](https://performancemarketingguru.com/industries/local-services/)**
+  - Publisher/domain: performancemarketingguru.com
+  - Google query: 'local service businesses India website online booking WhatsApp customer trends'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): WhatsApp response system — instant acknowledgement, quick quotes, booking confirmations. Mistakes. Missed calls during busy periods with no callback system; Ads ...
+- **G127 — [WhatsApp Business Messaging for Smarter Retail Support](https://www.vonage.com/resources/articles/whatsapp-business-messaging/)**
+  - Publisher/domain: vonage.com
+  - Google query: 'local service businesses India website online booking WhatsApp customer trends'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): WhatsApp Business Messaging is transforming how retail brands deliver customer service by making it faster, more personal, and seamlessly interactive.
+- **G128 — [Technology Articles & Business Insights | Scalopedia](https://scalopedia.com/blog?category=technology)**
+  - Publisher/domain: scalopedia.com
+  - Google query: 'local service businesses India website online booking WhatsApp customer trends'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Mobile apps for offline businesses in India can connect customer discovery, bookings, payments, loyalty, communication, business operations and customer ...
+- **G129 — [Customers — Named Brands & Testimonials](https://ominiflow.com/customers)**
+  - Publisher/domain: ominiflow.com
+  - Google query: 'local service businesses India website online booking WhatsApp customer trends'; rank: 8
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): "Buyers expect instant replies on WhatsApp. We share floor plans, book site visits, and run follow-up sequences for warm leads. One inbox for the whole sales ...
+- **G130 — [WhatsApp Business Platform | Business messaging APIs](https://whatsappbusiness.com/products/business-platform/)**
+  - Publisher/domain: whatsappbusiness.com
+  - Google query: 'local service businesses India website online booking WhatsApp customer trends'; rank: 9
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Grow your business with WhatsApp Business Platform. Connect with WhatsApp users to enhance customer experiences, drive sales and build valuable ...
+- **G131 — [Social Media Marketing: The Ultimate Guide for Businesses](https://www.forbes.com/advisor/business/social-media-marketing/)**
   - Publisher/domain: forbes.com
   - Google query: 'small business branding website digital presence India trends'; rank: 1
   - Research status: discovery lead only — not_attempted
   - Eryxion service fit: 
   - Geography signal: unclear
-  - Google snippet (not verified article text): Discover 2026 social media statistics on platform growth, user behavior, advertising and marketing trends shaping businesses today.
+  - Google snippet (not verified article text): Learn how to create an effective social media marketing plan to grow your brand, engage your audience and boost sales.
+- **G132 — [GrowthZee | Best Digital Marketing Company in India](https://growthzee.com/blogs)**
+  - Publisher/domain: growthzee.com
+  - Google query: 'small business branding website digital presence India trends'; rank: 3
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Stay ahead in 2026 with top digital marketing trends—AI, voice search, short videos & data-driven strategies to grow your brand and boost ROI effectively. Admin.
+- **G133 — [How to build a winning social media branding strategy](https://www.adobe.com/express/learn/blog/social-media-branding-strategy)**
+  - Publisher/domain: adobe.com
+  - Google query: 'small business branding website digital presence India trends'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Branding
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Build a memorable brand on social media with proven strategies for content planning, audience engagement, visual consistency, and growth.
+- **G134 — [9 Top Marketing Trends of 2027](https://www.coursera.org/articles/marketing-trends)**
+  - Publisher/domain: coursera.org
+  - Google query: 'small business branding website digital presence India trends'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Some of the top marketing trends include utilizing artificial intelligence, short-form video content, and user-generated content. Digital marketing trends ...
 ### Customer demands and questions
 
-- **G020 — [11 Free Advertising Ideas For Small Businesses That ...](https://www.salesforce.com/blog/small-business/free-advertising-ideas-for-small-business/?bc=OTH)**
-  - Publisher/domain: salesforce.com
-  - Google query: 'how do small businesses get more customers online in India'; rank: 1
-  - Research status: verified article — verified_title_body_and_article_url
-  - Eryxion service fit: Business consulting
-  - Geography signal: unclear
-  - Verified article excerpt: Whether you’re a founder doing it all yourself or a lean crew wearing every hat, experimentation in what works for you is a great idea. These free advertising ideas are built for businesses like yours — the ones growing fast. From building real brand awareness to reaching customers who actually want what you got, these free advertising tactics prove that a smaller budget doesn’t mean a smaller impact. Top 11 free advertising ideas for your small business So, how do you actually spread the word without spending a cent? The answer: a mix of smart, practical ideas that help you show up where your customers are. You need to focus on what works with the time and tools you have. Let’s begin with o
-- **G021 — [How much budget is okay when you're starting off with FB ...](https://www.reddit.com/r/FacebookAds/comments/1crpmnt/how_much_budget_is_okay_when_youre_starting_off/)**
+- **G026 — [How Can a Small Business Get More Customers Online in India? : r/DigitalMarketing](https://www.reddit.com/r/DigitalMarketing/comments/1x99cv7/how_can_a_small_business_get_more_customers/)**
   - Publisher/domain: reddit.com
-  - Google query: 'how much should a small business spend on Meta Facebook Instagram ads India'; rank: 1
-  - Research status: discovery lead only — 403 Client Error: Blocked for url: https://www.reddit.com/r/FacebookAds/comments/1crpmnt/how_much_budget_is_okay_when_youre_starting_off/
-  - Eryxion service fit: 
-  - Geography signal: unclear
-  - Google snippet (not verified article text): If I say I have a $30 per day budget, is it good enough?
-- **G022 — [How Much Should You Spend on Meta Ads? A Budget ...](https://www.alloramedia.us/blog/meta-ads-budget-small-business)**
-  - Publisher/domain: alloramedia.us
-  - Google query: 'how much should a small business spend on Meta Facebook Instagram ads India'; rank: 2
+  - Google query: 'how do small businesses get more customers online in India'; rank: 1
+  - Research status: discovery lead only — 403 Client Error: Blocked for url: https://www.reddit.com/r/DigitalMarketing/comments/1x99cv7/how_can_a_small_business_get_more_customers/
+  - Eryxion service fit: Web design, Business consulting
+  - Geography signal: india
+  - Google snippet (not verified article text): Social media: Share useful content and build trust with your audience. Website optimization: Make sure visitors can quickly understand your ...
+- **G027 — [How Digital Marketing Helps Small Businesses Grow Online in India - E-Works](https://e-works.in/blogs/how-digital-marketing-helps-small-businesses-grow-online-india)**
+  - Publisher/domain: e-works.in
+  - Google query: 'how do small businesses get more customers online in India'; rank: 2
   - Research status: verified article — verified_title_body_and_article_url
-  - Eryxion service fit: Meta ads
-  - Geography signal: unclear
-  - Verified article excerpt: How Much Should You Spend on Meta Ads? A Budget Guide for Small Businesses Honest breakdown of Facebook and Instagram ad costs for small businesses: what to expect, how to set your budget, and how to scale what's working. By Jared Saucier August 12, 2025 9 min read What Meta Ads Actually Cost "How much should I spend on Facebook and Instagram ads?" is the question we get asked most. Unlike search-based advertising where you pay per click and costs can spiral quickly, Meta Ads work on an impression-based auction system. You pay to show your ad to a specific audience, and costs are measured in CPM (cost per thousand impressions) and cost per result (leads, messages, calls). The good news: Meta
-- **G023 — [How much should a small business spend on Meta Ads per ...](https://www.quora.com/How-much-should-a-small-business-spend-on-Meta-Ads-per-month)**
+  - Eryxion service fit: Digital marketing, Business consulting
+  - Geography signal: india
+  - Verified article excerpt: It may have been moved or unpublished. The latest articles are one click away. Self-paced video, an AI-graded exam and a certificate with your name. Courses start at ₹499 and end with an AI-graded exam and a certificate you can verify. Mentor calls are from ₹15 per minute and open once you finish 25% of any course. Learn a skill, upskill with real mentors, get certified and earn from wallet‑funded work.
+- **G028 — [How to Get More Customers Online in India: 10 Proven Digital Marketing Strategies](https://iamnareshkumar.com/how-to-get-more-customers-online-in-india-10-proven-digital-marketing-strategies/)**
+  - Publisher/domain: iamnareshkumar.com
+  - Google query: 'how do small businesses get more customers online in India'; rank: 3
+  - Research status: verified article — verified_title_body_and_article_url
+  - Eryxion service fit: Digital marketing, Web design
+  - Geography signal: india
+  - Verified article excerpt: Introduction Today, your next customer could be searching for your product or service on Google, watching a video on YouTube, scrolling through Instagram, or asking for recommendations on WhatsApp. For Indian businesses, having an online presence is no longer optional. Whether you own a local shop, service business, startup, consultancy, restaurant, coaching business, or personal brand, digital marketing can help you reach more potential customers and grow your business. But simply creating a Facebook or Instagram account is not enough. You need a clear digital marketing strategy that helps people discover your business, trust your brand, contact you, and eventually become customers. Here ar
+- **G029 — [5 Digital Marketing Strategies for Small Businesses in India (2026)](https://www.socialee.in/5-digital-marketing-strategies-for-small-businesses-in-india-2026/)**
+  - Publisher/domain: socialee.in
+  - Google query: 'how do small businesses get more customers online in India'; rank: 4
+  - Research status: verified article — verified_title_body_and_article_url
+  - Eryxion service fit: Digital marketing, Business consulting
+  - Geography signal: india
+  - Verified article excerpt: Want to hear a mind boggling stat? Over 90% of MSMEs in India have adopted digital payments, but only 13% actively use digital marketing or e-commerce to reach customers. This gap is the size of a canyon. And if you’re a small business owner, that canyon is either your biggest risk or your biggest opportunity. Most small businesses in India are digitally capable now. They take UPI payments, they have a WhatsApp Business number, maybe an Instagram page that hasn’t been updated since Diwali 2023. What they don’t have is a plan for actually using digital channels to bring in customers. Let’s understand why digital marketing matters more than ever for small businesses and five strategies worth y
+- **G030 — [How to Get More Customers Online for Your Small Business in India](https://dlminds.com/blog/get-more-customers-online-small-business-india)**
+  - Publisher/domain: dlminds.com
+  - Google query: 'how do small businesses get more customers online in India'; rank: 5
+  - Research status: verified article — verified_title_body_and_article_url
+  - Eryxion service fit: Web design, Business consulting
+  - Geography signal: india
+  - Verified article excerpt: For most Indian small business owners, the question is not whether to go digital — it is where to start and what actually works. With limited time and budget, every rupee and hour spent on marketing needs to return something real. Here are the highest-impact steps, in order of priority. Step 1: Claim and Optimise Your Google Business Profile (Free) This is the single most impactful thing most Indian businesses can do this week. A verified Google Business Profile puts you on Google Maps and in local search results. Customers searching "plumber in Nashik" or "CA near me" see you. Set it up at business.google.com — it takes 30 minutes and is completely free. Step 2: Build or Fix Your Website A 
+- **G031 — [How can small business owners in India get more customers online without spending much on ads?](https://www.quora.com/How-can-small-business-owners-in-India-get-more-customers-online-without-spending-much-on-ads)**
   - Publisher/domain: quora.com
+  - Google query: 'how do small businesses get more customers online in India'; rank: 6
+  - Research status: discovery lead only — 403 Client Error: Forbidden for url: https://www.quora.com/How-can-small-business-owners-in-India-get-more-customers-online-without-spending-much-on-ads
+  - Eryxion service fit: Business consulting
+  - Geography signal: india
+  - Google snippet (not verified article text): How can small business owners in India get more customers online without spending much on ads?
+- **G032 — [How to Get Clients for Your Small Business in India: 12 Methods That Work | CloudNath](https://www.cloudnath.com/blog/how-to-get-clients-for-small-business-india)**
+  - Publisher/domain: cloudnath.com
+  - Google query: 'how do small businesses get more customers online in India'; rank: 7
+  - Research status: discovery lead only — excluded_promotional_or_listicle_source
+  - Eryxion service fit: Business consulting
+  - Geography signal: india
+  - Google snippet (not verified article text): The fastest low-cost ways to get clients for a small business in India are: complete your Google Business Profile and collect reviews, ask existing customers for referrals, use WhatsApp to stay in touch, build simple pages for each service and area on your website, and partner with businesses that serve the same customers. Use paid ads only after these are working. 1. Complete Your Google Business Profile When people search "[your service] near me", Google shows the Maps results first. A complete profile with the right category, photos, hours, services and regular posts is the single biggest free source of local customers. See our Google Business Profile guide. 2. Ask Every Happy Customer fo
+- **G033 — [Digital Marketing for Small Businesses in India: How to Get More Customers](https://digitalclimber.online/digital-marketing-for-small-businesses-in-india/)**
+  - Publisher/domain: digitalclimber.online
+  - Google query: 'how do small businesses get more customers online in India'; rank: 8
+  - Research status: verified article — verified_title_body_and_article_url
+  - Eryxion service fit: Digital marketing, Business consulting
+  - Geography signal: india
+  - Verified article excerpt: If you run a shop or service business, digital marketing for small businesses in India is the fastest way to reach customers who are already searching for you. Think about the last time you needed a plumber, a tailor, or a good sweet shop in a new area. First, you probably picked up your phone and searched. Your customers do the same, every day. The good news is that you don’t need a big budget or a big team. Instead, you need a clear plan and a little consistency. In this guide, we will look at simple steps you can start this week. Whether you run a kirana store in Lucknow, a boutique in Jaipur, or a coaching centre in Pune, these steps will work for you. Why Digital Marketing for Small Bus
+- **G034 — [How Online Marketing Helps Small Businesses Thrive in India](https://www.linkedin.com/pulse/how-online-marketing-helps-small-businesses-thrive-6vlvc)**
+  - Publisher/domain: linkedin.com
+  - Google query: 'how do small businesses get more customers online in India'; rank: 9
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing, Web design, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): This marketing includes various online platforms like email, websites, search engines, and social media to communicate with target customers.
+- **G035 — [Facebook & Instagram Ads Cost in India: Budget, Cost per Lead and GST (2026) - Orizova](https://orizovadigital.co.in/blog/meta-ads-cost-india)**
+  - Publisher/domain: orizovadigital.co.in
+  - Google query: 'how much should a small business spend on Meta Facebook Instagram ads India'; rank: 2
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Meta ads, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Small businesses typically pay about ₹8,000–₹25,000 a month as a management fee, separate from the ad budget paid to Meta.
+- **G036 — [Meta Ads Budget for Small Businesses in India: 2026 Guide](https://inflexmedia.com/blogs/meta-ads-budget-in-india/)**
+  - Publisher/domain: inflexmedia.com
   - Google query: 'how much should a small business spend on Meta Facebook Instagram ads India'; rank: 3
-  - Research status: discovery lead only — 403 Client Error: Forbidden for url: https://www.quora.com/How-much-should-a-small-business-spend-on-Meta-Ads-per-month
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Meta ads, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The average cost per click (CPC) for Facebook and Instagram Ads in India usually falls between ₹2 and ₹25, with most small business campaigns ...
+- **G037 — [Meta Ads Price in India 2026: Cost Per Day, CPM & CPC](https://www.globewick.com/blog/meta-ads-cost-in-india)**
+  - Publisher/domain: globewick.com
+  - Google query: 'how much should a small business spend on Meta Facebook Instagram ads India'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Meta ads, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Most small businesses test with ₹500 to ₹1,000 a day, and brands optimising for purchases usually need ₹2,000 to ₹5,000 a day or more per ...
+- **G038 — [How much should a small business spend on Meta Ads per month?](https://www.quora.com/How-much-should-a-small-business-spend-on-Meta-Ads-per-month)**
+  - Publisher/domain: quora.com
+  - Google query: 'how much should a small business spend on Meta Facebook Instagram ads India'; rank: 5
+  - Research status: discovery lead only — not_attempted
   - Eryxion service fit: Meta ads, Business consulting
   - Geography signal: unclear
   - Google snippet (not verified article text): How much should a small business spend on Meta Ads per month?
-- **G024 — [Do small local businesses really need a website if they ...](https://www.reddit.com/r/smallbusiness/comments/1tkvle1/do_small_local_businesses_really_need_a_website/)**
+- **G039 — [Facebook & Instagram Ad Cost Calculator India 2026](https://bizeract.com/tools/meta-ad-cost-estimator)**
+  - Publisher/domain: bizeract.com
+  - Google query: 'how much should a small business spend on Meta Facebook Instagram ads India'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): This free Meta ad cost estimator uses India-specific CPM and CPL benchmarks to give you a realistic budget forecast before you commit spend. Enter your budget, ...
+- **G040 — [Minimum Budget for Facebook Ads in India: A Meta Guide - Consumeit](https://www.consumeit.in/blog/meta-ads-budget-india.html)**
+  - Publisher/domain: consumeit.in
+  - Google query: 'how much should a small business spend on Meta Facebook Instagram ads India'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Meta ads
+  - Geography signal: unclear
+  - Google snippet (not verified article text): a small budget ₹100 ₹700 ₹21,000 Message or enquiry campaigns may sit around here for some businesses, or far above it ₹300 ₹2,100 ₹63,000
+- **G041 — [How much budget do you need for Facebook ads? A guide for small businesses in India](https://socialbaniya.com/blog/how-much-budget-facebook-ads-small-business-india)**
+  - Publisher/domain: socialbaniya.com
+  - Google query: 'how much should a small business spend on Meta Facebook Instagram ads India'; rank: 8
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Meta ads, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Ours is ₹10,000 a month for Meta Ads, plus GST, a month in ad budget, As a rule of thumb, an ad set needs about 50 results in a week; We start ...
+- **G042 — [How Much Should a Small Business Spend on Meta Ads](https://dizispark.com/how-much-should-a-small-business-spend-on-meta-ads/)**
+  - Publisher/domain: dizispark.com
+  - Google query: 'how much should a small business spend on Meta Facebook Instagram ads India'; rank: 9
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Meta ads, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Businesses testing Meta Ads for the very first time should expect to spend around ₹9,000 to ₹15,000 a month, focused on a single offer and audience. This ...
+- **G043 — [How can I find right businesses that want websites? : r/Entrepreneur](https://www.reddit.com/r/Entrepreneur/comments/1ablior/how_can_i_find_right_businesses_that_want_websites/)**
   - Publisher/domain: reddit.com
   - Google query: 'do local service businesses need a website to get customers India'; rank: 1
-  - Research status: discovery lead only — 403 Client Error: Blocked for url: https://www.reddit.com/r/smallbusiness/comments/1tkvle1/do_small_local_businesses_really_need_a_website/
+  - Research status: discovery lead only — not_attempted
   - Eryxion service fit: Web design
   - Geography signal: unclear
-  - Google snippet (not verified article text): If you don't have a website, Google has nothing to crawl and therefore nothing to present users when they search for a business in their area.
-- **G025 — [Why Local SEO Services in India are Important for Small ...](https://deezyvaasdev.com/blogs/why-seo-is-important-for-small-businesses/?srsltid=AY6E9610b4EkQshd6WEo3ZjY3mTlXvc_Fyeo6qQOUPx3I3nqzQB_-qiy)**
-  - Publisher/domain: deezyvaasdev.com
+  - Google snippet (not verified article text): I've recently started a new business to sell websites to businesses. I've been cold emailing and cold calling for the last two weeks selling free websites ...
+- **G044 — [Why Every Small Business in India Needs a Website in 2026](https://www.rs999.in/blog/why-every-small-business-in-india-needs-a-website-in-2026)**
+  - Publisher/domain: rs999.in
   - Google query: 'do local service businesses need a website to get customers India'; rank: 2
-  - Research status: verified article — verified_title_body_and_article_url
-  - Eryxion service fit: Web design, Business consulting
-  - Geography signal: india
-  - Verified article excerpt: In today’s world, the internet is really important for businesses to do well. SEO services for small businesses is very important to get growth. There are many websites on the internet it is hard for people to find what they are looking for. SEO helps people find businesses when they search for things online. This article is about why SEO is so important for small businesses. It also talks about how using SEO services in India can be very good for them. SEO is like a map that helps people find businesses on the internet. Small businesses need SEO to get people to visit their websites. The competition is getting really tough for businesses. They have a time standing out from the rest.. There 
-- **G026 — [Why Every Small Business Needs a Website (Even If You' ...](https://themarcgroupinc.com/why-every-small-business-needs-a-website/)**
-  - Publisher/domain: themarcgroupinc.com
-  - Google query: 'do local service businesses need a website to get customers India'; rank: 3
-  - Research status: verified article — verified_title_body_and_article_url
+  - Research status: discovery lead only — not_attempted
   - Eryxion service fit: Web design, Business consulting
   - Geography signal: unclear
-  - Verified article excerpt: Why Every Small Business Needs a Website (Even If You’re Active on Social Media) If you run a small business, chances are you’ve already set up a Facebook page, Instagram account, or even a TikTok profile to connect with your customers. And that’s a smart move — social media is a powerful tool for engagement. But here’s the big question many business owners still ask: “Do I really need a website if I already use social media?” The answer is a definite yes. A website isn’t just another digital asset — it’s the foundation of your online presence. While social media is great for visibility and community, your website is where trust is built, customers take action, and results are measured. Here
-- **G027 — [How to Automate WhatsApp Messages for Business (2026)](https://www.focuslinktech.com/blog/automate-whatsapp-messages-business)**
-  - Publisher/domain: focuslinktech.com
+  - Google snippet (not verified article text): +−Do local offline businesses in India really need a website? Yes. Most consumers search online for local services ('near me' searches) ...
+- **G045 — [Does having a website really make a difference for small businesses ...](https://www.quora.com/Does-having-a-website-really-make-a-difference-for-small-businesses-especially-in-terms-of-SEO-Im-running-a-small-business-and-considering-building-a-website-but-Im-not-sure-how-much-it-actually-helps-with)**
+  - Publisher/domain: quora.com
+  - Google query: 'do local service businesses need a website to get customers India'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Web design, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): It's absolutely essential for any small local business that wants to attract more paying customers from online traffic. If you have a Google ...
+- **G046 — [Do I Need a Website for My Business? Pros + Cons Explained (2025)](https://www.shopify.com/in/blog/do-i-need-a-website-for-my-business)**
+  - Publisher/domain: shopify.com
+  - Google query: 'do local service businesses need a website to get customers India'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Web design
+  - Geography signal: unclear
+  - Google snippet (not verified article text): A good business website acts as a digital storefront and a central hub, attracting potential clients and serving the customers you already have.
+- **G047 — [Why Small Businesses Need a Website | Grow Vyapar](https://growvyapar.in/why-small-businesses-need-a-website)**
+  - Publisher/domain: growvyapar.in
+  - Google query: 'do local service businesses need a website to get customers India'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Web design, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): For a small business, a professionally designed and SEO-friendly website can help build credibility, reach new customers, generate enquiries, ...
+- **G048 — [4 Best reasons Why Every Small Business Needs a Website](https://souvix.in/why-every-small-business-needs-a-website/)**
+  - Publisher/domain: souvix.in
+  - Google query: 'do local service businesses need a website to get customers India'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing, Web design, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Every small business needs a website because it improves online visibility, builds trust, and helps attract customers through Google search.
+- **G049 — [Does a Local Business Need a Website? Honest Guide India](https://wordsmithcreations.in/blog/why-even-local-businesses-need-a-website-in-2023)**
+  - Publisher/domain: wordsmithcreations.in
+  - Google query: 'do local service businesses need a website to get customers India'; rank: 8
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Web design
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The short answer. Yes, most local businesses benefit from a website, but not always on day one. If you run a shop, clinic, coaching centre ...
+- **G050 — [Small Business Website: Building a Strong Online Presence](https://www.esds.co.in/blog/small-business-website-building-a-strong-online-presence/)**
+  - Publisher/domain: esds.co.in
+  - Google query: 'do local service businesses need a website to get customers India'; rank: 9
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Web design, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Having a small new business idea is great, however, for a small business to succeed in the digital age, having a strong online presence is essential.
+- **G051 — [WhatsApp Automation for Business: 5 Practical Uses](https://lamppostdigital.in/blog/whatsapp-automation-for-business-uses/)**
+  - Publisher/domain: lamppostdigital.in
   - Google query: 'how can businesses automate customer enquiries WhatsApp appointments India'; rank: 1
-  - Research status: verified article — verified_title_body_and_article_url
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Businesses that work through appointments can use WhatsApp to guide a customer from an initial request to a confirmed booking. The conversation ...
+- **G052 — [I want to automate my booking process via whatsapp. Anyone has done it? : r/IndiaBusiness](https://www.reddit.com/r/IndiaBusiness/comments/1y8eyn6/i_want_to_automate_my_booking_process_via/)**
+  - Publisher/domain: reddit.com
+  - Google query: 'how can businesses automate customer enquiries WhatsApp appointments India'; rank: 2
+  - Research status: discovery lead only — not_attempted
   - Eryxion service fit: AI automation
-  - Geography signal: india
-  - Verified article excerpt: Be honest. How many WhatsApp messages did you reply to late last night? For most Indian businesses, WhatsApp isn’t just a messaging app. It’s the shop counter, the enquiry desk, the order book and the complaints department, all on one phone that is usually with the owner. And the same questions keep coming. “Price kya hai?” “Timing?” “Location bhejo.” “Appointment milega kal?” You don’t have to type those answers 50 times a day. Here’s how to automate WhatsApp, starting free and going all the way to a full chatbot. Option 1: The free WhatsApp Business app If you’re still running your business on normal WhatsApp, switch to the free WhatsApp Business app first. It has basic automation built in
-- **G028 — [How to Pick the Best Digital Marketing Agency in India](https://www.linkedin.com/pulse/how-pick-best-digital-marketing-agency-india-idigitalise-oioqf)**
-  - Publisher/domain: linkedin.com
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Hi, I don't know from where to start my research for the proper way or vender as most of the youtube video and reddit posts are full promotions. I ...
+- **G053 — [WhatsApp Automation for Business in India - Outlier Labs](https://outlierlabs.in/blog/whatsapp-automation-for-business-in-india)**
+  - Publisher/domain: outlierlabs.in
+  - Google query: 'how can businesses automate customer enquiries WhatsApp appointments India'; rank: 3
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: AI automation
+  - Geography signal: unclear
+  - Google snippet (not verified article text): What WhatsApp automation can do for businesses in India: enquiries, bookings, order updates, follow-ups, and how to automate without losing ...
+- **G054 — [WhatsApp Automation: The Complete Guide for Small Businesses (2026) | Incoweb](https://incoweb.in/blog/whatsapp-automation-guide)**
+  - Publisher/domain: incoweb.in
+  - Google query: 'how can businesses automate customer enquiries WhatsApp appointments India'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): WhatsApp automation helps businesses handle repetitive communication automatically, organise enquiries and make sure customers receive timely ...
+- **G055 — [WhatsApp Customer Support Automation for Indian Businesses: Cut Response Times & Handle More Queries (2026)](https://wabb.in/blogs/whatsapp-customer-support-automation-india)**
+  - Publisher/domain: wabb.in
+  - Google query: 'how can businesses automate customer enquiries WhatsApp appointments India'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): 60–75% of customer support queries at most Indian businesses can be resolved automatically by a WhatsApp chatbot, without a human agent.
+- **G056 — [WhatsApp Lead Automation in India: Complete Business Guide](https://optimantix.com/blog/whatsapp-lead-automation-india)**
+  - Publisher/domain: optimantix.com
+  - Google query: 'how can businesses automate customer enquiries WhatsApp appointments India'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: AI automation
+  - Geography signal: unclear
+  - Google snippet (not verified article text): WhatsApp lead automation allows businesses to organize incoming enquiries, send appropriate automated responses, manage follow-up reminders, and connect ...
+- **G057 — [WhatsApp Automation for Business: What to Automate First - Brand Profile](https://brandprofile.in/blog/whatsapp-automation-for-business/)**
+  - Publisher/domain: brandprofile.in
+  - Google query: 'how can businesses automate customer enquiries WhatsApp appointments India'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: AI automation
+  - Geography signal: unclear
+  - Google snippet (not verified article text): WhatsApp automation means letting software send the routine messages so that no customer waits and your team handles the conversations that need ...
+- **G058 — [WhatsApp Appointment Booking Automation India 2026](https://richautomate.in/blog/whatsapp-appointment-booking-automation-india-2026)**
+  - Publisher/domain: richautomate.in
+  - Google query: 'how can businesses automate customer enquiries WhatsApp appointments India'; rank: 8
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): WhatsApp appointment booking automation lets Indian clinics, salons and services confirm, remind and reschedule bookings in-chat — cutting no- ...
+- **G059 — [How to Choose a Digital Marketing Agency: 10 Questions](https://bigtrunk.co.in/how-to-choose-digital-marketing-agency-india-blog/)**
+  - Publisher/domain: bigtrunk.co.in
   - Google query: 'how to choose a digital marketing agency for a small business India'; rank: 1
   - Research status: discovery lead only — not_attempted
   - Eryxion service fit: Digital marketing
   - Geography signal: unclear
-  - Google snippet (not verified article text): Looking for the best digital marketing agency in India? This guide covers agency types, pricing, services, and mistakes to avoid before ...
-- **G029 — [Outsource Digital Marketing to India: Agencies Compared](https://hustlemarketers.com/top-digital-marketing-agencies-india/)**
-  - Publisher/domain: hustlemarketers.com
+  - Google snippet (not verified article text): 1. What do you need to know about my business first? · 2. Who will actually work on my account? · 3. Which services do you recommend for my goal, ...
+- **G060 — [How to Pick the Best Digital Marketing Agency in India - Pink lemonade](https://www.pinklemonade.in/blogs/how-to-pick-best-digital-marketing-agency-india/)**
+  - Publisher/domain: pinklemonade.in
   - Google query: 'how to choose a digital marketing agency for a small business India'; rank: 2
   - Research status: discovery lead only — not_attempted
   - Eryxion service fit: Digital marketing
   - Geography signal: unclear
-  - Google snippet (not verified article text): The right agency for a startup is the one that matches your first growth channel and budget. If you need paid ads or SEO that produce leads and ...
-- **G030 — [I want to start my own marketing agency. What steps do ...](https://www.reddit.com/r/DigitalMarketing/comments/1gllfsj/i_want_to_start_my_own_marketing_agency_what/)**
-  - Publisher/domain: reddit.com
+  - Google snippet (not verified article text): 1. Your Business Needs and Goals 2. Look for Industry Experience and Expertise 3. Evaluate Their Online Presence 4. Assess Their Approach and ...
+- **G061 — [How to Choose the Best Digital Marketing Agency in India (2026 Guide)](https://www.crspl.io/blog/how-to-choose-the-best-digital-marketing-agency-in-india)**
+  - Publisher/domain: crspl.io
   - Google query: 'how to choose a digital marketing agency for a small business India'; rank: 3
   - Research status: discovery lead only — not_attempted
-  - Eryxion service fit: 
+  - Eryxion service fit: Digital marketing
   - Geography signal: unclear
-  - Google snippet (not verified article text): I don’t want to work for others forever—I want to be my own boss.
+  - Google snippet (not verified article text): Some Key Factors to Choose the Best Digital Marketing Agency in India · Monthly retainers · Project-based pricing · Performance-based pricing. In ...
+- **G062 — [Small Business Guide to Hiring a Digital Marketing Agency India](https://webbitech.com/index.php/blog-details/small-business-guide-to-hiring-a-digital-marketing-agency-india)**
+  - Publisher/domain: webbitech.com
+  - Google query: 'how to choose a digital marketing agency for a small business India'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Introduction: Why Small Businesses in India Need Digital Marketing; Understanding What a Digital Marketing Agency Actually Does.
+- **G063 — [How to Choose the Right Digital Marketing Provider for Your Business (2026 Guide)](https://upgrowth.in/choose-digital-marketing-provider-company/)**
+  - Publisher/domain: upgrowth.in
+  - Google query: 'how to choose a digital marketing agency for a small business India'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Look for strategic capability, multi-channel expertise, transparent pricing, case studies, a clear reporting structure, and high-quality ...
+- **G064 — [How do I choose the best digital marketing service for my business in India?](https://www.quora.com/How-do-I-choose-the-best-digital-marketing-service-for-my-business-in-India)**
+  - Publisher/domain: quora.com
+  - Google query: 'how to choose a digital marketing agency for a small business India'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+- **G065 — [How do I choose the best digital marketing company in India for my business?](https://www.quora.com/How-do-I-choose-the-best-digital-marketing-company-in-India-for-my-business)**
+  - Publisher/domain: quora.com
+  - Google query: 'how to choose a digital marketing agency for a small business India'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+- **G066 — [How to choose Indian digital marketing companies for small and medium businesses](https://ayushsoftech.com/choose-indian-digital-marketing-companies-small-medium-businesses/)**
+  - Publisher/domain: ayushsoftech.com
+  - Google query: 'how to choose a digital marketing agency for a small business India'; rank: 8
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Learn how to choose Indian digital marketing companies for SMBs, with practical tips on services, pricing, case studies, results, ...
+- **G067 — [How to Select the Best Digital Marketing Agency India for Your Needs](https://rednirusdigitalmedia.wixsite.com/rednirus/post/how-to-select-the-best-digital-marketing-agency-india-for-your-needs)**
+  - Publisher/domain: rednirusdigitalmedia.wixsite.com
+  - Google query: 'how to choose a digital marketing agency for a small business India'; rank: 9
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): 1. Know Your Marketing Goals · 2. Verify Their Experience and Expertise · 3. Diversity of Services Provided · 4. Communication and Transparency · 5.
+- **G068 — [How to Pick a Digital Marketing Company in India: Services, Contracts and Red Flags](https://www.akoi.in/blog/digital-marketing-company-india/)**
+  - Publisher/domain: akoi.in
+  - Google query: 'how to choose a digital marketing agency for a small business India'; rank: 10
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Match the agency to your goal first: leads, ecommerce sales, marketplace growth or brand awareness need different skills and different proof.
 ### Market status and demand signals
 
-- **G031 — [India Digital Ad Spend Business Report 2026](https://uk.finance.yahoo.com/news/india-digital-ad-spend-business-160700791.html)**
+- **G069 — [India Digital Ad Spend Business Report 2026](https://uk.finance.yahoo.com/news/india-digital-ad-spend-business-160700791.html)**
   - Publisher/domain: yahoo.com
   - Google query: 'India digital advertising market growth 2026 small business Meta ads'; rank: 1
   - Research status: verified article — verified_title_body_and_article_url
   - Eryxion service fit: 
   - Geography signal: india
   - Verified article excerpt: Key market opportunities in India's digital ad market include regional content targeting non-metro audiences, growth in influencer-led social commerce, increased CTV investments, and advancing adtech for AI and compliance. Retail media is emerging as a vital channel, with strategic partnerships enhancing ecosystem expansion. Indian Digital Ad Spend Market Dublin, Feb. 10, 2026 (GLOBE NEWSWIRE) -- The "India Digital Ad Spend Market Size & Forecast by Spend Value Across 100+ KPIs by Type of Advertising Channel, Format & Media, Platforms, Pricing Models, Industry, Digital Ecosystem, and Media Buying Method - Databook Q1 2026 Update" report has been added to ResearchAndMarkets.com's offering. Th
-- **G032 — [An ₹35000 Crore Advertising Market. Not in Any Table](https://www.linkedin.com/pulse/35000-crore-advertising-market-any-table-the-media-ant-trgac)**
-  - Publisher/domain: linkedin.com
+- **G070 — [India Online Advertising Market Size and Forecast to 2034](https://www.imarcgroup.com/india-online-advertising-market)**
+  - Publisher/domain: imarcgroup.com
   - Google query: 'India digital advertising market growth 2026 small business Meta ads'; rank: 2
   - Research status: verified article — verified_title_body_and_article_url
   - Eryxion service fit: 
   - Geography signal: india
-  - Verified article excerpt: Thirteen years of MSME campaigns. Here's what the data actually shows. Every week, a brief lands in our inbox. Regional D2C brand. ₹8 lakh budget. Wants outdoor in three cities and a push on Meta. No agency. No media team. Just a founder who figured out that advertising works and wants to do it properly. We've seen thousands of these. Thirteen years worth. So when PMAR 2026 dropped its expanded ADEX this year — the one ETBrandEquity covered under the headline 'Aligned in Growth; Divergent in Structure' — and named MSME advertising the largest and fastest-growing segment of India's ad economy, it validated something we've been watching build, brief by brief, for over a decade. PMAR's own word
-- **G033 — [India Online Advertising Market Size and Forecast to 2034](https://www.imarcgroup.com/india-online-advertising-market)**
-  - Publisher/domain: imarcgroup.com
+  - Verified article excerpt: The India online advertising market grew from USD 9,237.6 Million in 2025 to USD 10,400.0 Million in 2026. Looking forward, IMARC Group estimates the market to reach USD 22,002.3 Million by 2034, exhibiting a CAGR of 9.82% during 2026-2034. North India currently dominates the market, holding a significant market share of 33.2% in 2025. The market is propelled by the synergistic push of rising internet penetration, mass adoption of smartphones, and the surging need for local language content. Government initiatives driving digital literacy, coupled with the speedy rollout of digital payment systems, have further spurred the movement toward online channels. The growth of video and e-commerce w
+- **G071 — [An ₹35000 Crore Advertising Market. Not in Any Table](https://www.linkedin.com/pulse/35000-crore-advertising-market-any-table-the-media-ant-trgac)**
+  - Publisher/domain: linkedin.com
   - Google query: 'India digital advertising market growth 2026 small business Meta ads'; rank: 3
   - Research status: verified article — verified_title_body_and_article_url
   - Eryxion service fit: 
   - Geography signal: india
-  - Verified article excerpt: The India online advertising market grew from USD 9,237.6 Million in 2025 to USD 10,400.0 Million in 2026. Looking forward, IMARC Group estimates the market to reach USD 22,002.3 Million by 2034, exhibiting a CAGR of 9.82% during 2026-2034. North India currently dominates the market, holding a significant market share of 33.2% in 2025. The market is propelled by the synergistic push of rising internet penetration, mass adoption of smartphones, and the surging need for local language content. Government initiatives driving digital literacy, coupled with the speedy rollout of digital payment systems, have further spurred the movement toward online channels. The growth of video and e-commerce w
-- **G034 — [Digital Ad Spend Statistics 2026: Global, US, Platforms - Kiin](https://kiin.co/research/digital-ad-spend-statistics)**
-  - Publisher/domain: kiin.co
-  - Google query: 'India social media advertising spend market report 2026'; rank: 2
-  - Research status: verified article — verified_title_body_and_article_url
-  - Eryxion service fit: 
-  - Geography signal: unclear
-  - Verified article excerpt: Spending part of that budget on LinkedIn, Google or Meta to reach B2B buyers? I’ll benchmark your paid media against our $65M+ LinkedIn panel in a free 30-minute call. Book my free benchmark with Phil → Ilic, P. (2026). Digital Ad Spend Statistics 2026: How Much Is Spent on Ads, and Where? Kiin Labs (incorporating The B2B House). https://kiin.co/research/digital-ad-spend-statistics What are the key digital ad spend statistics for 2026? If you only need one table, this is it. Every figure here was checked on the page it comes from on 14 November 2026. The sections below give the detail, the trend and the caveats. Cite: "Global ad spend is forecast to reach $1.34 trillion in 2026, up 11.9% (WA
-- **G035 — [Social Media Advertising Market Size & Share Analysis](https://www.mordorintelligence.com/industry-reports/social-media-advertising-market)**
-  - Publisher/domain: mordorintelligence.com
-  - Google query: 'India social media advertising spend market report 2026'; rank: 3
-  - Research status: discovery lead only — 403 Client Error: Forbidden for url: https://www.mordorintelligence.com/industry-reports/social-media-advertising-market
-  - Eryxion service fit: 
-  - Geography signal: unclear
-  - Google snippet (not verified article text): The social media advertising market was valued at USD 202.93 billion in 2025, is estimated at USD 227.88 billion in 2026, and is forecast to reach USD 422.58 ...
-- **G036 — [50 Business Ideas Positioned for Growth in 2026 and Beyond](https://www.uschamber.com/co/start/business-ideas/top-trending-business-ideas)**
-  - Publisher/domain: uschamber.com
-  - Google query: 'India website design demand small businesses local services 2026'; rank: 1
-  - Research status: discovery lead only — excluded_promotional_or_listicle_source
-  - Eryxion service fit: 
-  - Geography signal: international
-  - Google snippet (not verified article text): If you think you have a great business idea that needs to be shared with the world, you’re in good company. Data from the U.S. Census Bureau shows that over 5 million new business applications have been filed every year since 2021, and entrepreneurs are on track to continue that trend. The best business ideas for 2026 are ones that have clear market demand, the potential for scalability and profit, and the ability to adapt to changing technologies and customer demands. Below are 50 promising business concepts across 11 categories, along with some important considerations about startup costs, idea validation, and regulatory and operational requirements for aspiring entrepreneurs. Business ide
-- **G037 — [Top small business ideas for 2026: Start & succeed](https://www.wolterskluwer.com/en/expert-insights/best-small-business-ideas)**
-  - Publisher/domain: wolterskluwer.com
+  - Verified article excerpt: Thirteen years of MSME campaigns. Here's what the data actually shows. Every week, a brief lands in our inbox. Regional D2C brand. ₹8 lakh budget. Wants outdoor in three cities and a push on Meta. No agency. No media team. Just a founder who figured out that advertising works and wants to do it properly. We've seen thousands of these. Thirteen years worth. So when PMAR 2026 dropped its expanded ADEX this year — the one ETBrandEquity covered under the headline 'Aligned in Growth; Divergent in Structure' — and named MSME advertising the largest and fastest-growing segment of India's ad economy, it validated something we've been watching build, brief by brief, for over a decade. PMAR's own word
+- **G072 — [Website Development Cost in Bengaluru in 2026](https://logiclaunch.in/blog/website-development-cost-bengaluru-2026-budget)**
+  - Publisher/domain: logiclaunch.in
   - Google query: 'India website design demand small businesses local services 2026'; rank: 2
-  - Research status: discovery lead only — 403 Client Error: Forbidden for url: https://www.wolterskluwer.com/en/expert-insights/best-small-business-ideas
-  - Eryxion service fit: Business consulting
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Web design
   - Geography signal: unclear
-  - Google snippet (not verified article text): Explore the best small business ideas for 2026—wellness, tech, sustainability, and more. Start with low capital and grow by solving real needs.
-- **G038 — [Online Business Ideas 2026: 59 With Startup Costs & Tests](https://ideaproof.io/lists/online-business-ideas)**
-  - Publisher/domain: ideaproof.io
-  - Google query: 'India website design demand small businesses local services 2026'; rank: 3
-  - Research status: verified article — verified_title_body_and_article_url
-  - Eryxion service fit: 
-  - Geography signal: unclear
-  - Verified article excerpt: The easiest online businesses to start usually sell a skill you already have (freelance services, coaching, templates) because you need no stock and can get a first customer in days. Product and software businesses take longer but can grow beyond your own hours. This list compares 59 entries, each with who it suits, an estimated startup cost and the main risk. Last reviewed Dec 2026; figures are estimates, not guarantees. Maintains 1,700+ structured startup ideas, 1,000+ documented failures and a 47-vendor pricing audit · every figure is source-linked Reviewed by Nicholas Todeschini, Founder & Lead Analyst, IdeaProof. Editorial standards & entity profile Top 5 online business ideas 1. Freela
-- **G039 — [AI Automation Market Size, Share, Growth Forecast, 2034](https://www.fortunebusinessinsights.com/ai-automation-market-117921)**
-  - Publisher/domain: fortunebusinessinsights.com
+  - Google snippet (not verified article text): Website Development Cost in Bengaluru in 2026: What Businesses Should Budget · 1Start with the type of website · 2Pages and content · 3Design · 4Features that add ...
+- **G073 — [How Automation is Changing Small & Medium Businesses ...](https://www.linkedin.com/pulse/how-automation-changing-small-medium-businesses-2026-starterscfo-rakec)**
+  - Publisher/domain: linkedin.com
   - Google query: 'India AI automation market small and medium businesses adoption 2026'; rank: 1
   - Research status: discovery lead only — not_attempted
-  - Eryxion service fit: AI automation
-  - Geography signal: unclear
-  - Google snippet (not verified article text): The market is projected to grow from USD 174.76 Billion in 2026 to USD 1603.7 Billion by 2034, exhibiting a CAGR of 31.93% during the forecast period. North ...
-- **G040 — [How Automation is Changing Small & Medium Businesses ...](https://www.linkedin.com/pulse/how-automation-changing-small-medium-businesses-2026-starterscfo-rakec)**
-  - Publisher/domain: linkedin.com
-  - Google query: 'India AI automation market small and medium businesses adoption 2026'; rank: 2
-  - Research status: discovery lead only — not_attempted
   - Eryxion service fit: 
   - Geography signal: unclear
-  - Google snippet (not verified article text): The rapid adoption of automation among SMBs in 2026 is driven by a combination of economic pressures, technological advancements, and changing customer ...
-- **G041 — [AI adoption by small and medium‑sized enterprises](https://www.oecd.org/en/publications/ai-adoption-by-small-and-medium-sized-enterprises_426399c1-en.html)**
-  - Publisher/domain: oecd.org
-  - Google query: 'India AI automation market small and medium businesses adoption 2026'; rank: 3
-  - Research status: discovery lead only — not_attempted
-  - Eryxion service fit: 
-  - Geography signal: unclear
-  - Google snippet (not verified article text): SME AI adoption remains relatively low compared to other digital technologies and to larger firms.
-- **G042 — [Before vs After: Best Digital Marketing Agencies 2026](https://novasparkdigitalmarketingagency.com/best-digital-marketing-agencies/)**
+  - Google snippet (not verified article text): Automation is fundamentally transforming the way small and medium-sized businesses operate in 2026. From improving efficiency and reducing costs to enhancing ...
+- **G074 — [Before vs After: Best Digital Marketing Agencies 2026](https://novasparkdigitalmarketingagency.com/best-digital-marketing-agencies/)**
   - Publisher/domain: novasparkdigitalmarketingagency.com
   - Google query: 'India digital marketing services demand small businesses competition 2026'; rank: 1
   - Research status: discovery lead only — not_attempted
   - Eryxion service fit: Digital marketing
   - Geography signal: unclear
   - Google snippet (not verified article text): The digital marketing landscape in 2026 is more competitive and more data driven than ever before. · Businesses that continue relying on outdated tactics, ...
-- **G043 — [Worth starting a Marketing Agency in 2026?](https://www.reddit.com/r/DigitalMarketing/comments/1rowft0/worth_starting_a_marketing_agency_in_2026/)**
+- **G075 — [Worth starting a Marketing Agency in 2026?](https://www.reddit.com/r/DigitalMarketing/comments/1rowft0/worth_starting_a_marketing_agency_in_2026/)**
   - Publisher/domain: reddit.com
   - Google query: 'India digital marketing services demand small businesses competition 2026'; rank: 2
   - Research status: discovery lead only — not_attempted
   - Eryxion service fit: Digital marketing
   - Geography signal: unclear
   - Google snippet (not verified article text): As the title says I have previous experience running the digital marketing side of my service business. SEO Meta and Google ads. Should I run a marketing ...
+- **G076 — [50 Business Ideas Positioned for Growth in 2026 and Beyond](https://www.uschamber.com/co/start/business-ideas/top-trending-business-ideas)**
+  - Publisher/domain: uschamber.com
+  - Google query: 'India digital marketing services demand small businesses competition 2026'; rank: 3
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The best business ideas for 2026 are ones that have clear market demand, the potential for scalability and profit, and the ability to adapt to changing ...
+- **G135 — [Digital Marketing Market Size, Share & 2032 Growth ...](https://www.mordorintelligence.com/industry-reports/digital-marketing-market)**
+  - Publisher/domain: mordorintelligence.com
+  - Google query: 'India digital advertising market growth 2026 small business Meta ads'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The digital marketing market size is estimated at USD 0.76 trillion in 2026 and is projected to be USD 0.84 trillion in 2027, reaching USD 1.38 trillion by 2032 ...
+- **G136 — [Digital Marketing Platform Market Advertising Demand ...](https://www.coherentmarketinsights.com/blog/information-and-communication-technology/digital-marketing-platform-market-advertising-demand-trends-2132)**
+  - Publisher/domain: coherentmarketinsights.com
+  - Google query: 'India digital advertising market growth 2026 small business Meta ads'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The Digital Marketing Platform Market size is expected to worth US$ 201 billion in 2026 and will further reach US$ 618 billion by 2033, expanding at a CAGR of ...
+- **G137 — [Top Social Media Statistics and Trends of 2026 - Business](https://www.forbes.com/advisor/business/social-media-statistics/)**
+  - Publisher/domain: forbes.com
+  - Google query: 'India digital advertising market growth 2026 small business Meta ads'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Meta's advertising-driven revenue hit $56.31 billion in Q1 2026, up 33% year-over-year Average price per ad also climbed 12% year-over-year,
+- **G138 — [11 Best Digital Advertising Platforms in 2026](https://www.klaviyo.com/blog/best-digital-advertising-platforms)**
+  - Publisher/domain: klaviyo.com
+  - Google query: 'India digital advertising market growth 2026 small business Meta ads'; rank: 8
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Meta ads
+  - Geography signal: unclear
+  - Google snippet (not verified article text): revenue will grow 7% in 2026. Meta for Business, you can target audiences across Facebook ads, Instagram ads, an estimated audience of 2.35 billion on Facebook ...
+- **G139 — [Digital Advertising Market Size & Share Report, 2026-2033](https://www.grandviewresearch.com/industry-analysis/digital-advertising-market-report)**
+  - Publisher/domain: grandviewresearch.com
+  - Google query: 'India digital advertising market growth 2026 small business Meta ads'; rank: 9
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Digital advertising market size was valued at $567.9B in 2025 and is projected to grow from $662.3B in 2026 to $1692.9B by 2033, at a CAGR of 14.3%
+- **G140 — [Digital Ad Spend Statistics 2026: Global, US, Platforms - Kiin](https://kiin.co/research/digital-ad-spend-statistics)**
+  - Publisher/domain: kiin.co
+  - Google query: 'India social media advertising spend market report 2026'; rank: 2
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Global advertising spend is forecast to reach $1.34 trillion in 2026, up 11.9% (WARC, October 2026), and WPP Media puts it at $1.3 trillion, up 8.9%. Roughly 69 ...
+- **G141 — [Social Media Advertising Market Size & Share Analysis](https://www.mordorintelligence.com/industry-reports/social-media-advertising-market)**
+  - Publisher/domain: mordorintelligence.com
+  - Google query: 'India social media advertising spend market report 2026'; rank: 3
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The social media advertising market was valued at USD 202.93 billion in 2025, is estimated at USD 227.88 billion in 2026, and is forecast to reach USD 422.58 ...
+- **G142 — [India: digital ad revenue 2028](https://www.statista.com/statistics/233493/india-digital-ad-revenue/?srsltid=AY6E963Hsubm3Qk5KGC2x-0mMSvd5rBHcEw7vz5cEZ20nm7fQtS-zxcn)**
+  - Publisher/domain: statista.com
+  - Google query: 'India social media advertising spend market report 2026'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): As of 2025, the ad revenue generated by digital media across India was valued at 947 billion Indian rupees. That same year, India's total advertising ...
+- **G143 — [Website Development Cost in India 2026: Full Pricing Guide](https://elitemindz.co/blog/website-development-cost-in-india)**
+  - Publisher/domain: elitemindz.co
+  - Google query: 'India website design demand small businesses local services 2026'; rank: 1
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Web design
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Website development cost in India ranges from ₹15,000 for a basic business site to ₹10,00,000+ for a custom web application, depending on design, features, ...
+- **G144 — [Website Development Cost in India 2026: Breakdown](https://zethic.com/website-development-cost-in-india-2026-full-price-breakdown/)**
+  - Publisher/domain: zethic.com
+  - Google query: 'India website design demand small businesses local services 2026'; rank: 3
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Web design
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Website development cost in India ranges from ₹10000 to ₹10L+ in 2026 — breakdown by website type, platform, and hourly rates.
+- **G145 — [Best Business Listing Sites in India for Local ...](https://bizeleven.com/blog/best-business-listing-sites-in-india-for-local-businesses-2026)**
+  - Publisher/domain: bizeleven.com
+  - Google query: 'India website design demand small businesses local services 2026'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Discover the best business listing sites in India for local businesses in 2026. Improve local SEO, get more customers, and grow your online visibility.
+- **G146 — [12 Best SEO Agencies for Small Businesses in Delhi (2026)](https://www.linkedin.com/pulse/12-best-seo-agencies-small-businesses-delhi-2026-webxtalk-owqlc)**
+  - Publisher/domain: linkedin.com
+  - Google query: 'India website design demand small businesses local services 2026'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The 12 agencies below were selected for their ability to deliver results in Delhi's competitive digital environment across both local service categories and the ...
+- **G147 — [Top 10 SEO Companies in India (2026) for Organic Growth](https://www.nettechnocrats.com/top-10-seo-companies-in-india-2026-best-agencies-for-organic-growth/)**
+  - Publisher/domain: nettechnocrats.com
+  - Google query: 'India website design demand small businesses local services 2026'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): To help businesses compare their options, we reviewed 10 leading SEO companies in India for 2026 using a consistent set of criteria, including SEO experience, ...
+- **G148 — [Top 10 SEO Companies in India to Engage in 2026](https://theinstaserv.com/top-10-seo-companies-in-india-to-engage-in-2026/)**
+  - Publisher/domain: theinstaserv.com
+  - Google query: 'India website design demand small businesses local services 2026'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Boost your online visibility in 2026 with the top 10 SEO companies in India. Explore expert agencies driving higher rankings, traffic, leads, ...
+- **G149 — [AI Automation Market Size, Share, Growth Forecast, 2034](https://www.fortunebusinessinsights.com/ai-automation-market-117921)**
+  - Publisher/domain: fortunebusinessinsights.com
+  - Google query: 'India AI automation market small and medium businesses adoption 2026'; rank: 2
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: AI automation
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The AI automation market size was valued at USD 132.47 Billion in 2025. The market is projected to grow from USD 174.76 Billion in 2026 to USD 1603.7 ...
+- **G150 — [AI Adoption in the Asia-Pacific: Pathways to Economic ...](https://www.cepweb.org/ai-adoption-in-the-asia-pacific-pathways-to-economic-opportunities/)**
+  - Publisher/domain: cepweb.org
+  - Google query: 'India AI automation market small and medium businesses adoption 2026'; rank: 3
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Micro, small and medium-sized enterprises that adopt AI report higher relative efficiency gains than large enterprises but face the steepest structural ...
+- **G151 — [AI growth acceleration versus distributional fairness](https://www.brookings.edu/articles/ai-growth-acceleration-versus-distributional-fairness/)**
+  - Publisher/domain: brookings.edu
+  - Google query: 'India AI automation market small and medium businesses adoption 2026'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The global push toward artificial intelligence (AI) adoption reflected in many government plans and the February 2026 India AI Impact Summit highlight links ...
+- **G152 — [Emerging challenges and opportunities of Artificial ...](https://www.irejournals.com/paperhtml/1726230/1726230.html)**
+  - Publisher/domain: irejournals.com
+  - Google query: 'India AI automation market small and medium businesses adoption 2026'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The future of AI adoption in SMEs will depend on the ability of business organizations to combine technological innovation with managerial capabilities, ...
+- **G153 — [India Artificial Intelligence Market Size, Growth, Report 2034](https://www.imarcgroup.com/india-artificial-intelligence-market)**
+  - Publisher/domain: imarcgroup.com
+  - Google query: 'India AI automation market small and medium businesses adoption 2026'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The India artificial intelligence market grew from USD 1,597.28 Million in 2025 to USD 2,020.00 Million in 2026 and is projected to reach USD 13,245.65 Million ...
+- **G154 — [IDC - SMB AI Adoption 2026: From Wait-and-See to All-In](https://www.idc.com/resource-center/blog/from-wait-and-see-to-all-in-how-smbs-are-rewriting-their-ai-story/)**
+  - Publisher/domain: idc.com
+  - Google query: 'India AI automation market small and medium businesses adoption 2026'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: 
+  - Geography signal: unclear
+  - Google snippet (not verified article text): IDC's 2025 survey captured the inflection: in 2024, AI ranked third among forward-looking technology priorities for SMBs. By 2025, it had jumped to number one.
+- **G155 — [Best Digital Marketing Agency for Small Businesses (2026)](https://poojakohli.com/digital-marketing-agency-for-small-businesses/)**
+  - Publisher/domain: poojakohli.com
+  - Google query: 'India digital marketing services demand small businesses competition 2026'; rank: 4
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Looking for a digital marketing agency for small businesses? Discover how the right agency helps you grow online, get more leads, and beat others.
+- **G156 — [Digital Marketing Agency Market Size, Share | Trends, 2035](https://www.businessresearchinsights.com/market-reports/digital-market-108704?srsltid=AY6E961PlI0u2ouYElu_eLjx5SjkaLgzLAriv0GLPrZjNBtUNkl1Fskw)**
+  - Publisher/domain: businessresearchinsights.com
+  - Google query: 'India digital marketing services demand small businesses competition 2026'; rank: 5
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): The global digital marketing agency market size is estimated at USD 8.27 Billion in 2026, set to expand to USD 27.57 Billion by 2035, growing at a CAGR of 14.32 ...
+- **G157 — [Is digital marketing still worth it in 2026, or is it already ...](https://www.quora.com/Is-digital-marketing-still-worth-it-in-2026-or-is-it-already-saturated)**
+  - Publisher/domain: quora.com
+  - Google query: 'India digital marketing services demand small businesses competition 2026'; rank: 6
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Is digital marketing still worth it in 2026, or is it already saturated?
+- **G158 — [12 Best SEO Agencies for Small Businesses in Orlando ...](https://www.linkedin.com/pulse/12-best-seo-agencies-small-businesses-orlando-2026-webxtalk-sx8oc)**
+  - Publisher/domain: linkedin.com
+  - Google query: 'India digital marketing services demand small businesses competition 2026'; rank: 7
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Best SEO Agency for Small Businesses in Orlando. Article content Webxtalk - Digital Marketing Agency That Drives Real Sales.
+- **G159 — [Digital Marketing Services for Small Businesses](https://vyapaarnexus.com/blogs/digital-marketing-services-for-small-business-the-complete-2026-guide)**
+  - Publisher/domain: vyapaarnexus.com
+  - Google query: 'India digital marketing services demand small businesses competition 2026'; rank: 8
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing, Business consulting
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Explore digital marketing services for small businesses, including SEO, PPC, social media, content and email marketing to drive leads and growth.
+- **G160 — [5 Powerful Digital Marketing Hacks to Increase Sales in 2026](https://www.salesforce.com/in/blog/digital-marketing-hacks-to-increase-sales/)**
+  - Publisher/domain: salesforce.com
+  - Google query: 'India digital marketing services demand small businesses competition 2026'; rank: 9
+  - Research status: discovery lead only — not_attempted
+  - Eryxion service fit: Digital marketing
+  - Geography signal: unclear
+  - Google snippet (not verified article text): Digital marketing enables you to target the customers most likely to purchase your goods or services, reach a wider audience, monitor progress daily and pivot ...
 
 ## Google Search diagnostics
 
 - Google queries attempted: 21
 - Google queries succeeded: 21
-- Google results seen: 48
-- Unique result urls: 43
+- Google results seen: 80
+- Unique result urls: 160
 - People also ask questions: 0
-- Articles selected for verification: 33
-- Articles verified: 23
+- Goto links found: 96
+- Goto resolved: 94
+- Goto failed: 2
+- Articles selected for verification: 35
+- Articles verified: 28
+
+### Google redirect (/goto) resolution failures
+
+- Digital Media To Capture 70% Share Of India's Ad Market ...: no_redirect_http_200
+- Top Social Media Statistics and Trends of 2026 - Business: no_redirect_http_200
 
 ### Per-query retrieval diagnostics
 
 - **social_media_trends / ok** — India Instagram trends for businesses creators brands 2026 — HTTP 200; 5650 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 7 of 10 results: no_usable_link (https://www.google.com/goto?url=CAEScQHEIkXXHBQnAIQgBMmUE6Nv); no_usable_link (https://www.google.com/goto?url=CAESlgEBxCJF18zBrvNb5vdVjX1G); no_usable_link (https://www.google.com/goto?url=CAEScgHEIkXXBCM1wkbP8l9nozHV); no_usable_link (https://www.google.com/goto?url=CAEScAHEIkXXZwWt8XXN2Vnq0Q09)
-- **social_media_trends / ok** — Instagram Reels trends small businesses India latest — HTTP 200; 5755 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 7 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESagHEIkXXWQhXAICqQLX72AXX); no_usable_link (https://www.google.com/goto?url=CAESbAHEIkXXmW--y6eqQRF09cFU); no_usable_link (https://www.google.com/goto?url=CAEScQHEIkXX12HtfmHRpRTTKNAP); no_usable_link (https://www.google.com/goto?url=CAESiAEBxCJF18mKd7FxYvTYm6kW)
-- **social_media_trends / ok** — Meta Ads Instagram advertising updates businesses latest India — HTTP 200; 6014 bytes; title: 'Serper (Google) JSON'; parsed results: 1; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 9 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESdgHEIkXX70EGLiPOvjYCs6Hw); no_usable_link (https://www.google.com/goto?url=CAESfwHEIkXXH-dyqf0FMqDnLz0c); no_usable_link (https://www.google.com/goto?url=CAESYgHEIkXXj9vRf3n4FTo0NQ0Y); no_usable_link (https://www.google.com/goto?url=CAEScwHEIkXXshgRdhNwr9oGTfvs)
-- **social_media_trends / ok** — social media consumer behaviour trends India small businesses 2026 — HTTP 200; 6584 bytes; title: 'Serper (Google) JSON'; parsed results: 1; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 9 of 10 results: no_usable_link (https://www.google.com/goto?url=CAEScQHEIkXXFr7v3USE6DPKUlvZ); no_usable_link (https://www.google.com/goto?url=CAESdwHEIkXXpzVh0yCsqgzyiOZ-); no_usable_link (https://www.google.com/goto?url=CAESmgEBxCJF16cTiMk02cXNl8HB); no_usable_link (https://www.google.com/goto?url=CAESxAEBxCJF19Opwh0TWD2nZpuJ)
+  - Dropped 1 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAESiAEBxCJF168TV5YHRu9D-QAT)
+- **social_media_trends / ok** — Instagram Reels trends small businesses India latest — HTTP 200; 5852 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 1 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAEStQEBxCJF1zfKByKj-ZarFAC3)
+- **social_media_trends / ok** — Meta Ads Instagram advertising updates businesses latest India — HTTP 200; 5596 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 1 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAESfQHEIkXXsYnnTvVJe_AzFwN6)
+- **social_media_trends / ok** — social media consumer behaviour trends India small businesses 2026 — HTTP 200; 6184 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 1 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAES2QEBxCJF15EAdDIw0vuaMuVv)
 - **current_affairs / ok** — India latest business policy economy consumer news MSME digital business — HTTP 200; 6850 bytes; title: 'Serper (Google) JSON'; parsed results: 1; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 9 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESqgEBxCJF1_NzKZRBMHdHNPlV); no_usable_link (https://www.google.com/goto?url=CAESigEBxCJF1zUjFdT0ipMeaLok); no_usable_link (https://www.google.com/goto?url=CAEStQEBxCJF11YjbQM1sfumSjhL); no_usable_link (https://www.google.com/goto?url=CAESrAEBxCJF1-Ld1vFr0699B9mT)
-- **current_affairs / ok** — India latest government announcements affecting small businesses advertising digital services — HTTP 200; 6115 bytes; title: 'Serper (Google) JSON'; parsed results: 2; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 8 of 10 results: no_usable_link (https://www.google.com/goto?url=CAEStAEBxCJF16417-sJK1TyJFmt); no_usable_link (https://www.google.com/goto?url=CAESgAEBxCJF11PxOR9cvNMDOuEg); no_usable_link (https://www.google.com/goto?url=CAESjQEBxCJF17Y-nOG3dHIIDqmt); no_usable_link (https://www.google.com/goto?url=CAESwwEBxCJF12PZrXRejYT338ht)
-- **current_affairs / ok** — India technology regulation data privacy AI policy latest business impact — HTTP 200; 7160 bytes; title: 'Serper (Google) JSON'; parsed results: 1; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 9 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESogEBxCJF1-4dL1pqYBJlcNKo); no_usable_link (https://www.google.com/goto?url=CAES_QEBxCJF15ZMVYW3Cbzd5Vl5); no_usable_link (https://www.google.com/goto?url=CAES4QEBxCJF1zKUp4FBK0lO8_mp); no_usable_link (https://www.google.com/goto?url=CAESyAEBxCJF15asA-VzRuo97iom)
-- **business_trends / ok** — India small business trends customer acquisition digital marketing 2026 — HTTP 200; 5847 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 7 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESfgHEIkXXLBGM82wuszefeUYk); no_usable_link (https://www.google.com/goto?url=CAESngEBxCJF17sIgBx8RcpBdVs4); no_usable_link (https://www.google.com/goto?url=CAESbAHEIkXXdq6br5069mLKUNzv); no_usable_link (https://www.google.com/goto?url=CAEStwEBxCJF14A2TyiytA4PD2Ml)
-- **business_trends / ok** — Indian SMEs AI automation adoption business operations 2026 — HTTP 200; 5904 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 7 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESdAHEIkXXf35SR7ifn9VrqZYZ); no_usable_link (https://www.google.com/goto?url=CAESowEBxCJF16wO6N6T2Hn-x7pV); no_usable_link (https://www.google.com/goto?url=CAESbgHEIkXX5GpB7hs_aR8hnmdK); no_usable_link (https://www.google.com/goto?url=CAEShQEBxCJF15sZmRKmYLOzqxDT)
-- **business_trends / ok** — local service businesses India website online booking WhatsApp customer trends — HTTP 200; 5563 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 7 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESggEBxCJF1w9X4BJ38ZGGtEWg); no_usable_link (https://www.google.com/goto?url=CAESfQHEIkXXT7C1NA6Ygt0Tz-Wt); no_usable_link (https://www.google.com/goto?url=CAESdAHEIkXXtJqTccgCOspLA7sH); no_usable_link (https://www.google.com/goto?url=CAESWwHEIkXXFjeeGqBxdtqN5p8V)
-- **business_trends / ok** — small business branding website digital presence India trends — HTTP 200; 6252 bytes; title: 'Serper (Google) JSON'; parsed results: 1; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 9 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESmAEBxCJF16YE1SSQB2_2e2jf); no_usable_link (https://www.google.com/goto?url=CAEShwEBxCJF14HoVs9xcjqdDknm); no_usable_link (https://www.google.com/goto?url=CAESaAHEIkXXP9VVs4Vwui6Vua6Y); no_usable_link (https://www.google.com/goto?url=CAESbgHEIkXX2AxjeWDV3hOyLwOk)
-- **customer_demands / ok** — how do small businesses get more customers online in India — HTTP 200; 6165 bytes; title: 'Serper (Google) JSON'; parsed results: 1; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 9 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESpQEBxCJF13ac1to_jGt-WyB1); no_usable_link (https://www.google.com/goto?url=CAESiAEBxCJF19NPO2IEZSY7jcX9); no_usable_link (https://www.google.com/goto?url=CAESkwEBxCJF13XZORceH5dmWRg-); no_usable_link (https://www.google.com/goto?url=CAESzwEBxCJF19E2To2kMkYo0PIB)
-- **customer_demands / ok** — how much should a small business spend on Meta Facebook Instagram ads India — HTTP 200; 5393 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 7 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESfwHEIkXXiAmCVcsii_4LBVUU); no_usable_link (https://www.google.com/goto?url=CAEScwHEIkXX9M-d8oZB-G6gCB_C); no_usable_link (https://www.google.com/goto?url=CAESewHEIkXXRtMk3hb2kukhioM5); no_usable_link (https://www.google.com/goto?url=CAESbQHEIkXXyinCo2q6NCTmo1Yh)
-- **customer_demands / ok** — do local service businesses need a website to get customers India — HTTP 200; 5568 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 7 of 10 results: no_usable_link (https://business.google.com/us/ad-solutions/local-service-ad); no_usable_link (https://www.google.com/goto?url=CAESagHEIkXX9mb1fCnAlCZ33WT2); no_usable_link (https://www.google.com/goto?url=CAESwgEBxCJF1zJSBxLM2M6NKGa6); no_usable_link (https://www.google.com/goto?url=CAESpAEBxCJF1yov--NF0FWM-0zm)
-- **customer_demands / ok** — how can businesses automate customer enquiries WhatsApp appointments India — HTTP 200; 6116 bytes; title: 'Serper (Google) JSON'; parsed results: 1; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 9 of 10 results: no_usable_link (https://www.google.com/goto?url=CAEShQEBxCJF17VGK982DFJCr3Cy); no_usable_link (https://www.google.com/goto?url=CAESpQEBxCJF18Fysqn-FXZppgEC); no_usable_link (https://www.google.com/goto?url=CAESdgHEIkXX9HG94y26RRRhfWzx); no_usable_link (https://www.google.com/goto?url=CAESegHEIkXXx6VxuqkpoOFlqq1Z)
-- **customer_demands / ok** — how to choose a digital marketing agency for a small business India — HTTP 200; 5715 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 7 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESogEBxCJF140ziIaU9dAybnDN); no_usable_link (https://www.google.com/goto?url=CAEShAEBxCJF18rmjv1v39a_oIWG); no_usable_link (https://www.google.com/goto?url=CAESnQEBxCJF165o0LePG6CDkzMo); no_usable_link (https://www.google.com/goto?url=CAESZAHEIkXXZxahLPELcIlyTdzI)
-- **market_status / ok** — India digital advertising market growth 2026 small business Meta ads — HTTP 200; 5796 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 7 of 10 results: no_usable_link (https://www.google.com/goto?url=CAES0gEBxCJF1xYjSd_rNAhrn9zz); no_usable_link (https://www.google.com/goto?url=CAESiAEBxCJF12MOuYbp_qeZXsw5); no_usable_link (https://www.google.com/goto?url=CAESfAHEIkXXxH2OCBnXMHmczTHi); no_usable_link (https://www.google.com/goto?url=CAESaAHEIkXX0PRj-j0-MrZc3XpZ)
-- **market_status / ok** — India social media advertising spend market report 2026 — HTTP 200; 5886 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 7 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESkQEBxCJF16f4gfP-HPYacbxQ); no_usable_link (https://www.google.com/goto?url=CAESwgEBxCJF1946wynujjRYjBXz); no_usable_link (https://www.google.com/goto?url=CAESoAEBxCJF11skh-nAtooqcBGP); no_usable_link (https://www.google.com/goto?url=CAESfAHEIkXX0qVHf4Zyc9h6e0mw)
-- **market_status / ok** — India website design demand small businesses local services 2026 — HTTP 200; 5886 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 7 of 10 results: no_usable_link (https://www.google.com/goto?url=CAEScgHEIkXXakqnu0CRlDROeKIP); no_usable_link (https://www.google.com/goto?url=CAESfAHEIkXXUIASiMjgUafWfWto); no_usable_link (https://www.google.com/goto?url=CAESnwEBxCJF19L-LD9OwwRHJZw4); no_usable_link (https://www.google.com/goto?url=CAESmAEBxCJF1_oN4UzyJBTlQF4K)
-- **market_status / ok** — India AI automation market small and medium businesses adoption 2026 — HTTP 200; 6090 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 7 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESpgEBxCJF1yjN54ujH4RNKPbo); no_usable_link (https://www.google.com/goto?url=CAESgAIBxCJF16t-7w9xkK2akPhr); no_usable_link (https://www.google.com/goto?url=CAESlAEBxCJF10tJdg0lSLYvx31k); no_usable_link (https://www.google.com/goto?url=CAESegHEIkXX44YsGDys40LXuic4)
-- **market_status / ok** — India digital marketing services demand small businesses competition 2026 — HTTP 200; 5953 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
-  - Dropped 7 of 10 results: no_usable_link (https://www.google.com/goto?url=CAESywEBxCJF1yTFr51aLM3vzGi9); no_usable_link (https://www.google.com/goto?url=CAESgQEBxCJF18iykVfNlTv8KD8h); no_usable_link (https://www.google.com/goto?url=CAESkwEBxCJF16ydS_hf_iqSzd0r); no_usable_link (https://www.google.com/goto?url=CAESmAEBxCJF1wX_SdCKsV6Zn4yP)
+  - Dropped 3 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAESrQEBxCJF14dIH28rFo5g1jpK); goto_not_resolved_limit (https://www.google.com/goto?url=CAES1wEBxCJF11qYgR-ROKMhUPx2); goto_not_resolved_limit (https://www.google.com/goto?url=CAESpgEBxCJF1zU8GFHapmomlsOF)
+- **current_affairs / ok** — India latest government announcements affecting small businesses advertising digital services — HTTP 200; 5827 bytes; title: 'Serper (Google) JSON'; parsed results: 4; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+- **current_affairs / ok** — India technology regulation data privacy AI policy latest business impact — HTTP 200; 6499 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 1 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAESpAEBxCJF1x_g8IWiVWJBF0g-)
+- **business_trends / ok** — India small business trends customer acquisition digital marketing 2026 — HTTP 200; 5780 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 1 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAESdgHEIkXX0cwYb2qE-CmwtQF7)
+- **business_trends / ok** — Indian SMEs AI automation adoption business operations 2026 — HTTP 200; 6306 bytes; title: 'Serper (Google) JSON'; parsed results: 1; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 3 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAESdgHEIkXXOq4xgryeTwmra6Mj); goto_not_resolved_limit (https://www.google.com/goto?url=CAESbgHEIkXXHTycEfHBIv1jW_0P); goto_not_resolved_limit (https://www.google.com/goto?url=CAESpAEBxCJF15xWvykCFaOoLgsx)
+- **business_trends / ok** — local service businesses India website online booking WhatsApp customer trends — HTTP 200; 5582 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 1 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAESbAHEIkXXLQRhlaNWqV33mYgw)
+- **business_trends / ok** — small business branding website digital presence India trends — HTTP 200; 6144 bytes; title: 'Serper (Google) JSON'; parsed results: 1; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 3 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAESswEBxCJF1-afpemmHfE87mcv); goto_not_resolved_limit (https://www.google.com/goto?url=CAESiAEBxCJF118hwLpKPllsW0ky); goto_not_resolved_limit (https://www.google.com/goto?url=CAESlQEBxCJF1ybTb-QzkrvKNIK4)
+- **customer_demands / ok** — how do small businesses get more customers online in India — HTTP 200; 5736 bytes; title: 'Serper (Google) JSON'; parsed results: 9; raw anchors: 9; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+- **customer_demands / ok** — how much should a small business spend on Meta Facebook Instagram ads India — HTTP 200; 4673 bytes; title: 'Serper (Google) JSON'; parsed results: 8; raw anchors: 9; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 1 of 9 results: excluded_social_domain (https://www.facebook.com/business/ads/pricing)
+- **customer_demands / ok** — do local service businesses need a website to get customers India — HTTP 200; 6374 bytes; title: 'Serper (Google) JSON'; parsed results: 8; raw anchors: 9; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 1 of 9 results: excluded_social_domain (https://www.youtube.com/watch?v=PQ7zH2wlPBo)
+- **customer_demands / ok** — how can businesses automate customer enquiries WhatsApp appointments India — HTTP 200; 4381 bytes; title: 'Serper (Google) JSON'; parsed results: 8; raw anchors: 8; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+- **customer_demands / ok** — how to choose a digital marketing agency for a small business India — HTTP 200; 4672 bytes; title: 'Serper (Google) JSON'; parsed results: 10; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+- **market_status / ok** — India digital advertising market growth 2026 small business Meta ads — HTTP 200; 5933 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 1 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAESlAEBxCJF1yaM5FiOGUtgLZfm)
+- **market_status / ok** — India social media advertising spend market report 2026 — HTTP 200; 6307 bytes; title: 'Serper (Google) JSON'; parsed results: 1; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 3 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAESdgHEIkXXzne8A9LZtFevTWQf); goto_not_resolved_limit (https://www.google.com/goto?url=CAESiQEBxCJF1-jKTh_zV_eMoQlw); goto_not_resolved_limit (https://www.google.com/goto?url=CAESgQEBxCJF1wukqRmnS0BMpOD5)
+- **market_status / ok** — India website design demand small businesses local services 2026 — HTTP 200; 6276 bytes; title: 'Serper (Google) JSON'; parsed results: 1; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 3 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAESjAEBxCJF1z1RAJ4ja62kOFPN); goto_not_resolved_limit (https://www.google.com/goto?url=CAESZwHEIkXXmyffl_LHbumC4jVI); goto_not_resolved_limit (https://www.google.com/goto?url=CAESkAEBxCJF1x-vK5t1VpHzZbsZ)
+- **market_status / ok** — India AI automation market small and medium businesses adoption 2026 — HTTP 200; 6426 bytes; title: 'Serper (Google) JSON'; parsed results: 1; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 3 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAESowEBxCJF11l6v63b_CiaY3Un); goto_not_resolved_limit (https://www.google.com/goto?url=CAEScgHEIkXXAJJcKgHWQQJv5E1S); goto_not_resolved_limit (https://www.google.com/goto?url=CAESogEBxCJF1-tohnArSjs_Gkcs)
+- **market_status / ok** — India digital marketing services demand small businesses competition 2026 — HTTP 200; 5896 bytes; title: 'Serper (Google) JSON'; parsed results: 3; raw anchors: 10; markers: {'consent_page': False, 'captcha_page': False, 'javascript_shell': False}
+  - Dropped 1 of 10 results: goto_not_resolved_limit (https://www.google.com/goto?url=CAESdgHEIkXXUaY-Hwq9YpNqx67B)
 
 ## Limitations and interpretation
 

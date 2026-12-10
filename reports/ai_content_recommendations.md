@@ -1,13 +1,13 @@
 # Eryxion — AI Content Performance Analysis
 
-**Generated:** 2026-12-10T07:03:09.652116+00:00
+**Generated:** 2026-12-10T07:11:27.126013+00:00
 **Analysis source:** cloudflare_workers_ai
 **Published posts:** 1
 **Posts with usable Insights:** 0
 
 ## Evidence summary
 
-NO USABLE PERFORMANCE DATA. measured_posts_count_inadequate_for_trend_analysis Performance-based conclusions are not possible until Meta Insights access is restored.
+NO USABLE PERFORMANCE DATA. queue_posts_count: 7 Performance-based conclusions are not possible until Meta Insights access is restored.
 
 ## What is working
 
@@ -15,20 +15,22 @@ NO USABLE PERFORMANCE DATA. measured_posts_count_inadequate_for_trend_analysis P
 ## Risks and gaps
 
 - Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.
-- Meta API 400 error for post ERY2611271, preventing Instagram Insights access.
-- Only 1 published post exists, insufficient for reliable performance comparisons.
-- No usable performance records available for analysis.
+- Meta API 400 error for post ERY2611271
+- Insufficient data for performance analysis
+- No usable performance records
 
 ## Recommendations for review
 
 - Collect at least 3-5 measured posts before treating a pattern as a performance trend.
-- Restore Meta Insights access to enable performance analysis and learning.
-- Review and improve the content mix and strategy metadata in the queue to ensure a well-rounded and effective content strategy.
+- Verify Meta API access and resolve the error for post ERY2611271.
+- Publish at least one post to collect Instagram Insights data.
+- Consider running an experiment to test the impact of different categories, formats, or timing on performance.
 
 ## Experiments to consider next week
 
-- Publish a minimum of 3-5 new posts with complete metadata to establish a baseline for performance analysis.
-- Monitor and analyze the performance of the published posts to identify areas for improvement and optimize the content strategy.
+- Test the impact of different categories on performance.
+- Test the impact of different formats on performance.
+- Test the impact of different timing on performance.
 
 ## Approval boundary
 
