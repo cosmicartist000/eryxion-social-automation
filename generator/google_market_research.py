@@ -213,12 +213,29 @@ def google_search(query, freshness):
     results, questions = parse_google_results(response.text)
     if not results and any(page_markers.values()):
         raise RuntimeError(f"Google did not return a usable search-results page (title={page_title!r}; markers={page_markers}).")
+
+    # Keep a small, bounded sample of the actual response structure. This is
+    # diagnostic evidence for parser failures, not research content.
+    anchor_samples = []
+    for href, raw_title in re.findall(
+        r"""<a\\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""",
+        response.text, re.I | re.S,
+    )[:8]:
+        anchor_samples.append({
+            "href": html.unescape(href)[:500],
+            "title": clean_text(raw_title)[:180],
+        })
+    body_preview = re.sub(r"<(script|style)\\b[^>]*>.*?</\\1>", " ", response.text, flags=re.I | re.S)
+    body_preview = clean_text(body_preview)[:900]
     return results, questions, response.url, {
         "response_status": response.status_code,
         "response_bytes": len(response.content),
         "response_title": page_title[:180],
         "response_markers": page_markers,
         "parsed_result_count": len(results),
+        "raw_anchor_count": len(re.findall(r"<a\\b", response.text, re.I)),
+        "anchor_samples": anchor_samples,
+        "body_preview": body_preview,
     }
 
 SERVICE_TERMS = {
@@ -377,6 +394,25 @@ def write_reports(report):
     if report["diagnostics"].get("google_errors"):
         lines += ["","### Google Search errors",""]
         lines.extend(f"- {error}" for error in report["diagnostics"]["google_errors"])
+    lines += ["","### Per-query retrieval diagnostics",""]
+    for item in report["diagnostics"].get("query_diagnostics", []):
+        response = item.get("response_diagnostics", {})
+        markers = response.get("response_markers", {})
+        lines.append(
+            f"- **{item.get('area','')} / {item.get('status','')}** — "
+            f"{item.get('query','')} — HTTP {response.get('response_status','n/a')}; "
+            f"{response.get('response_bytes','n/a')} bytes; "
+            f"title: {response.get('response_title','n/a')!r}; "
+            f"parsed results: {response.get('parsed_result_count', item.get('results',0))}; "
+            f"raw anchors: {response.get('raw_anchor_count','n/a')}; "
+            f"markers: {markers}"
+        )
+        for anchor in response.get("anchor_samples", [])[:4]:
+            lines.append(f"  - Anchor sample: {anchor.get('title','')[:120]} — {anchor.get('href','')[:240]}")
+        if response.get("body_preview"):
+            lines.append(f"  - Response preview: {response['body_preview'][:420]}")
+        if item.get("error"):
+            lines.append(f"  - Error: {item['error']}")
     lines += ["","## Limitations and interpretation",""]
     lines.extend(f"- {note}" for note in report["content_research_notes"])
     with open(OUTPUT_MD,"w",encoding="utf-8") as handle:
