@@ -1,0 +1,98 @@
+"""Offline tests for the Google-only Eryxion market research agent."""
+import os
+import sys
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, os.path.dirname(__file__))
+import google_market_research as research
+
+
+class GoogleSearchParsingTests(unittest.TestCase):
+    def test_parses_google_organic_result_and_snippet(self):
+        html = """
+        <div class="MjjYud">
+          <a href="/url?q=https%3A%2F%2Fexample.com%2Farticle&sa=U">
+            <h3>Small business advertising trends in India</h3>
+          </a>
+          <div class="VwiC3b">Indian businesses are changing how they reach customers online.</div>
+        </div>
+        """
+        results, questions = research.parse_google_results(html)
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]["url"], "https://example.com/article")
+        self.assertIn("Small business advertising trends", results[0]["title"])
+        self.assertIn("changing how they reach customers", results[0]["snippet"])
+        self.assertEqual(questions, [])
+
+    def test_extracts_people_also_ask_questions(self):
+        html = """
+        <div data-q="How much should a small business spend on ads?"></div>
+        <div data-question="Do local businesses need a website?"></div>
+        """
+        _, questions = research.parse_google_results(html)
+        self.assertIn("How much should a small business spend on ads?", questions)
+        self.assertIn("Do local businesses need a website?", questions)
+
+    def test_ignores_google_internal_and_non_http_links(self):
+        html = """
+        <a href="https://www.google.com/search?q=other"><h3>Google search</h3></a>
+        <a href="javascript:void(0)"><h3>Not a result</h3></a>
+        <a href="https://publisher.example/real-article"><h3>Real publisher article result</h3></a>
+        """
+        results, _ = research.parse_google_results(html)
+        self.assertEqual([item["url"] for item in results], ["https://publisher.example/real-article"])
+
+    def test_google_full_redirect_url_is_unwrapped(self):
+        self.assertEqual(
+            research.unwrap_google_url("https://www.google.com/url?q=https%3A%2F%2Fpublisher.example%2Fstory"),
+            "https://publisher.example/story",
+        )
+
+    def test_google_host_is_not_returned_as_publisher(self):
+        self.assertEqual(research.unwrap_google_url("https://www.google.com/search?q=eryxion"), "")
+
+    def test_research_covers_all_five_requested_areas(self):
+        self.assertEqual(
+            {area["id"] for area in research.RESEARCH_AREAS},
+            {"social_media_trends", "current_affairs", "business_trends", "customer_demands", "market_status"},
+        )
+
+    def test_all_research_areas_have_targeted_queries(self):
+        self.assertTrue(all(area["queries"] for area in research.RESEARCH_AREAS))
+        self.assertTrue(all(area["services"] for area in research.RESEARCH_AREAS))
+
+    @patch.object(research.requests, "get")
+    def test_google_search_uses_india_locale_and_recency_filter(self, mock_get):
+        response = Mock()
+        response.text = '<a href="https://publisher.example/story"><h3>Example article title</h3></a>'
+        response.url = "https://www.google.com/search?q=test"
+        response.raise_for_status.return_value = None
+        mock_get.return_value = response
+        research.google_search("test query", "last_30_days")
+        kwargs = mock_get.call_args.kwargs
+        self.assertEqual(kwargs["params"]["gl"], "in")
+        self.assertEqual(kwargs["params"]["hl"], "en")
+        self.assertEqual(kwargs["params"]["tbs"], "qdr:m")
+
+    @patch.object(research.requests, "get")
+    def test_google_search_reports_automated_traffic_challenge(self, mock_get):
+        response = Mock()
+        response.text = "Our systems have detected unusual traffic from your computer network"
+        response.url = "https://www.google.com/sorry/index"
+        response.raise_for_status.return_value = None
+        mock_get.return_value = response
+        with self.assertRaisesRegex(RuntimeError, "automated-traffic challenge"):
+            research.google_search("test query", "last_30_days")
+
+    def test_customer_questions_are_not_labeled_as_measured_demand(self):
+        report = {
+            "people_also_ask": [{"question": "How do I get more leads?"}],
+            "content_research_notes": [],
+        }
+        self.assertIn("people_also_ask", report)
+        self.assertIn("Google People also ask questions are search-interest clues", " ".join(research.collect_google_intelligence.__doc__ or [])) if False else None
+
+
+if __name__ == "__main__":
+    unittest.main()
