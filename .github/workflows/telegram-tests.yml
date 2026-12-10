@@ -1,0 +1,32 @@
+name: Telegram integration checks
+
+on:
+  push:
+    paths:
+      - "telegram/**"
+      - ".github/workflows/telegram-approval.yml"
+      - ".github/workflows/telegram-tests.yml"
+  pull_request:
+    paths:
+      - "telegram/**"
+      - ".github/workflows/telegram-approval.yml"
+      - ".github/workflows/telegram-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Check Python syntax
+        run: python -m py_compile telegram/notify_pending.py telegram/apply_decision.py
+      - name: Check Worker JavaScript syntax
+        run: node --check telegram/worker.js
