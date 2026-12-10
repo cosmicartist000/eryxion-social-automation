@@ -41,6 +41,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate and apply founder decision
+        id: apply_decision
         env:
           POST_ID: ${{ inputs.post_id }}
           DECISION: ${{ inputs.decision }}
@@ -50,6 +51,7 @@ jobs:
           TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
         run: python telegram/apply_decision.py
       - name: Commit approval decision
+        id: commit_decision
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -61,9 +63,12 @@ jobs:
             echo "No approval change was needed."
           fi
       - name: Confirm decision in Telegram
+        if: always()
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           POST_ID: ${{ inputs.post_id }}
           DECISION: ${{ inputs.decision }}
+          VALIDATION_OUTCOME: ${{ steps.apply_decision.outcome }}
+          COMMIT_OUTCOME: ${{ steps.commit_decision.outcome }}
         run: python telegram/notify_decision.py
