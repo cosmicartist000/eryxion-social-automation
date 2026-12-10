@@ -27,6 +27,6 @@ jobs:
         with:
           node-version: "22"
       - name: Check Python syntax
-        run: python -m py_compile telegram/notify_pending.py telegram/apply_decision.py
+        run: python -m py_compile telegram/notify_pending.py telegram/apply_decision.py telegram/notify_decision.py telegram/notify_publish_results.py
       - name: Check Worker JavaScript syntax
         run: node --check telegram/worker.js
