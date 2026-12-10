@@ -1,13 +1,15 @@
 {
   "generated_at": "2026-12-10T06:01:56.803095+00:00",
+  "generated_at": "2026-12-06T05:27:15.973863+00:00",
   "source": "queue.json + Meta Instagram Graph API Insights",
   "summary": {
-    "queue_posts": 6,
+    "queue_posts": 7,
     "published_posts": 1,
     "measured_posts": 0,
     "queue_categories": {
       "AI & Automation": 1,
       "Branding": 1,
+      "Business Consulting": 1,
       "Business Education": 1,
       "Digital Marketing": 1,
       "Meta Ads": 1,

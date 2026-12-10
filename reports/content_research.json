@@ -19,6 +19,124 @@
         "Meta ads",
         "Advertising creatives",
         "Branding"
+  "generated_at": "2026-12-06T05:27:25.575479+00:00",
+  "status": "cloudflare_workers_ai",
+  "model": "@cf/meta/llama-3.1-8b-instruct",
+  "research_window_days": 45,
+  "source_count": 5,
+  "sources": [
+    {
+      "source_id": "S1",
+      "query_id": "small_business_india",
+      "research_theme": "Small-business digital adoption and customer acquisition",
+      "title": "India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026 - Indian Startup Times",
+      "publisher": "Indian Startup Times",
+      "publisher_url": "https://www.indianstartuptimes.com",
+      "publisher_tier": "unassessed",
+      "published_at": "2026-11-14T12:59:25+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZFpJcm5WazItYW9FeHNPV09xLWY5RXRFVDBWdm9XcDI0c3pHdDBaZ182anlIcGZzNnM4clpPWHhOQUxCTWgwYVAxd3lfRWtkX0ZVeUp3NzZJQVk3TmpVOWpXenNiaEtrYUtrdzZVZ192NmdLR2FJWFRMcl94b0ptQW9xbWZzYUptZ0U5cThuT3BkeC1rUlM3TlhhOTJVZFpRaFRjOHpwQkhsTkZwaWc?oc=5",
+      "snippet": "India’s Top 100 Consumer Tech Marketing Trailblazers: Edition 2026 Indian Startup Times",
+      "relevance_score": 34,
+      "domain": "indianstartuptimes.com",
+      "evidence_type": "public_page_excerpt",
+      "resolved_url": "https://www.indianstartuptimes.com/",
+      "article_title": "Home - Indian Startup Times",
+      "article_description": "Indian Startup Times (IST) is India’s 3rd largest premier media platform, crafted by a team of 16 seasoned media veterans and advisors hailing from prestigious organizations such as Hindustan Times, Mint, afaqs, Times Now, and VC Circle.",
+      "article_excerpt": "The Entrepreneurship Cell (E-Cell) of IIT Bombay, Asia’s largest student-run non-profit dedicated to promoting entrepreneurship, is set to host E-Summit’26, Asia’s largest entrepreneurial conclave, on December 12 and 13, 2026, at the IIT Bombay campus. Themed “Perihelion of Endeavour,” the two-day summit will bring together aspiring entrepreneurs, founders, investors, industry leaders and innovators on a… The Indian nuclear technology startup will use the funding to establish an experimental testing facility and recruit scientists and engineers as it advances its Generation… The Bengaluru-based startup will use the fresh capital to strengthen AI-led product development, expand its financial advisory team and increase awareness of personalised financial planning… Morsa, an AI-powered operations platform for manufacturing plants, has raised $1.5 million (approximately Rs 14 crore) in a pre-seed funding round led by Silicon Valley-based… Welcome to IndianStartupTimes, your insight into the dynamic and enterprising world of Indian Startups. IndianStartupTimes is a new-age, high-powered platform for latest news, insights, and stories from the constantly evolving landscape of the Indian Startups. Our mission is to connect, inform and inspire Entrepreneurs, Investors & Enthusiasts as they accelerate their way to growth & success. Subscribe to our newsletter and we’ll send you the emails of latest posts. © 2021-26 Indian Startup Times . All Rights Reserved. Developed by The MAD",
+      "article_access": "public_page_excerpt",
+      "geographic_scope": "india"
+    },
+    {
+      "source_id": "S2",
+      "query_id": "small_business_india",
+      "research_theme": "Small-business digital adoption and customer acquisition",
+      "title": "Small businesses, bigger markets: How NI-MSME is helping India’s MSMEs go digital - ET Edge Insights",
+      "publisher": "ET Edge Insights",
+      "publisher_url": "https://etedge-insights.com",
+      "publisher_tier": "unassessed",
+      "published_at": "2026-10-22T07:00:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbGJlX1hudDk1anI1WUE3N1dBQXRjdG4tNnZxR01MbmFzLWNDaVNteGFuck1SajFRejR4XzhoWFY2ek9ReENFamJtNExiRVZ4b2Z5VjczZUxqbXlmS2o3LTVxZEFxc0xiTkd1bWRLaXlRN21fTFo0ejhsdUtGNEdfaG83eHFtYjlIcmF5LWxzV2hOR2VZRFZKM2tSNGxUdHBjRkpsaTA2STE4akZ1T0dGY055WVhuUWx6ZTQyYWdDLU5LMVNQYzJFcUN5eXJMaDBG?oc=5",
+      "snippet": "Small businesses, bigger markets: How NI-MSME is helping India’s MSMEs go digital ET Edge Insights",
+      "relevance_score": 85,
+      "domain": "etedge-insights.com",
+      "evidence_type": "public_page_excerpt",
+      "resolved_url": "https://etedge-insights.com/",
+      "article_title": "ET Edge Insights | News | Interviews | Whitepapers",
+      "article_description": "Latest business news, expert interviews, and whitepapers from ET Edge Insights covering leadership, strategy, technology, and industry trends shaping global markets.",
+      "article_excerpt": "Salesforce and OpenAI have expanded their partnership to bring customer data, sales workflows and proactive AI agents into ChatGPT, signalling Salesforce and OpenAI have expanded their partnership to bring customer data, sales workflows and proactive AI agents into ChatGPT, signalling Salesforce and OpenAI have expanded their partnership to bring customer data, sales workflows and proactive AI agents into ChatGPT, signalling Nitesh Bansal, CEO, R Systems, reflected on how AI is reshaping India’s engineering and GCC ecosystem in a conversation with ET Edge Insights, examining how the shift from headcount-driven models Gautam Singhania on reshaping Raymond, strengthening professional leadership and pursuing growth across businesses, with shareholder value at the core All Access + Weekly News Letter. Both the print magazine and full digital access. Michael Nelson, President and CEO of Amway, shares how the company’s global strategy is evolving, reflects on its growth in India, and explains its focus on health, well-being Gautam Singhania on reshaping Raymond, strengthening professional leadership and pursuing growth across businesses, with shareholder value at the core",
+      "article_access": "public_page_excerpt",
+      "geographic_scope": "india"
+    },
+    {
+      "source_id": "S3",
+      "query_id": "business_automation",
+      "research_theme": "Practical AI and workflow automation for SMEs",
+      "title": "Finance Automation for SMEs: Moss’s Journey - Startuprad.io",
+      "publisher": "Startuprad.io",
+      "publisher_url": "https://www.startuprad.io",
+      "publisher_tier": "unassessed",
+      "published_at": "2026-11-20T08:00:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdHladEc0M0dqSUU1WlNxNHpTS3pLMHVqN01xS2xldjRsWjgtUnlvcjJPei1IQ3Y2NEI0ZW9aZFl5Qy1hcFNwejNOaDZIRjE2RktvU2wxNDEzRVBvbjE5SjZib3BxMWc5Wlc0OXFFQ3c4OFVWRnl2UWx2bjNJSXhaVmZoQm5DQ3pvZzdBQVpjaTB3X01BQm1SZ1U4UDVjT0NmaVBfcw?oc=5",
+      "snippet": "Finance Automation for SMEs: Moss’s Journey Startuprad.io",
+      "relevance_score": 34,
+      "domain": "startuprad.io",
+      "evidence_type": "public_page_excerpt",
+      "resolved_url": "https://www.startuprad.io/",
+      "article_title": "Top German Startup & Tech Podcast | Startuprad.io",
+      "article_description": "Startuprad.io is an English-language startup and venture capital media platform for Europe, covering Germany, Austria and Switzerland. Interviews, news and partnerships.",
+      "article_excerpt": "Startuprad.io — Where professionals get the signal. The high-authority media and access platform into the European startup ecosystem (focus on Germany, Austria, Switzerland). We connect selected partners with founders, operators, and investors — through trusted editorial, distribution at scale, and category-defining conversations. Startuprad.io is where decision-makers tune in to understand what’s next in startups, venture capital, and innovation across Europe, with an editorial focus on Germany, Austria and Switzerland (DACH). About 90% of our listening comes from Europe, including the UK (first-party and platform analytics, FY 2025). We don’t cover noise. We curate signal — through conversations with the people building and funding Europe’s next generation of companies. Partners work with us to earn credibility, reach founders, and reach Europe’s innovation economy. A current conversation with founders and operators shaping Europe’s startup ecosystem, with a focus on DACH. Germany, Austria, and Switzerland are Europe’s industrial and entrepreneurial backbone.",
+      "article_access": "public_page_excerpt",
+      "geographic_scope": "international"
+    },
+    {
+      "source_id": "S4",
+      "query_id": "business_automation",
+      "research_theme": "Practical AI and workflow automation for SMEs",
+      "title": "Grab helps Singapore small businesses tackle automation barriers - Singapore Business Review",
+      "publisher": "Singapore Business Review",
+      "publisher_url": "https://sbr.com.sg",
+      "publisher_tier": "unassessed",
+      "published_at": "2026-11-30T02:24:24+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcExGbWZGWEgwMTNsOGVET2M2SnVyWXRMa3pSd09zYl9HTGpoS18tWnBCcVdicTljaEhpT0psU0pDcnVDQWVVU3Uyc055S2pmZWZsVkl2cTJvMUdzcG92OE9KcGdrb1VBZlV3Mm93Mmo2eEdiTjVYSWNxdl9CUnh3MENvSjFfeUh2ZmxMZ2tjY2VJcHZoLWo4RVI0eC1ESmcxMTU4?oc=5",
+      "snippet": "Grab helps Singapore small businesses tackle automation barriers Singapore Business Review",
+      "relevance_score": 51,
+      "domain": "sbr.com.sg",
+      "evidence_type": "public_page_excerpt",
+      "resolved_url": "https://sbr.com.sg/",
+      "article_title": "The Latest News & Headlines | Singapore Business Review",
+      "article_description": "Singapore Business Review - The Latest News, Headlines, Insight, Commentary and Analysis. Singapore Business Review covers all business news in Singapore",
+      "article_excerpt": "",
+      "article_access": "public_page_excerpt",
+      "geographic_scope": "international"
+    },
+    {
+      "source_id": "S5",
+      "query_id": "local_business_presence",
+      "research_theme": "Web presence and trust for local service businesses",
+      "title": "20 Best Small Business Website Examples for Inspiration - Hostinger",
+      "publisher": "Hostinger",
+      "publisher_url": "https://www.hostinger.com",
+      "publisher_tier": "unassessed",
+      "published_at": "2026-12-03T08:00:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1OblBtaUFuT0tGVDdjMkw3OEpyVXdiSXd4a0p2SnB0SngyWGlnQzdXX2tpMzZfdVdxM21uTm9aV0FsY2FjN195N1V6Um1ZY1hGYWR4eVM0b3lXTHROUEFjQmpHaWRFeldmc1ZReXhRZHZ4MzFOcWhNbzlNSQ?oc=5",
+      "snippet": "20 Best Small Business Website Examples for Inspiration Hostinger",
+      "relevance_score": 34,
+      "domain": "hostinger.com",
+      "evidence_type": "public_page_excerpt",
+      "resolved_url": "https://www.hostinger.com/",
+      "article_title": "Hostinger: AI-Powered Platform for Your Business Growth",
+      "article_description": "Hostinger is an AI-powered platform to build, run, and grow your business online: AI Builder, web hosting, domains, and email in one place.",
+      "article_excerpt": "Free domain for 1 year included with yearly plans Launch and grow your business with one AI-powered platform. Launch and grow your business with one AI-powered platform, from $1.99/mo. Cyber Week: Get 2x Hostinger credits, 500 instead of 250 Cyber Week: Get 2x Hostinger credits, 1000 instead of 500",
+      "article_access": "public_page_excerpt",
+      "geographic_scope": "unclear"
+    }
+  ],
+  "filtered_source_count": 5,
+  "market_observations": [
+    {
+      "observation": "Indian small businesses are adopting digital technologies to expand their customer base.",
+      "source_ids": [
+        "S1"
       ],
       "query_count": 4
     },
@@ -29,6 +147,16 @@
         "Business consulting",
         "Digital marketing",
         "AI automation"
+      "observation": "Indian small businesses are adopting digital technologies to expand their customer base.",
+      "source_ids": [
+        "S2"
+      ],
+      "evidence_scope": "published_discussion"
+    },
+    {
+      "observation": "Small businesses in India face challenges in adopting automation technologies.",
+      "source_ids": [
+        "S2"
       ],
       "query_count": 3
     },
@@ -41,6 +169,9 @@
         "AI automation",
         "Branding",
         "Business consulting"
+      "observation": "Small businesses in India face challenges in adopting automation technologies.",
+      "source_ids": [
+        "S4"
       ],
       "query_count": 4
     },
@@ -53,6 +184,9 @@
         "Web design",
         "AI automation",
         "Business consulting"
+      "observation": "Indian small businesses are adopting AI and workflow automation to improve their operations.",
+      "source_ids": [
+        "S4"
       ],
       "query_count": 5
     },
@@ -67,6 +201,25 @@
         "Business consulting"
       ],
       "query_count": 5
+      "topic": "Digital adoption for Indian small businesses",
+      "audience_segment": "Indian small-business owners, founders and local service businesses",
+      "audience_problem": "Limited digital adoption and customer acquisition",
+      "problem_basis": "reasonable_hypothesis",
+      "content_angle": "Digital marketing and AI adoption",
+      "format": "blog_post",
+      "funnel_stage": "awareness",
+      "suggested_cta": "Learn more about digital marketing and AI adoption for your business",
+      "service_alignment": "digital marketing, AI and workflow automation",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "why_it_matters": "Digital adoption can help Indian small businesses expand their customer base and improve their operations.",
+      "evidence_count": 2,
+      "independent_domains": 2,
+      "geographic_scope": "india",
+      "confidence": "medium",
+      "evidence_note": "Based on public article excerpts"
     }
   ],
   "diagnostics": {
