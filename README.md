@@ -107,22 +107,28 @@ The analyst reviews available metrics, campaign metadata and the content queue. 
 
 This is advisory only. It never changes queue items, captions, images, approvals, schedules or publishing status. Human review remains mandatory.
 
-## 10. AI content research agent (v3.1)
+## 10. Google-only market and content research agent (v4.0)
 
-The content intelligence workflow runs `generator/content_research.py` to discover public articles relevant to Eryxion's Indian small-business audience and services.
+The weekly content-intelligence workflow runs a dedicated research agent focused only on Eryxion's services and the market/audience signals that can inform useful content.
 
-Version 3.1 improves evidence retrieval and conservatism:
-- Reads the publisher URL from Google News RSS source metadata and attempts the publisher page directly before using the Google News link as a fallback.
-- Stores the publisher URL, resolved article URL and publisher domain separately so source identity and domain diversity are not confused with the Google News aggregator.
-- Keeps article excerpts only when public-page text or metadata is actually retrieved; otherwise the source remains explicitly RSS-snippet-only.
-- Narrows market observations to source-specific claims rather than allowing unrelated articles to be combined into broad observations.
-- Allows zero content opportunities when no proposal passes the evidence checks; the AI schema no longer requires an opportunity to be invented.
-- Retains conservative geographic relevance, relevance filters, deduplication and code-assigned evidence confidence.
+### Research scope
+- **Social media trends:** Instagram, Reels, Meta advertising changes, content formats and audience behaviour.
+- **Current affairs:** Indian business, economic, policy, technology and regulatory developments that affect businesses and digital services.
+- **Business trends:** small-business growth, customer acquisition, websites, branding, digital adoption and AI/workflow automation.
+- **Customer demands:** problems, buying questions and information needs revealed by Google search questions.
+- **Market status:** demand signals, competition, adoption and market developments relevant to Eryxion's services.
 
-It creates:
-- `reports/content_research.md` — readable research brief with evidence notes and source register.
-- `reports/content_research.json` — structured source and opportunity data.
+### Research and source rules
+- Google Search is the only discovery source. Searches use India localisation and explicit recentness filters: last 30 days for social-media trends/current affairs and last 12 months for business trends, customer questions and market status.
+- Google **People also ask** questions are captured as customer-question/search-interest signals and linked to the Google query that exposed them.
+- Publisher articles are opened only when discovered through Google Search. The agent checks that the destination is an article-level page and attempts to verify its title and body before treating the text as article evidence.
+- Google result titles/snippets remain discovery leads when the publisher article cannot be verified. They are never presented as verified article evidence.
+- Search rank is not treated as credibility, popularity, market size or proof of demand. PAA questions are not treated as survey data or proof of purchase intent.
+- The agent does not crawl social platforms, use other search engines or RSS feeds, or access private customer messages, lead records or account analytics.
+- Google may rate-limit automated requests or change its page layout. Errors and missing PAA panels are reported; the agent does not silently switch to another search provider.
 
-Important limitations: Google News RSS is a discovery feed, not a representative market survey. Publisher URLs may be missing or inaccessible; public-page extraction remains best-effort and does not bypass paywalls or access controls. Keyword relevance and publisher tiers are heuristics, not independent fact-checking. Evidence confidence is not a prediction of post performance. Review each linked source before using an idea.
+### Reports
+- `reports/content_research.md` — readable market research brief with PAA questions, article links, verification status, service fit and diagnostics.
+- `reports/content_research.json` — structured results for later analysis.
 
-This remains a research-only workflow. It does not change topics.json, the publishing queue, captions, images, approval states, schedules or Meta publishing. Eryxion's publishing cadence remains exactly three posts per week; research opportunities are suggestions, not extra posts. A human must review and approve ideas before they are used.
+This is a research-only agent. It does not generate creatives, write to the publishing queue, approve content, change schedules or publish posts. The publishing cadence remains exactly three posts per week, with human review and approval required before any research idea is used.

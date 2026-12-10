@@ -1,0 +1,29 @@
+name: Research agent tests
+
+on:
+  push:
+    branches:
+      - research-agent-v3.2
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Validate Python syntax
+        run: python -m py_compile generator/content_research.py generator/google_market_research.py generator/test_content_research.py generator/test_google_market_research.py
+      - name: Run offline resolver tests
+        run: python -m unittest discover -s generator -p 'test_*.py' -v
