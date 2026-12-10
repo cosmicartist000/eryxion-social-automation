@@ -186,7 +186,10 @@ def parse_google_results(document):
     return results, list(dict.fromkeys(q for q in questions if q.endswith("?")))
 
 def google_search(query, freshness):
-    params = {"q":query,"hl":"en","gl":"in","num":str(MAX_RESULTS_PER_QUERY)}
+    # gbv=1 requests Google's simpler text-oriented results layout, which is
+    # substantially more stable for this lightweight HTML parser than the
+    # JavaScript-heavy default page.
+    params = {"q":query,"hl":"en","gl":"in","num":str(MAX_RESULTS_PER_QUERY),"gbv":"1"}
     if freshness == "last_30_days":
         params["tbs"] = "qdr:m"
     elif freshness == "last_12_months":
@@ -200,8 +203,23 @@ def google_search(query, freshness):
     lowered = response.text.lower()
     if any(marker in lowered for marker in ("our systems have detected unusual traffic","sorry/index","unusual traffic from your computer network")):
         raise RuntimeError("Google returned an automated-traffic challenge.")
+    page_title_match = re.search(r"<title[^>]*>(.*?)</title>", response.text, re.I | re.S)
+    page_title = clean_text(page_title_match.group(1)) if page_title_match else ""
+    page_markers = {
+        "consent_page": any(marker in lowered for marker in ("before you continue to google", "consent.google.com")),
+        "captcha_page": any(marker in lowered for marker in ("recaptcha", "unusual traffic", "automated queries")),
+        "javascript_shell": ("enable javascript" in lowered and len(response.text) < 50000),
+    }
     results, questions = parse_google_results(response.text)
-    return results, questions, response.url
+    if not results and any(page_markers.values()):
+        raise RuntimeError(f"Google did not return a usable search-results page (title={page_title!r}; markers={page_markers}).")
+    return results, questions, response.url, {
+        "response_status": response.status_code,
+        "response_bytes": len(response.content),
+        "response_title": page_title[:180],
+        "response_markers": page_markers,
+        "parsed_result_count": len(results),
+    }
 
 SERVICE_TERMS = {
     "Digital marketing":("digital marketing","online marketing","customer acquisition","online visibility","marketing strategy"),
@@ -229,10 +247,11 @@ def collect_google_intelligence():
             diagnostics["google_queries_attempted"] += 1
             qdiag = {"area":area["id"],"query":query,"freshness_filter":area["freshness"],"results":0,"paa_questions":0,"status":"not_run"}
             try:
-                results, paa, search_url = google_search(query, area["freshness"])
+                results, paa, search_url, response_diagnostics = google_search(query, area["freshness"])
                 diagnostics["google_queries_succeeded"] += 1
                 diagnostics["google_results_seen"] += len(results)
-                qdiag.update({"results":len(results),"paa_questions":len(paa),"status":"ok","google_search_url":search_url})
+                qdiag.update({"results":len(results),"paa_questions":len(paa),"status":"ok" if results else "empty_results",
+                              "google_search_url":search_url,"response_diagnostics":response_diagnostics})
                 for question in paa:
                     questions.append({"question":question,"area_id":area["id"],"area":area["label"],
                                       "search_query":query,"google_search_url":search_url,
@@ -290,7 +309,8 @@ def collect_google_intelligence():
         item["publisher_domain"] = legacy.canonical_domain(item.get("resolved_url") or item.get("url"))
     return {
         "agent_version":AGENT_VERSION,"generated_at":datetime.now(timezone.utc).isoformat(),
-        "status":"completed" if diagnostics["google_queries_succeeded"] else "google_search_unavailable",
+        "status":("completed" if diagnostics["unique_result_urls"] else
+                  "google_results_unavailable" if diagnostics["google_queries_succeeded"] else "google_search_unavailable"),
         "research_method":"Google Search results + Google People also ask + publisher article verification",
         "research_window":{"social_media_trends":"Google Search filtered to last 30 days",
                            "current_affairs":"Google Search filtered to last 30 days",
