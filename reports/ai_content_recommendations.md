@@ -1,6 +1,6 @@
 # Eryxion — AI Content Performance Analysis
 
-**Generated:** 2026-12-10T06:29:34.764244+00:00
+**Generated:** 2026-12-10T06:40:13.079317+00:00
 **Analysis source:** cloudflare_workers_ai
 **Published posts:** 1
 **Posts with usable Insights:** 0
@@ -15,25 +15,23 @@ NO USABLE PERFORMANCE DATA. measured_posts_count_included_in_report: 0 Performan
 ## Risks and gaps
 
 - Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.
-- Meta API 400 error prevents usable Instagram Insights for published post ERY2611271.
-- No measured posts available for analysis.
-- Only 1 published post exists in the report.
-- No clear strategy or performance trend can be inferred from the data.
-- Performance-based learning is blocked until Meta Insights access is restored.
+- Meta API 400 error for published post ERY2611271
+- No usable Instagram Insights for published post ERY2611271
+- No measured posts to compare performance trends
+- Insufficient data to claim performance differences between categories, post formats, or timing
 
 ## Recommendations for review
 
-- Collect at least 3-5 measured posts before treating a pattern as a performance trend.
-- Verify Meta API access and resolve the error preventing usable Instagram Insights.
-- Increase the number of published posts to establish a baseline for performance analysis.
-- Consider running experiments to test different content strategies and formats.
-- Develop a clear strategy and content plan to guide future content creation and analysis.
+- Collect at least 3-5 measured posts before treating a pattern as a performance trend
+- Verify Meta API access and resolve the error for published post ERY2611271
+- Restore Meta Insights access to enable performance-based learning
+- Consider running experiments to test the impact of different categories, post formats, and timing on performance
 
 ## Experiments to consider next week
 
-- Test the impact of different headline formats on engagement metrics.
-- Compare the performance of Business Education and Digital Marketing categories.
-- Analyze the effect of targeting different funnel stages on post engagement.
+- Test the impact of different categories on performance by scheduling posts in multiple categories
+- Experiment with different post formats (e.g., image, video, carousel) to see which performs better
+- Investigate the effect of timing on performance by scheduling posts at different times of the day
 
 ## Approval boundary
 
