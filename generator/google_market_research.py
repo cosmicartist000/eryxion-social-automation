@@ -218,14 +218,14 @@ def google_search(query, freshness):
     # diagnostic evidence for parser failures, not research content.
     anchor_samples = []
     for href, raw_title in re.findall(
-        r"""<a\\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""",
+        r"""<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""",
         response.text, re.I | re.S,
     )[:8]:
         anchor_samples.append({
             "href": html.unescape(href)[:500],
             "title": clean_text(raw_title)[:180],
         })
-    body_preview = re.sub(r"<(script|style)\\b[^>]*>.*?</\\1>", " ", response.text, flags=re.I | re.S)
+    body_preview = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", response.text, flags=re.I | re.S)
     body_preview = clean_text(body_preview)[:900]
     return results, questions, response.url, {
         "response_status": response.status_code,
@@ -233,7 +233,7 @@ def google_search(query, freshness):
         "response_title": page_title[:180],
         "response_markers": page_markers,
         "parsed_result_count": len(results),
-        "raw_anchor_count": len(re.findall(r"<a\\b", response.text, re.I)),
+        "raw_anchor_count": len(re.findall(r"<a\b", response.text, re.I)),
         "anchor_samples": anchor_samples,
         "body_preview": body_preview,
     }
