@@ -1,35 +1,35 @@
 # Eryxion — AI Content Performance Analysis
 
-**Generated:** 2026-12-05T05:53:34.773183+00:00
+**Generated:** 2026-12-10T05:07:11.331625+00:00
 **Analysis source:** cloudflare_workers_ai
 **Published posts:** 1
 **Posts with usable Insights:** 0
 
 ## Evidence summary
 
-NO USABLE PERFORMANCE DATA. There are 6 queued posts and 1 published post. However, due to Meta API errors, there are no usable Instagram Insights for performance analysis. The hard evidence rule is blocked until Meta Insights access is restored. Performance-based conclusions are not possible until Meta Insights access is restored.
+NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. No usable Instagram Insights available for published posts. Queue contains 6 posts across 6 categories. Performance-based conclusions are not possible until Meta Insights access is restored.
 
 ## What is working
 
-- Content mix and strategy metadata are available for analysis.
 
 ## Risks and gaps
 
 - Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.
-- Performance-based learning is blocked due to lack of usable Instagram Insights.
-- Sample size is inadequate for reliable category, format, or timing comparisons.
-- Meta API errors may impact future data collection and analysis.
+- Meta API error prevents usable Instagram Insights for published posts
+- No usable performance records available for analysis
+- Insufficient data for performance-based learning
 
 ## Recommendations for review
 
 - Collect at least 3-5 measured posts before treating a pattern as a performance trend.
-- Experiment with different content formats and timing to gather more data.
-- Verify Meta API access and resolve any errors to restore performance-based learning.
+- Restore Meta Insights access to enable performance-based learning.
+- Consider revising the queue's content mix and strategy metadata for better performance insights.
 
 ## Experiments to consider next week
 
-- A/B testing of different post formats (e.g., image, video, carousel) to gather more data.
-- Experimenting with different timing and scheduling to optimize post visibility.
+- Test the impact of different categories on the queue's content mix.
+- Analyze the relationship between campaign themes and strategic angles on post performance.
+- Investigate the effect of funnel stages on post engagement.
 
 ## Approval boundary
 
