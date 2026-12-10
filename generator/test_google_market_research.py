@@ -66,6 +66,8 @@ class GoogleSearchParsingTests(unittest.TestCase):
     def test_google_search_uses_india_locale_and_recency_filter(self, mock_get):
         response = Mock()
         response.text = '<a href="https://publisher.example/story"><h3>Example article title</h3></a>'
+        response.content = response.text.encode("utf-8")
+        response.status_code = 200
         response.url = "https://www.google.com/search?q=test"
         response.raise_for_status.return_value = None
         mock_get.return_value = response
