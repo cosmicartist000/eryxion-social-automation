@@ -216,7 +216,7 @@ SERVICE_TERMS = {
 def service_match(area, title, snippet):
     text = (title + " " + snippet).lower()
     matched = [service for service in area["services"] if any(term in text for term in SERVICE_TERMS.get(service,()))]
-    return matched or list(area["services"][:2])
+    return matched
 
 def collect_google_intelligence():
     """Search Google only; verify relevant publisher articles and retain PAA separately."""
