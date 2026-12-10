@@ -96,7 +96,8 @@ export default {
     }
 
     const suppliedSecret = request.headers.get("X-Telegram-Bot-Api-Secret-Token") || "";
-    if (!safeEqual(suppliedSecret, env.TELEGRAM_WEBHOOK_SECRET || "")) {
+    const expectedSecret = env.TELEGRAM_WEBHOOK_SECRET || "";
+    if (!expectedSecret || !safeEqual(suppliedSecret, expectedSecret)) {
       return new Response("Unauthorized", { status: 401 });
     }
 
