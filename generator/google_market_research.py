@@ -53,8 +53,9 @@ def clean_text(value):
 
 def unwrap_google_url(href):
     href = html.unescape(href or "").strip()
-    if href.startswith("/url?"):
-        query = parse_qs(urlparse(href).query)
+    parsed_href = urlparse(href)
+    if href.startswith("/url?") or ((parsed_href.hostname or "").lower() in GOOGLE_HOSTS and parsed_href.path == "/url"):
+        query = parse_qs(parsed_href.query)
         href = (query.get("q") or query.get("url") or [""])[0]
     if href.startswith("//"):
         href = "https:" + href
