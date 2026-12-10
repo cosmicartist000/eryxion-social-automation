@@ -1,7 +1,7 @@
 {
   "agent_version": "4.0-google-market-intelligence",
-  "generated_at": "2026-12-10T05:07:39.658971+00:00",
-  "status": "completed",
+  "generated_at": "2026-12-10T05:31:20.188033+00:00",
+  "status": "google_results_unavailable",
   "research_method": "Google Search results + Google People also ask + publisher article verification",
   "research_window": {
     "social_media_trends": "Google Search filtered to last 30 days",
@@ -86,8 +86,19 @@
         "freshness_filter": "last_30_days",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=India+Instagram+trends+for+businesses+creators+brands+2026&hl=en&gl=in&num=10&tbs=qdr%3Am"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=India+Instagram+trends+for+businesses+creators+brands+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96417,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "social_media_trends",
@@ -95,8 +106,19 @@
         "freshness_filter": "last_30_days",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=Instagram+Reels+trends+small+businesses+India+latest&hl=en&gl=in&num=10&tbs=qdr%3Am"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=Instagram+Reels+trends+small+businesses+India+latest&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96435,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "social_media_trends",
@@ -104,8 +126,19 @@
         "freshness_filter": "last_30_days",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=Meta+Ads+Instagram+advertising+updates+businesses+latest+India&hl=en&gl=in&num=10&tbs=qdr%3Am"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=Meta+Ads+Instagram+advertising+updates+businesses+latest+India&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96292,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "social_media_trends",
@@ -113,8 +146,19 @@
         "freshness_filter": "last_30_days",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=social+media+consumer+behaviour+trends+India+small+businesses+2026&hl=en&gl=in&num=10&tbs=qdr%3Am"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=social+media+consumer+behaviour+trends+India+small+businesses+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96346,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "current_affairs",
@@ -122,8 +166,19 @@
         "freshness_filter": "last_30_days",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=India+latest+business+policy+economy+consumer+news+MSME+digital+business&hl=en&gl=in&num=10&tbs=qdr%3Am"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=India+latest+business+policy+economy+consumer+news+MSME+digital+business&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96572,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "current_affairs",
@@ -131,8 +186,19 @@
         "freshness_filter": "last_30_days",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=India+latest+government+announcements+affecting+small+businesses+advertising+digital+services&hl=en&gl=in&num=10&tbs=qdr%3Am"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=India+latest+government+announcements+affecting+small+businesses+advertising+digital+services&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96392,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "current_affairs",
@@ -140,8 +206,19 @@
         "freshness_filter": "last_30_days",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=India+technology+regulation+data+privacy+AI+policy+latest+business+impact&hl=en&gl=in&num=10&tbs=qdr%3Am"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=India+technology+regulation+data+privacy+AI+policy+latest+business+impact&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Am",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96391,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "business_trends",
@@ -149,8 +226,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=India+small+business+trends+customer+acquisition+digital+marketing+2026&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=India+small+business+trends+customer+acquisition+digital+marketing+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96471,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "business_trends",
@@ -158,8 +246,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=Indian+SMEs+AI+automation+adoption+business+operations+2026&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=Indian+SMEs+AI+automation+adoption+business+operations+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96349,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "business_trends",
@@ -167,8 +266,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=local+service+businesses+India+website+online+booking+WhatsApp+customer+trends&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=local+service+businesses+India+website+online+booking+WhatsApp+customer+trends&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96337,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "business_trends",
@@ -176,8 +286,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=small+business+branding+website+digital+presence+India+trends&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=small+business+branding+website+digital+presence+India+trends&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96319,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "customer_demands",
@@ -185,8 +306,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=how+do+small+businesses+get+more+customers+online+in+India&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=how+do+small+businesses+get+more+customers+online+in+India&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96264,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "customer_demands",
@@ -194,8 +326,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=how+much+should+a+small+business+spend+on+Meta+Facebook+Instagram+ads+India&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=how+much+should+a+small+business+spend+on+Meta+Facebook+Instagram+ads+India&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96373,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "customer_demands",
@@ -203,8 +346,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=do+local+service+businesses+need+a+website+to+get+customers+India&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=do+local+service+businesses+need+a+website+to+get+customers+India&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96217,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "customer_demands",
@@ -212,8 +366,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=how+can+businesses+automate+customer+enquiries+WhatsApp+appointments+India&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=how+can+businesses+automate+customer+enquiries+WhatsApp+appointments+India&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96200,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "customer_demands",
@@ -221,8 +386,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=how+to+choose+a+digital+marketing+agency+for+a+small+business+India&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=how+to+choose+a+digital+marketing+agency+for+a+small+business+India&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96457,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "market_status",
@@ -230,8 +406,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=India+digital+advertising+market+growth+2026+small+business+Meta+ads&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=India+digital+advertising+market+growth+2026+small+business+Meta+ads&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96263,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "market_status",
@@ -239,8 +426,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=India+social+media+advertising+spend+market+report+2026&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=India+social+media+advertising+spend+market+report+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96414,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "market_status",
@@ -248,8 +446,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=India+website+design+demand+small+businesses+local+services+2026&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=India+website+design+demand+small+businesses+local+services+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96312,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "market_status",
@@ -257,8 +466,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=India+AI+automation+market+small+and+medium+businesses+adoption+2026&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=India+AI+automation+market+small+and+medium+businesses+adoption+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96299,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       },
       {
         "area": "market_status",
@@ -266,8 +486,19 @@
         "freshness_filter": "last_12_months",
         "results": 0,
         "paa_questions": 0,
-        "status": "ok",
-        "google_search_url": "https://www.google.com/search?q=India+digital+marketing+services+demand+small+businesses+competition+2026&hl=en&gl=in&num=10&tbs=qdr%3Ay"
+        "status": "empty_results",
+        "google_search_url": "https://www.google.com/search?q=India+digital+marketing+services+demand+small+businesses+competition+2026&hl=en&gl=in&num=10&gbv=1&tbs=qdr%3Ay",
+        "response_diagnostics": {
+          "response_status": 200,
+          "response_bytes": 96521,
+          "response_title": "Google Search",
+          "response_markers": {
+            "consent_page": false,
+            "captcha_page": false,
+            "javascript_shell": false
+          },
+          "parsed_result_count": 0
+        }
       }
     ]
   },
