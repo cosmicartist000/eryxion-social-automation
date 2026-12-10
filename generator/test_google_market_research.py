@@ -160,6 +160,29 @@ class SerperAndFailureTests(unittest.TestCase):
         self.assertEqual((body["gl"], body["tbs"]), ("in", "qdr:m"))
         self.assertEqual(mock_post.call_args.kwargs["headers"]["X-API-KEY"], "test-key")
 
+    @patch.dict(os.environ, {"SERPER_API_KEY": "k"})
+    @patch.object(research.requests, "post")
+    def test_serper_drops_social_domains_and_reports_reasons(self, mock_post):
+        response = Mock(status_code=200, content=b"{}")
+        response.json.return_value = {"organic": [
+            {"title": "A reel about ads", "link": "https://www.instagram.com/reel/abc/", "snippet": "x"},
+            {"title": "Real publisher article", "link": "https://publisher.example/a", "snippet": "y"},
+            {"title": "No link here", "snippet": "z"},
+        ]}
+        response.raise_for_status.return_value = None
+        mock_post.return_value = response
+        results, _, _, diag = research.serper_search("q", "any")
+        self.assertEqual([r["url"] for r in results], ["https://publisher.example/a"])
+        self.assertEqual(diag["organic_count"], 3)
+        self.assertEqual({d["reason"] for d in diag["dropped_samples"]}, {"excluded_social_domain", "no_usable_link"})
+        body = mock_post.call_args.kwargs["json"]
+        self.assertNotIn("tbs", body)
+        self.assertIn("-site:instagram.com", body["q"])
+
+    def test_customer_demands_has_no_date_filter_so_paa_can_appear(self):
+        area = next(a for a in research.RESEARCH_AREAS if a["id"] == "customer_demands")
+        self.assertEqual(area["freshness"], "any")
+
     @patch.dict(os.environ, {"SERPER_API_KEY": "bad"})
     @patch.object(research.requests, "post")
     def test_serper_bad_key_raises(self, mock_post):
