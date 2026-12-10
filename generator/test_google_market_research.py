@@ -74,6 +74,7 @@ class GoogleSearchParsingTests(unittest.TestCase):
         self.assertEqual(kwargs["params"]["gl"], "in")
         self.assertEqual(kwargs["params"]["hl"], "en")
         self.assertEqual(kwargs["params"]["tbs"], "qdr:m")
+        self.assertEqual(kwargs["params"]["gbv"], "1")
 
     @patch.object(research.requests, "get")
     def test_google_search_reports_automated_traffic_challenge(self, mock_get):
@@ -93,6 +94,7 @@ class GoogleSearchParsingTests(unittest.TestCase):
             [{"url":"https://publisher.example/story","title":"India small business digital marketing trends","snippet":"Indian small businesses are using digital channels."}],
             ["How do small businesses get more customers online?"],
             "https://www.google.com/search?q=sample",
+            {"response_status":200,"response_bytes":1000,"response_title":"Google Search","response_markers":{},"parsed_result_count":1},
         )
         def enrich(source):
             source.update({"verified_article":True,"verification_status":"verified_title_body_and_article_url",
