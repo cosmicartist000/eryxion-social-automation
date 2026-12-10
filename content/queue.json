@@ -334,7 +334,10 @@
       "instagram_media_id": "",
       "facebook_status": "pending",
       "facebook_post_id": "",
-      "last_error": ""
+      "last_error": "",
+      "telegram_notification_status": "sent",
+      "telegram_message_id": 18,
+      "telegram_notified_at": "2026-12-10T09:44:43.170303+00:00"
     }
   ]
 }
