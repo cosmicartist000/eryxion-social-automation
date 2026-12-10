@@ -45,6 +45,14 @@ def main():
             continue
         if post.get("telegram_notification_status") == "sent":
             continue
+        try:
+            scheduled_dt = datetime.fromisoformat(str(post.get("scheduled_at", "")))
+            if scheduled_dt.tzinfo is None or scheduled_dt <= datetime.now(scheduled_dt.tzinfo):
+                print(f"TELEGRAM: skipping {post.get('post_id')}; its scheduled time is missing or has passed.")
+                continue
+        except Exception:
+            print(f"TELEGRAM: skipping {post.get('post_id')}; scheduled_at is invalid.")
+            continue
 
         post_id = str(post.get("post_id", ""))
         image_url = str(post.get("image_url", ""))
@@ -67,26 +75,35 @@ def main():
         }
 
         try:
+            message_payload = {
+                "chat_id": chat_id,
+                "text": text + (f"\\n\\nCreative: {image_url}" if image_url else ""),
+                "reply_markup": keyboard,
+                "disable_web_page_preview": False,
+            }
             if image_url.startswith("https://") and len(text) <= 1000:
-                result = telegram_call(token, "sendPhoto", {
-                    "chat_id": chat_id,
-                    "photo": image_url,
-                    "caption": text,
-                    "reply_markup": keyboard,
-                })
-            else:
-                if image_url.startswith("https://"):
+                try:
+                    result = telegram_call(token, "sendPhoto", {
+                        "chat_id": chat_id,
+                        "photo": image_url,
+                        "caption": text,
+                        "reply_markup": keyboard,
+                    })
+                except Exception as photo_error:
+                    print(f"TELEGRAM: photo preview unavailable for {post_id}; sending text fallback: {photo_error}")
+                    result = telegram_call(token, "sendMessage", message_payload)
+            elif image_url.startswith("https://"):
+                try:
                     telegram_call(token, "sendPhoto", {
                         "chat_id": chat_id,
                         "photo": image_url,
-                        "caption": f"POST READY FOR REVIEW\n{post_id}\n{post.get('headline', '')}",
+                        "caption": f"POST READY FOR REVIEW\\n{post_id}\\n{post.get('headline', '')}",
                     })
-                result = telegram_call(token, "sendMessage", {
-                    "chat_id": chat_id,
-                    "text": text + (f"\n\nCreative: {image_url}" if image_url else ""),
-                    "reply_markup": keyboard,
-                    "disable_web_page_preview": False,
-                })
+                except Exception as photo_error:
+                    print(f"TELEGRAM: photo preview unavailable for {post_id}; sending text fallback: {photo_error}")
+                result = telegram_call(token, "sendMessage", message_payload)
+            else:
+                result = telegram_call(token, "sendMessage", message_payload)
 
             post["telegram_notification_status"] = "sent"
             post["telegram_message_id"] = result.get("message_id")
