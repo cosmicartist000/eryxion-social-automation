@@ -1,0 +1,74 @@
+name: Telegram post approval
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: Queue post ID
+        required: true
+        type: string
+      decision:
+        description: Founder decision
+        required: true
+        type: choice
+        options:
+          - approve
+          - reject
+      telegram_user_id:
+        description: Telegram user ID supplied by the authenticated webhook
+        required: true
+        type: string
+      telegram_chat_id:
+        description: Telegram chat ID supplied by the authenticated webhook
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-approval-${{ inputs.post_id }}
+  cancel-in-progress: false
+
+jobs:
+  apply-decision:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate and apply founder decision
+        id: apply_decision
+        env:
+          POST_ID: ${{ inputs.post_id }}
+          DECISION: ${{ inputs.decision }}
+          TELEGRAM_USER_ID: ${{ inputs.telegram_user_id }}
+          TELEGRAM_CHAT_ID: ${{ inputs.telegram_chat_id }}
+          TELEGRAM_ALLOWED_USER_ID: ${{ secrets.TELEGRAM_ALLOWED_USER_ID }}
+          TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
+        run: python telegram/apply_decision.py
+      - name: Commit approval decision
+        id: commit_decision
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/queue.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Telegram decision for ${{ inputs.post_id }}"
+            git push
+          else
+            echo "No approval change was needed."
+          fi
+      - name: Confirm decision in Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          POST_ID: ${{ inputs.post_id }}
+          DECISION: ${{ inputs.decision }}
+          VALIDATION_OUTCOME: ${{ steps.apply_decision.outcome }}
+          COMMIT_OUTCOME: ${{ steps.commit_decision.outcome }}
+        run: python telegram/notify_decision.py

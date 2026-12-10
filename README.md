@@ -132,3 +132,20 @@ The weekly content-intelligence workflow runs a dedicated research agent focused
 - `reports/content_research.json` — structured results for later analysis.
 
 This is a research-only agent. It does not generate creatives, write to the publishing queue, approve content, change schedules or publish posts. The publishing cadence remains exactly three posts per week, with human review and approval required before any research idea is used.
+
+
+## 11. Telegram notifications and founder approval
+
+The Telegram integration sends upcoming, quality-passed posts to the founder's private Telegram chat. Inline **Approve** and **Reject** buttons update only the selected post's review state through a separately validated GitHub Actions workflow. Approval does not publish immediately; the existing scheduled publisher remains responsible for publishing approved and due posts.
+
+The integration also sends a decision confirmation and publishing outcome notifications. Old posts whose scheduled time has already passed are not sent as fresh approval requests.
+
+Setup and deployment instructions: [telegram/README.md](telegram/README.md).
+
+Required GitHub Actions secrets:
+- `TELEGRAM_BOT_TOKEN`
+- `TELEGRAM_CHAT_ID`
+- `TELEGRAM_ALLOWED_USER_ID`
+- `TELEGRAM_ALLOWED_CHAT_ID`
+
+The Cloudflare Worker additionally needs its Telegram webhook secret, an authorised GitHub fine-grained token with Actions read/write permission, and the same allowed Telegram user/chat IDs. Never commit these credentials.

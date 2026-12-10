@@ -1,0 +1,6 @@
+name = "eryxion-telegram-approval"
+main = "worker.js"
+compatibility_date = "2026-12-10"
+
+[vars]
+GITHUB_REPOSITORY = "cosmicartist000/eryxion-social-automation"

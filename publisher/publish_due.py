@@ -2,7 +2,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import requests
@@ -114,7 +114,9 @@ def main():
 
         # Publish only platforms still marked pending. Failed attempts require manual review/reset
         # to avoid accidental duplicate posts after an ambiguous network/API response.
+        attempted = False
         if post.get("instagram_status", "pending") == "pending":
+            attempted = True
             try:
                 media_id = publish_instagram(image_url, caption)
                 post["instagram_status"] = "published"
@@ -126,6 +128,7 @@ def main():
             changed = True
 
         if post.get("facebook_status", "pending") == "pending":
+            attempted = True
             try:
                 post_id = publish_facebook(image_url, caption)
                 post["facebook_status"] = "published"
@@ -134,6 +137,10 @@ def main():
             except Exception as exc:
                 post["facebook_status"] = "failed"
                 post["facebook_error"] = str(exc)[:1500]
+            changed = True
+
+        if attempted:
+            post["publish_attempted_at"] = datetime.now(timezone.utc).isoformat()
             changed = True
 
         if post.get("instagram_status") == "published" and post.get("facebook_status") == "published":
