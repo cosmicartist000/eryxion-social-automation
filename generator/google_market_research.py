@@ -147,7 +147,7 @@ def parse_google_results(document):
     """Parse organic result anchors and PAA data attributes without relying on CSS layout."""
     document = document or ""
     anchor_pattern = re.compile(
-        r'<a\\b[^>]*href=["\\']([^"\\']+)["\\'][^>]*>(.*?)</a>',
+        r"""<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""",
         re.I | re.S,
     )
     results, seen = [], set()
@@ -159,7 +159,7 @@ def parse_google_results(document):
             results.append({"url": url, "title": title[:300], "snippet": ""})
 
     snippet_pattern = re.compile(
-        r'<(?:div|span)\\b[^>]*class=["\\'][^"\\']*(?:VwiC3b|IsZvec|s3v9rd)[^"\\']*["\\'][^>]*>(.*?)</(?:div|span)>',
+        r"""<(?:div|span)\b[^>]*class=["'][^"']*(?:VwiC3b|IsZvec|s3v9rd)[^"']*["'][^>]*>(.*?)</(?:div|span)>""",
         re.I | re.S,
     )
     snippets = [clean_text(value)[:900] for value in snippet_pattern.findall(document)]
@@ -167,7 +167,7 @@ def parse_google_results(document):
         if index < len(results) and snippet:
             results[index]["snippet"] = snippet
 
-    question_pattern = re.compile(r'\\bdata-(?:q|question)=["\\']([^"\\']+\\?)["\\']', re.I)
+    question_pattern = re.compile(r"""\bdata-(?:q|question)=["']([^"']+\?)["']""", re.I)
     questions = []
     for raw_question in question_pattern.findall(document):
         question = clean_text(raw_question)
@@ -179,7 +179,7 @@ def parse_google_results(document):
         document, re.I | re.S,
     )
     for block in paa_blocks:
-        for candidate in re.findall(r'>([^<>]{12,220}\\?)<', block):
+        for candidate in re.findall(r'>([^<>]{12,220}\?)<', block):
             question = clean_text(candidate)
             if question:
                 questions.append(question[:300])
