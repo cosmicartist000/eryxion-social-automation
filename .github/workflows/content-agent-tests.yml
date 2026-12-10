@@ -1,0 +1,29 @@
+name: Content strategist tests
+
+on:
+  push:
+    branches:
+      - content-agent-validation
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Validate strategist syntax
+        run: python -m py_compile generator/content_agent.py generator/test_content_agent.py
+      - name: Run offline strategist tests
+        run: python -m unittest discover -s generator -p 'test_content_agent.py' -v
