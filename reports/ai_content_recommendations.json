@@ -1,40 +1,30 @@
 {
-  "evidence_summary": "NO USABLE PERFORMANCE DATA. Insufficient data for performance analysis. No usable Instagram Insights available. Queue contains 6 posts across 6 categories. Performance-based conclusions are not possible until Meta Insights access is restored.",
+  "evidence_summary": "NO USABLE PERFORMANCE DATA. measured_posts_count_included_in_report: 0 Performance-based conclusions are not possible until Meta Insights access is restored.",
   "what_is_working": [],
   "risks_and_gaps": [
     "Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.",
-    "Meta API error prevents Instagram Insights access. No performance records available for analysis. Queue content mix and strategy metadata can be analyzed, but performance-based learning is blocked.",
-    "Inadequate sample size for category, format, or timing comparisons. Collect at least 3-5 measured posts before treating a pattern as a performance trend."
+    "Meta API 400 error prevents usable Instagram Insights for published post ERY2611271.",
+    "No measured posts available for analysis.",
+    "Only 1 published post exists in the report.",
+    "No clear strategy or performance trend can be inferred from the data.",
+    "Performance-based learning is blocked until Meta Insights access is restored."
   ],
   "recommendations": [
     "Collect at least 3-5 measured posts before treating a pattern as a performance trend.",
-    "Restore Meta Insights access to enable performance-based learning.",
-    "Analyze queue's content mix and strategy metadata to identify potential areas for improvement."
+    "Verify Meta API access and resolve the error preventing usable Instagram Insights.",
+    "Increase the number of published posts to establish a baseline for performance analysis.",
+    "Consider running experiments to test different content strategies and formats.",
+    "Develop a clear strategy and content plan to guide future content creation and analysis."
   ],
   "experiments_for_next_week": [
-    "Publish a minimum of 3-5 posts with complete metadata to establish a baseline for performance analysis.",
-    "Monitor Meta API for resolution of the error preventing Instagram Insights access."
-  "evidence_summary": "NO USABLE PERFORMANCE DATA. queue_posts_counted Performance-based conclusions are not possible until Meta Insights access is restored.",
-  "what_is_working": [],
-  "risks_and_gaps": [
-    "Meta Insights returned no usable metrics in the source report; refresh the expired Meta access token.",
-    "Meta API 400: Unsupported get request. Object with ID '18140216479653118' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
-  ],
-  "recommendations": [
-    "Collect at least 3-5 measured posts before treating a pattern as a performance trend.",
-    "Explicitly state that performance-based learning is blocked until Meta Insights access is restored.",
-    "Consider running experiments to validate the impact of campaign themes, strategic angles, and target audiences on post performance."
-  ],
-  "experiments_for_next_week": [
-    "Test the impact of campaign themes on post performance by creating a new post with a different campaign theme.",
-    "Validate the effect of strategic angles on post engagement by creating a new post with a unique strategic angle.",
-    "Determine the optimal target audience for a specific post by creating a new post with a different target audience."
+    "Test the impact of different headline formats on engagement metrics.",
+    "Compare the performance of Business Education and Digital Marketing categories.",
+    "Analyze the effect of targeting different funnel stages on post engagement."
   ],
   "analysis_status": "cloudflare_workers_ai",
   "model": "@cf/meta/llama-3.1-8b-instruct",
   "human_review_required": true,
-  "generated_at": "2026-12-10T06:01:57.948808+00:00",
-  "generated_at": "2026-12-06T05:27:17.540674+00:00",
+  "generated_at": "2026-12-10T06:29:34.763820+00:00",
   "source_report": "reports/weekly_content_intelligence.json",
   "source_summary": {
     "queue_posts": 7,
