@@ -77,7 +77,7 @@ def main():
         try:
             message_payload = {
                 "chat_id": chat_id,
-                "text": text + (f"\\n\\nCreative: {image_url}" if image_url else ""),
+                "text": text + (f"\n\nCreative: {image_url}" if image_url else ""),
                 "reply_markup": keyboard,
                 "disable_web_page_preview": False,
             }
@@ -97,7 +97,7 @@ def main():
                     telegram_call(token, "sendPhoto", {
                         "chat_id": chat_id,
                         "photo": image_url,
-                        "caption": f"POST READY FOR REVIEW\\n{post_id}\\n{post.get('headline', '')}",
+                        "caption": f"POST READY FOR REVIEW\n{post_id}\n{post.get('headline', '')}",
                     })
                 except Exception as photo_error:
                     print(f"TELEGRAM: photo preview unavailable for {post_id}; sending text fallback: {photo_error}")
