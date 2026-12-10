@@ -16,7 +16,7 @@ from html.parser import HTMLParser
 from urllib.parse import parse_qs, unquote, urlparse
 
 import sys
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urljoin
 
 import requests
 import content_research as legacy
@@ -34,6 +34,12 @@ SERPER_RETRIES = 2
 # A run is only trusted if at least this share of queries returned results.
 MIN_QUERY_SUCCESS_RATIO = 0.5
 # Social/video pages can never be verified as article text and crowd out real publishers.
+# Google wraps result links as google.com/goto?url=CAES... ; Serper resolves only the top few and
+# says the rest work ~30s after the search. We follow those redirects ourselves, after a delay.
+GOTO_SETTLE_SECONDS = 35
+GOTO_RESOLVE_DELAY = 0.4
+GOTO_MAX_HOPS = 5
+MAX_GOTO_PER_QUERY = 6
 EXCLUDED_RESULT_DOMAINS = ("instagram.com", "facebook.com", "fb.com", "youtube.com", "youtu.be",
                            "tiktok.com", "twitter.com", "x.com", "pinterest.com")
 
@@ -252,6 +258,43 @@ def google_search(query, freshness):
         "body_preview": body_preview,
     }
 
+_GOOGLE_HOST_RE = re.compile(r"(^|\.)google\.[a-z.]+$")
+
+def is_google_host(host):
+    return bool(_GOOGLE_HOST_RE.search((host or "").lower()))
+
+def is_excluded_domain(host):
+    host = (host or "").lower()
+    return any(host == d or host.endswith("." + d) for d in EXCLUDED_RESULT_DOMAINS)
+
+def is_goto_link(link):
+    parsed = urlparse(link or "")
+    return is_google_host(parsed.hostname) and parsed.path == "/goto"
+
+def resolve_goto_url(url, session=None):
+    """Follow a google.com/goto redirect by hand. Returns (real_url, reason)."""
+    session = session or requests
+    current = url
+    for _ in range(GOTO_MAX_HOPS):
+        try:
+            response = session.get(current, allow_redirects=False, timeout=15, headers={
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+                "Accept-Language": "en-IN,en;q=0.9"})
+        except requests.RequestException as exc:
+            return "", f"request_error: {str(exc)[:80]}"
+        location = response.headers.get("Location")
+        if response.status_code in (301, 302, 303, 307, 308) and location:
+            nxt = urljoin(current, location)
+            parsed = urlparse(nxt)
+            if parsed.scheme not in ("http", "https"):
+                return "", "non_http_redirect"
+            if is_google_host(parsed.hostname):
+                current = nxt  # still inside Google (e.g. google.com -> google.com.hk); keep following
+                continue
+            return nxt, ""
+        return "", f"no_redirect_http_{response.status_code}"
+    return "", "too_many_google_hops"
+
 def serper_search(query, freshness):
     """Query Google via the Serper.dev API (real Google results as JSON, incl. People also ask).
 
@@ -260,8 +303,10 @@ def serper_search(query, freshness):
     api_key = os.environ.get("SERPER_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("SERPER_API_KEY is not set.")
-    exclusions = " ".join(f"-site:{d}" for d in ("instagram.com", "facebook.com", "youtube.com"))
-    payload = {"q": f"{query} {exclusions}", "gl": "in", "hl": "en", "num": MAX_RESULTS_PER_QUERY}
+    # Search operators and date filters make Google drop People also ask, so question-style
+    # queries (freshness "any") are sent plain and filtered afterwards.
+    exclusions = "" if freshness == "any" else " " + " ".join(f"-site:{d}" for d in ("instagram.com", "facebook.com", "youtube.com"))
+    payload = {"q": f"{query}{exclusions}", "gl": "in", "hl": "en", "num": MAX_RESULTS_PER_QUERY}
     if freshness == "last_30_days":
         payload["tbs"] = "qdr:m"
     elif freshness == "last_12_months":
@@ -290,24 +335,32 @@ def serper_search(query, freshness):
     else:
         raise RuntimeError(f"Serper request failed after retries: {last_error}")
 
-    results, dropped = [], []
+    results, dropped, pending = [], [], []
     organic = data.get("organic") or []
-    for item in organic:
+    for index, item in enumerate(organic, 1):
         link = (item.get("link") or "").strip()
-        url = unwrap_google_url(link)
         title = clean_text(item.get("title"))
+        rank = item.get("position") or index
+        if link and is_goto_link(link):
+            if title and len(pending) < MAX_GOTO_PER_QUERY:
+                pending.append({"goto_url": link, "title": title[:300],
+                                "snippet": clean_text(item.get("snippet"))[:900], "rank": rank})
+            else:
+                dropped.append({"reason": "goto_not_resolved_limit", "link": link[:80], "title": title[:80]})
+            continue
+        url = unwrap_google_url(link)
         host = (urlparse(url).hostname or "").lower() if url else ""
         reason = ""
         if not url:
             reason = "no_usable_link"
         elif not title:
             reason = "no_title"
-        elif any(host == d or host.endswith("." + d) for d in EXCLUDED_RESULT_DOMAINS):
+        elif is_excluded_domain(host):
             reason = "excluded_social_domain"
         if reason:
             dropped.append({"reason": reason, "link": link[:160], "title": title[:80]})
             continue
-        results.append({"url": url, "title": title[:300], "snippet": clean_text(item.get("snippet"))[:900]})
+        results.append({"url": url, "title": title[:300], "snippet": clean_text(item.get("snippet"))[:900], "rank": rank})
     questions = []
     for item in data.get("peopleAlsoAsk") or []:
         question = clean_text(item.get("question"))
@@ -325,6 +378,8 @@ def serper_search(query, freshness):
         "organic_count": len(organic),
         "dropped_count": len(dropped),
         "dropped_samples": dropped[:4],
+        "goto_pending": pending,
+        "goto_pending_count": len(pending),
         "response_keys": sorted(data.keys())[:12],
         "anchor_samples": [],
         "body_preview": "",
@@ -354,10 +409,27 @@ def service_match(area, title, snippet):
     matched = [service for service in area["services"] if any(term in text for term in SERVICE_TERMS.get(service,()))]
     return matched
 
+def add_source(sources, seen, area, query, search_url, rank, result):
+    url = result["url"]
+    if url in seen:
+        return
+    host = (urlparse(url).hostname or "").lower().removeprefix("www.")
+    title, snippet = clean_text(result.get("title", "")), clean_text(result.get("snippet", ""))
+    if not title or not host:
+        return
+    seen.add(url)
+    sources.append({"source_id": f"G{len(sources)+1:03d}", "area_id": area["id"],
+                    "research_area": area["label"], "search_query": query, "google_search_url": search_url,
+                    "google_rank": rank, "title": title[:300], "publisher": host, "publisher_url": f"https://{host}/",
+                    "url": url, "snippet": snippet[:900], "services_relevant": service_match(area, title, snippet),
+                    "discovery_source": "google_search_result", "article_verified": False,
+                    "article_verification_status": "not_attempted", "article_excerpt": ""})
+
 def collect_google_intelligence():
     """Search Google only; verify relevant publisher articles and retain PAA separately."""
-    sources, questions, seen = [], [], set()
-    diagnostics = {"search_provider":active_provider(),"queries_with_results":0,"google_queries_attempted":0,"google_queries_succeeded":0,
+    sources, questions, seen, deferred = [], [], set(), []
+    started = time.time()
+    diagnostics = {"goto_links_found":0,"goto_resolved":0,"goto_failed":0,"goto_failure_samples":[],"search_provider":active_provider(),"queries_with_results":0,"google_queries_attempted":0,"google_queries_succeeded":0,
                    "google_results_seen":0,"unique_result_urls":0,"people_also_ask_questions":0,
                    "articles_selected_for_verification":0,"articles_verified":0,"google_errors":[],"query_diagnostics":[]}
     for area in RESEARCH_AREAS:
@@ -376,27 +448,40 @@ def collect_google_intelligence():
                     questions.append({"question":question,"area_id":area["id"],"area":area["label"],
                                       "search_query":query,"google_search_url":search_url,
                                       "signal_type":"Google People also ask"})
-                for rank, result in enumerate(results,1):
-                    url = result["url"]
-                    if url in seen:
-                        continue
-                    seen.add(url)
-                    host = (urlparse(url).hostname or "").lower().removeprefix("www.")
-                    title, snippet = clean_text(result.get("title","")), clean_text(result.get("snippet",""))
-                    if not title or not host:
-                        continue
-                    sources.append({"source_id":f"G{len(sources)+1:03d}","area_id":area["id"],
-                                    "research_area":area["label"],"search_query":query,"google_search_url":search_url,
-                                    "google_rank":rank,"title":title[:300],"publisher":host,"publisher_url":f"https://{host}/",
-                                    "url":url,"snippet":snippet[:900],"services_relevant":service_match(area,title,snippet),
-                                    "discovery_source":"google_search_result","article_verified":False,
-                                    "article_verification_status":"not_attempted","article_excerpt":""})
+                for position, result in enumerate(results, 1):
+                    add_source(sources, seen, area, query, search_url, result.get("rank") or position, result)
+                for item in response_diagnostics.pop("goto_pending", []):
+                    deferred.append((area, query, search_url, item))
+                    diagnostics["goto_links_found"] += 1
             except Exception as exc:
                 message = f"{area['id']} / {query}: {str(exc)[:220]}"
                 diagnostics["google_errors"].append(message)
                 qdiag.update({"status":"error","error":str(exc)[:220]})
             diagnostics["query_diagnostics"].append(qdiag)
             time.sleep(REQUEST_DELAY_SECONDS)
+
+    if deferred:
+        # Google only lets /goto links be followed a while after the results page was served.
+        remaining = GOTO_SETTLE_SECONDS - (time.time() - started)
+        if remaining > 0:
+            time.sleep(remaining)
+        session = requests.Session()
+        for area, query, search_url, item in deferred:
+            real_url, reason = resolve_goto_url(item["goto_url"], session)
+            host = (urlparse(real_url).hostname or "").lower() if real_url else ""
+            if real_url and not is_excluded_domain(host):
+                diagnostics["goto_resolved"] += 1
+                add_source(sources, seen, area, query, search_url, item["rank"],
+                           {"url": real_url, "title": item["title"], "snippet": item["snippet"]})
+            elif real_url:
+                diagnostics["goto_resolved"] += 1  # resolved, but a social domain we deliberately skip
+            else:
+                diagnostics["goto_failed"] += 1
+                if len(diagnostics["goto_failure_samples"]) < 5:
+                    diagnostics["goto_failure_samples"].append(f"{item['title'][:60]}: {reason}")
+            time.sleep(GOTO_RESOLVE_DELAY)
+        for qd in diagnostics["query_diagnostics"]:
+            qd.get("response_diagnostics", {}).pop("goto_pending", None)
 
     diagnostics["unique_result_urls"] = len(sources)
     diagnostics["people_also_ask_questions"] = len(questions)
@@ -492,8 +577,11 @@ def write_reports(report):
                 lines.append(f"  - {label}: {excerpt[:700]}")
     lines += ["","## Google Search diagnostics",""]
     for key in ("google_queries_attempted","google_queries_succeeded","google_results_seen","unique_result_urls",
-                "people_also_ask_questions","articles_selected_for_verification","articles_verified"):
+                "people_also_ask_questions","goto_links_found","goto_resolved","goto_failed","articles_selected_for_verification","articles_verified"):
         lines.append(f"- {key.replace('_',' ').capitalize()}: {report['diagnostics'].get(key,0)}")
+    if report["diagnostics"].get("goto_failure_samples"):
+        lines += ["", "### Google redirect (/goto) resolution failures", ""]
+        lines.extend(f"- {sample}" for sample in report["diagnostics"]["goto_failure_samples"])
     if report["diagnostics"].get("google_errors"):
         lines += ["","### Google Search errors",""]
         lines.extend(f"- {error}" for error in report["diagnostics"]["google_errors"])
@@ -536,6 +624,8 @@ def main():
     print(f"GOOGLE MARKET RESEARCH: provider={diag['search_provider']}; status={report['status']}; "
           f"queries_with_results={diag['queries_with_results']}/{diag['google_queries_attempted']}; "
           f"sources={report['source_count']}; verified={report['verified_article_count']}; paa={len(report['people_also_ask'])}")
+    if diag.get("goto_links_found") and not diag.get("goto_resolved"):
+        print("WARNING: found Google /goto links but none could be resolved; results are limited to what Serper resolved itself.", file=sys.stderr)
     if not run_is_trustworthy(report):
         # Do not overwrite the last good report with an empty one.
         print("ERROR: too few Google queries returned results; keeping the previous report.", file=sys.stderr)

@@ -171,13 +171,84 @@ class SerperAndFailureTests(unittest.TestCase):
         ]}
         response.raise_for_status.return_value = None
         mock_post.return_value = response
-        results, _, _, diag = research.serper_search("q", "any")
+        results, _, _, diag = research.serper_search("q", "last_12_months")
         self.assertEqual([r["url"] for r in results], ["https://publisher.example/a"])
         self.assertEqual(diag["organic_count"], 3)
         self.assertEqual({d["reason"] for d in diag["dropped_samples"]}, {"excluded_social_domain", "no_usable_link"})
         body = mock_post.call_args.kwargs["json"]
-        self.assertNotIn("tbs", body)
+        self.assertEqual(body["tbs"], "qdr:y")
         self.assertIn("-site:instagram.com", body["q"])
+
+    @patch.dict(os.environ, {"SERPER_API_KEY": "k"})
+    @patch.object(research.requests, "post")
+    def test_question_queries_are_sent_plain_so_paa_can_appear(self, mock_post):
+        response = Mock(status_code=200, content=b"{}")
+        response.json.return_value = {"organic": [], "peopleAlsoAsk": [{"question": "Do small businesses need a website?"}]}
+        response.raise_for_status.return_value = None
+        mock_post.return_value = response
+        _, questions, _, _ = research.serper_search("do small businesses need a website", "any")
+        body = mock_post.call_args.kwargs["json"]
+        self.assertNotIn("tbs", body)
+        self.assertNotIn("-site:", body["q"])
+        self.assertEqual(questions, ["Do small businesses need a website?"])
+
+    @patch.dict(os.environ, {"SERPER_API_KEY": "k"})
+    @patch.object(research.requests, "post")
+    def test_goto_links_are_kept_as_pending_not_dropped(self, mock_post):
+        goto = "https://www.google.com/goto?url=CAESabc&gsessionid=x"
+        response = Mock(status_code=200, content=b"{}")
+        response.json.return_value = {"organic": [
+            {"title": "Direct result", "link": "https://publisher.example/a", "snippet": "s", "position": 1},
+            {"title": "Wrapped result", "link": goto, "snippet": "t", "position": 2},
+        ]}
+        response.raise_for_status.return_value = None
+        mock_post.return_value = response
+        results, _, _, diag = research.serper_search("q", "last_12_months")
+        self.assertEqual(len(results), 1)
+        self.assertEqual(diag["goto_pending"][0]["goto_url"], goto)
+        self.assertEqual(diag["goto_pending"][0]["rank"], 2)
+
+    def test_resolve_goto_follows_google_hops_to_publisher(self):
+        hop1 = Mock(status_code=302, headers={"Location": "https://www.google.com.hk/goto?url=zzz"})
+        hop2 = Mock(status_code=302, headers={"Location": "https://publisher.example/story"})
+        session = Mock()
+        session.get.side_effect = [hop1, hop2]
+        url, reason = research.resolve_goto_url("https://www.google.com/goto?url=abc", session)
+        self.assertEqual((url, reason), ("https://publisher.example/story", ""))
+
+    def test_resolve_goto_reports_failure_reason(self):
+        session = Mock()
+        session.get.return_value = Mock(status_code=429, headers={})
+        url, reason = research.resolve_goto_url("https://www.google.com/goto?url=abc", session)
+        self.assertEqual(url, "")
+        self.assertIn("429", reason)
+
+    def test_is_goto_link(self):
+        self.assertTrue(research.is_goto_link("https://www.google.com/goto?url=CAES"))
+        self.assertTrue(research.is_goto_link("https://google.com/goto?url=CAES"))
+        self.assertFalse(research.is_goto_link("https://publisher.example/goto?url=x"))
+        self.assertFalse(research.is_goto_link("https://www.google.com/search?q=x"))
+
+    @patch.dict(os.environ, {"SERPER_API_KEY": "k"})
+    def test_collect_resolves_deferred_goto_links_into_sources(self):
+        pending = [{"goto_url": "https://www.google.com/goto?url=abc", "title": "Wrapped India SME marketing guide",
+                    "snippet": "digital marketing for small business", "rank": 2}]
+        diag = {"response_status": 200, "goto_pending": pending}
+        areas = [{"id": "a", "label": "A", "freshness": "any", "queries": ["q"], "services": ["Digital marketing"]}]
+        with patch.object(research, "RESEARCH_AREAS", areas), \
+             patch.object(research, "serper_search", return_value=([], [], "https://g/search", diag)), \
+             patch.object(research, "resolve_goto_url", return_value=("https://publisher.example/guide", "")), \
+             patch.object(research, "GOTO_SETTLE_SECONDS", 0), patch.object(research, "REQUEST_DELAY_SECONDS", 0), \
+             patch.object(research, "GOTO_RESOLVE_DELAY", 0), \
+             patch.object(research.legacy, "enrich_article", side_effect=lambda item: item), \
+             patch.object(research.legacy, "source_quality_assessment", return_value={}), \
+             patch.object(research.legacy, "geographic_scope_from_article", return_value="india"), \
+             patch.object(research.legacy, "canonical_domain", return_value="publisher.example"):
+            report = research.collect_google_intelligence()
+        self.assertEqual(report["diagnostics"]["goto_links_found"], 1)
+        self.assertEqual(report["diagnostics"]["goto_resolved"], 1)
+        self.assertEqual(report["sources"][0]["url"], "https://publisher.example/guide")
+        self.assertEqual(report["sources"][0]["google_rank"], 2)
 
     def test_customer_demands_has_no_date_filter_so_paa_can_appear(self):
         area = next(a for a in research.RESEARCH_AREAS if a["id"] == "customer_demands")
