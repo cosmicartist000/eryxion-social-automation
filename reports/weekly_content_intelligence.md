@@ -1,6 +1,6 @@
 # Eryxion — Weekly Content Intelligence
 
-**Generated:** 2026-12-10T07:11:25.471675+00:00
+**Generated:** 2026-12-13T06:35:24.677103+00:00
 **Published posts in queue:** 1
 **Posts with usable Instagram Insights:** 0
 
@@ -18,11 +18,11 @@
 
 | Category | Posts |
 |---|---:|
-| AI & Automation | 1 |
+| AI & Automation | 2 |
 | Branding | 1 |
-| Business Consulting | 1 |
+| Business Consulting | 2 |
 | Business Education | 1 |
-| Digital Marketing | 1 |
+| Digital Marketing | 2 |
 | Meta Ads | 1 |
 | Web Design | 1 |
 
