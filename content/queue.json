@@ -388,7 +388,10 @@
       "instagram_media_id": "",
       "facebook_status": "pending",
       "facebook_post_id": "",
-      "last_error": ""
+      "last_error": "",
+      "telegram_notification_status": "sent",
+      "telegram_message_id": 23,
+      "telegram_notified_at": "2026-12-13T05:41:25.845963+00:00"
     },
     {
       "post_id": "ERY2612162",
@@ -439,7 +442,10 @@
       "instagram_media_id": "",
       "facebook_status": "pending",
       "facebook_post_id": "",
-      "last_error": ""
+      "last_error": "",
+      "telegram_notification_status": "sent",
+      "telegram_message_id": 24,
+      "telegram_notified_at": "2026-12-13T05:41:27.705098+00:00"
     },
     {
       "post_id": "ERY2612183",
@@ -490,7 +496,10 @@
       "instagram_media_id": "",
       "facebook_status": "pending",
       "facebook_post_id": "",
-      "last_error": ""
+      "last_error": "",
+      "telegram_notification_status": "sent",
+      "telegram_message_id": 25,
+      "telegram_notified_at": "2026-12-13T05:41:29.263259+00:00"
     }
   ]
 }
