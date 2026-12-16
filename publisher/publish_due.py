@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 QUEUE_PATH = ROOT / "content/queue.json"
 API_VERSION = os.environ.get("META_GRAPH_API_VERSION", "v27.0")
 BASE = f"https://graph.facebook.com/{API_VERSION}"
-TOKEN = os.environ.get("META_PAGE_ACCESS_TOKEN", "")
+IG_TOKEN = os.environ.get("META_IG_ACCESS_TOKEN", "")
+PAGE_TOKEN = os.environ.get("META_PAGE_ACCESS_TOKEN", "")
 PAGE_ID = os.environ.get("META_PAGE_ID", "")
 IG_ID = os.environ.get("META_IG_USER_ID", "")
 
@@ -30,7 +31,7 @@ def publish_instagram(image_url, caption):
     container = post_form(f"{BASE}/{IG_ID}/media", {
         "image_url": image_url,
         "caption": caption,
-        "access_token": TOKEN
+        "access_token": IG_TOKEN
     })
     creation_id = container.get("id")
     if not creation_id:
@@ -62,18 +63,19 @@ def publish_instagram(image_url, caption):
     return result.get("id", "")
 
 def publish_facebook(image_url, caption):
-    # Page Photos endpoint publishes a single image to the Page.
+    # Page Photos endpoint publishes a single image to the Page using a Page Access Token.
     result = post_form(f"{BASE}/{PAGE_ID}/photos", {
         "url": image_url,
         "caption": caption,
         "published": "true",
-        "access_token": TOKEN
+        "access_token": PAGE_TOKEN
     })
     return result.get("post_id") or result.get("id", "")
 
 def main():
     missing = [k for k, v in {
-        "META_PAGE_ACCESS_TOKEN": TOKEN,
+        "META_IG_ACCESS_TOKEN": IG_TOKEN,
+        "META_PAGE_ACCESS_TOKEN": PAGE_TOKEN,
         "META_PAGE_ID": PAGE_ID,
         "META_IG_USER_ID": IG_ID
     }.items() if not v]
