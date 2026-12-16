@@ -491,7 +491,7 @@
       },
       "qa_issues": [],
       "qa_inspected_at": "2026-12-13T05:41:21.868624+00:00",
-      "approval_status": "pending_review",
+      "approval_status": "approved",
       "instagram_status": "pending",
       "instagram_media_id": "",
       "facebook_status": "pending",
@@ -499,7 +499,10 @@
       "last_error": "",
       "telegram_notification_status": "sent",
       "telegram_message_id": 25,
-      "telegram_notified_at": "2026-12-13T05:41:29.263259+00:00"
+      "telegram_notified_at": "2026-12-13T05:41:29.263259+00:00",
+      "approval_channel": "telegram",
+      "approved_or_rejected_by_telegram_user_id": "9296338757",
+      "approval_decided_at": "2026-12-16T04:56:04.981978+00:00"
     }
   ]
 }
