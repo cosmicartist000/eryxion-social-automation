@@ -41,7 +41,7 @@ def publish_instagram(image_url, caption):
     for _ in range(12):
         r = requests.get(f"{BASE}/{creation_id}", params={
             "fields": "status_code",
-            "access_token": TOKEN
+            "access_token": IG_TOKEN
         }, timeout=30)
         payload = r.json()
         if not r.ok or "error" in payload:
@@ -58,7 +58,7 @@ def publish_instagram(image_url, caption):
     # Step 3: publish the container.
     result = post_form(f"{BASE}/{IG_ID}/media_publish", {
         "creation_id": creation_id,
-        "access_token": TOKEN
+        "access_token": IG_TOKEN
     })
     return result.get("id", "")
 
