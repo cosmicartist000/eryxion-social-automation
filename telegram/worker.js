@@ -55,7 +55,10 @@ async function handleCallback(update, env) {
     text: decision === "approve" ? "Approval request received." : "Rejection request received.",
   });
 
-  const endpoint = `https://api.github.com/repos/${env.GITHUB_REPOSITORY}/actions/workflows/telegram-approval.yml/dispatches`;
+  // Keep the target repository explicit so dashboard-based Worker deployments do not
+  // silently omit the optional GITHUB_REPOSITORY Wrangler variable.
+  const repository = env.GITHUB_REPOSITORY || "cosmicartist000/eryxion-social-automation";
+  const endpoint = `https://api.github.com/repos/${repository}/actions/workflows/telegram-approval.yml/dispatches`;
   const dispatch = await fetch(endpoint, {
     method: "POST",
     headers: {
