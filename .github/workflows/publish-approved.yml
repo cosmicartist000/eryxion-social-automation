@@ -2,8 +2,7 @@ name: Publish approved posts
 
 on:
   schedule:
-    - cron: "15 13 * * 1,3,5" # Primary check: Mon/Wed/Fri 18:45 Asia/Kolkata
-    - cron: "45 13 * * 1,3,5" # Backup check: Mon/Wed/Fri 19:15 Asia/Kolkata
+    - cron: "*/5 13-14 * * 1,3,5" # Retry window: every 5 minutes, Mon/Wed/Fri 18:30–20:25 Asia/Kolkata
   workflow_dispatch:
 
 permissions:
