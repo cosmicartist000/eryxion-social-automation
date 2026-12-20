@@ -35,6 +35,14 @@ def main():
             lines.append(f"Instagram error: {post['instagram_error'][:700]}")
         if post.get("facebook_error"):
             lines.append(f"Facebook error: {post['facebook_error'][:700]}")
+        for attempt in post.get("facebook_attempts", []):
+            credential = attempt.get("credential", "unknown credential")
+            result = attempt.get("result", "unknown result")
+            lines.append(f"Facebook attempt ({credential}): {result}")
+            if attempt.get("http_status"):
+                lines.append(f"  HTTP: {attempt['http_status']}")
+            if attempt.get("error"):
+                lines.append(f"  Error: {attempt['error'][:500]}")
         if post.get("last_error"):
             lines.append(f"Note: {post['last_error'][:500]}")
 
