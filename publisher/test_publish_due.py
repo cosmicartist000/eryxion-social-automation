@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 import requests
 
-import publish_due
+from publisher import publish_due
 
 
 class FakeResponse:
@@ -28,7 +28,7 @@ class FacebookFallbackTests(unittest.TestCase):
         self.env.start()
         self.addCleanup(self.env.stop)
 
-    @patch("publish_due.requests.post")
+    @patch("publisher.publish_due.requests.post")
     def test_page_token_success_does_not_try_fallback(self, post):
         post.return_value = FakeResponse(200, {"id": "photo-1", "post_id": "page_1"})
         post_id, attempts = publish_due.publish_facebook("https://example.com/a.jpg", "caption")
