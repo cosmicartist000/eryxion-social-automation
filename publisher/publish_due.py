@@ -20,14 +20,19 @@ IG_ID = os.environ.get("META_IG_USER_ID", "").strip()
 class MetaPublishError(RuntimeError):
     """Meta returned a definite API response indicating that the request failed."""
 
-    def __init__(self, message, status_code=None, payload=None):
+    def __init__(self, message, status_code=None, payload=None, attempts=None):
         super().__init__(message)
         self.status_code = status_code
         self.payload = payload or {}
+        self.attempts = attempts or []
 
 
 class MetaPublishUncertain(RuntimeError):
     """The request may have reached Meta; never automatically try another token."""
+
+    def __init__(self, message, attempts=None):
+        super().__init__(message)
+        self.attempts = attempts or []
 
 
 def post_form(url, data):
@@ -138,7 +143,7 @@ def publish_facebook(image_url, caption):
         })
         raise MetaPublishUncertain(
             "Facebook Page-token attempt has an uncertain outcome. Fallback suppressed to prevent duplicates. "
-            + str(exc)
+            + str(exc), attempts=attempts
         ) from exc
     except MetaPublishError as exc:
         attempts.append({
@@ -156,6 +161,7 @@ def publish_facebook(image_url, caption):
                 f"Facebook Page-token attempt was rejected and no distinct fallback token is available: {exc}",
                 exc.status_code,
                 exc.payload,
+                attempts,
             ) from exc
 
     try:
@@ -170,7 +176,7 @@ def publish_facebook(image_url, caption):
         })
         raise MetaPublishUncertain(
             "Both Facebook credential attempts did not produce a safely confirmable result. "
-            + str(exc)
+            + str(exc), attempts=attempts
         ) from exc
     except MetaPublishError as exc:
         attempts.append({
@@ -184,6 +190,7 @@ def publish_facebook(image_url, caption):
             f"Fallback error: {exc}",
             exc.status_code,
             exc.payload,
+            attempts,
         ) from exc
 
 
