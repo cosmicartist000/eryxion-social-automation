@@ -135,7 +135,7 @@
       "approval_status": "approved",
       "instagram_status": "published",
       "instagram_media_id": "18124736870061679",
-      "facebook_status": "pending",
+      "facebook_status": "failed",
       "facebook_post_id": "",
       "last_error": "",
       "telegram_notification_status": "sent",
@@ -145,13 +145,27 @@
       "approved_or_rejected_by_telegram_user_id": "9296338757",
       "approval_decided_at": "2026-12-16T04:56:04.981978+00:00",
       "instagram_error": "",
-      "facebook_error": "",
-      "publish_attempted_at": "2026-12-18T13:58:26.309335+00:00",
+      "facebook_error": "Facebook Page-token attempt and IG-token fallback both failed. Fallback error: Meta API error HTTP 403: {'error': {'message': '(#200) The permission(s) publish_actions are not available. It has been deprecated. If you want to provide a way for your app users to share content to Facebook, we encourage you to use our Sharing products instead.', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AfSKWFFIqgIISwb4DkwaegZ'}}",
+      "publish_attempted_at": "2026-12-20T03:04:23.237411+00:00",
       "publishing_status": "partial_or_failed",
-      "telegram_publish_notification_status": "sent",
+      "telegram_publish_notification_status": "pending",
       "telegram_publish_notified_at": "2026-12-18T13:58:29.612591+00:00",
       "facebook_previous_error": "Meta API error HTTP 400: {'error': {'message': 'Error validating access token: Session has expired on Wednesday, 16-Dec-26 10:00:00 PST. The current time is Friday, 18-Dec-26 05:58:26 PST.', 'type': 'OAuthException', 'code': 190, 'error_subcode': 463, 'fbtrace_id': 'ABcO6qdJhBks9hi4eZQVRNi'}}",
-      "facebook_attempts": []
+      "facebook_attempts": [
+        {
+          "credential": "page_access_token",
+          "result": "rejected",
+          "http_status": 400,
+          "error": "Meta API error HTTP 400: {'error': {'message': 'Error validating access token: Session has expired on Wednesday, 16-Dec-26 10:00:00 PST. The current time is Saturday, 19-Dec-26 19:04:22 PST.', 'type': 'OAuthException', 'code': 190, 'error_subcode': 463, 'fbtrace_id': 'AOSb0Stq0Rv2Wldj-t2hfgg'}}"
+        },
+        {
+          "credential": "ig_access_token_fallback",
+          "result": "rejected",
+          "http_status": 403,
+          "error": "Meta API error HTTP 403: {'error': {'message': '(#200) The permission(s) publish_actions are not available. It has been deprecated. If you want to provide a way for your app users to share content to Facebook, we encourage you to use our Sharing products instead.', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AfSKWFFIqgIISwb4DkwaegZ'}}"
+        }
+      ],
+      "facebook_attempted_at": "2026-12-20T03:04:21.913136+00:00"
     }
   ]
 }
