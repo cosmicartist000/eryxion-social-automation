@@ -1,7 +1,7 @@
 # Eryxion — Weekly Content Intelligence
 
-**Generated:** 2026-12-13T06:35:24.677103+00:00
-**Published posts in queue:** 1
+**Generated:** 2026-12-20T05:00:23.737666+00:00
+**Published posts in queue:** 3
 **Posts with usable Instagram Insights:** 0
 
 ## Performance data
@@ -9,6 +9,8 @@
 | Post | Category | Reach | Likes | Comments | Shares | Saves | Total interactions |
 |---|---|---:|---:|---:|---:|---:|---:|
 | ERY2611271 | Business Education | — | — | — | — | — | — |
+| ERY2612162 | AI & Automation | — | — | — | — | — | — |
+| ERY2612183 | Digital Marketing | — | — | — | — | — | — |
 
 ## Observations
 
@@ -18,11 +20,10 @@
 
 | Category | Posts |
 |---|---:|
-| AI & Automation | 2 |
+| AI & Automation | 1 |
 | Branding | 1 |
-| Business Consulting | 2 |
 | Business Education | 1 |
-| Digital Marketing | 2 |
+| Digital Marketing | 1 |
 | Meta Ads | 1 |
 | Web Design | 1 |
 
