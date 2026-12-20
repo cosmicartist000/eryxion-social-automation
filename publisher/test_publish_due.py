@@ -36,7 +36,7 @@ class FacebookFallbackTests(unittest.TestCase):
         self.assertEqual(post.call_count, 1)
         self.assertEqual(attempts[0]["credential"], "page_access_token")
 
-    @patch("publish_due.requests.post")
+    @patch("publisher.publish_due.requests.post")
     def test_definite_page_token_rejection_tries_fallback_once(self, post):
         post.side_effect = [
             FakeResponse(400, {"error": {"message": "expired", "code": 190}}),
@@ -47,14 +47,21 @@ class FacebookFallbackTests(unittest.TestCase):
         self.assertEqual(post.call_count, 2)
         self.assertEqual(attempts[1]["credential"], "ig_access_token_fallback")
 
-    @patch("publish_due.requests.post")
+    @patch("publisher.publish_due.requests.post")
+    def test_server_error_never_tries_fallback(self, post):
+        post.return_value = FakeResponse(500, {"error": {"message": "server error"}})
+        with self.assertRaises(publish_due.MetaPublishUncertain):
+            publish_due.publish_facebook("https://example.com/a.jpg", "caption")
+        self.assertEqual(post.call_count, 1)
+
+    @patch("publisher.publish_due.requests.post")
     def test_timeout_never_tries_fallback(self, post):
         post.side_effect = requests.Timeout("timed out")
         with self.assertRaises(publish_due.MetaPublishUncertain):
             publish_due.publish_facebook("https://example.com/a.jpg", "caption")
         self.assertEqual(post.call_count, 1)
 
-    @patch("publish_due.requests.post")
+    @patch("publisher.publish_due.requests.post")
     def test_fallback_rejection_reports_both_attempts(self, post):
         post.side_effect = [
             FakeResponse(400, {"error": {"message": "page token rejected", "code": 190}}),
@@ -65,7 +72,7 @@ class FacebookFallbackTests(unittest.TestCase):
         self.assertIn("both failed", str(ctx.exception).lower())
         self.assertEqual(post.call_count, 2)
 
-    @patch("publish_due.requests.post")
+    @patch("publisher.publish_due.requests.post")
     def test_same_token_is_not_retried(self, post):
         publish_due.IG_TOKEN = publish_due.PAGE_TOKEN
         post.return_value = FakeResponse(400, {"error": {"message": "rejected", "code": 190}})
