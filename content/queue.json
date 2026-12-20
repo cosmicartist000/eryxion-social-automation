@@ -212,7 +212,7 @@
       },
       "qa_issues": [],
       "qa_inspected_at": "2026-12-20T04:14:49.044246+00:00",
-      "approval_status": "pending_review",
+      "approval_status": "approved",
       "instagram_status": "pending",
       "instagram_media_id": "",
       "facebook_status": "pending",
@@ -220,7 +220,10 @@
       "last_error": "",
       "telegram_notification_status": "sent",
       "telegram_message_id": 45,
-      "telegram_notified_at": "2026-12-20T04:14:53.059125+00:00"
+      "telegram_notified_at": "2026-12-20T04:14:53.059125+00:00",
+      "approval_channel": "telegram",
+      "approved_or_rejected_by_telegram_user_id": "9296338757",
+      "approval_decided_at": "2026-12-20T04:15:58.241572+00:00"
     },
     {
       "post_id": "ERY2612232",
