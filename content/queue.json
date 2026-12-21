@@ -242,8 +242,9 @@
         }
       ],
       "publish_attempted_at": "2026-12-21T13:48:14.990803+00:00",
-      "telegram_publish_notification_status": "pending",
-      "publishing_status": "partial_or_failed"
+      "telegram_publish_notification_status": "sent",
+      "publishing_status": "partial_or_failed",
+      "telegram_publish_notified_at": "2026-12-21T13:48:18.040985+00:00"
     },
     {
       "post_id": "ERY2612232",
