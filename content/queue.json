@@ -213,9 +213,9 @@
       "qa_issues": [],
       "qa_inspected_at": "2026-12-20T04:14:49.044246+00:00",
       "approval_status": "approved",
-      "instagram_status": "pending",
+      "instagram_status": "failed",
       "instagram_media_id": "",
-      "facebook_status": "pending",
+      "facebook_status": "failed",
       "facebook_post_id": "",
       "last_error": "",
       "telegram_notification_status": "sent",
@@ -223,7 +223,27 @@
       "telegram_notified_at": "2026-12-20T04:14:53.059125+00:00",
       "approval_channel": "telegram",
       "approved_or_rejected_by_telegram_user_id": "9296338757",
-      "approval_decided_at": "2026-12-20T04:15:58.241572+00:00"
+      "approval_decided_at": "2026-12-20T04:15:58.241572+00:00",
+      "instagram_error": "Meta API error HTTP 400: {'error': {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'Azp1SoN-rPBwwCF0pKaY0kH'}}",
+      "facebook_attempted_at": "2026-12-21T13:48:14.455545+00:00",
+      "facebook_error": "Facebook Page-token attempt and IG-token fallback both failed. Fallback error: Meta API error HTTP 403: {'error': {'message': '(#200) The permission(s) publish_actions are not available. It has been deprecated. If you want to provide a way for your app users to share content to Facebook, we encourage you to use our Sharing products instead.', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'Avve_HAOrZdG69MxKLdsSHT'}}",
+      "facebook_attempts": [
+        {
+          "credential": "page_access_token",
+          "result": "rejected",
+          "http_status": 403,
+          "error": "Meta API error HTTP 403: {'error': {'message': '(#200) The permission(s) publish_actions are not available. It has been deprecated. If you want to provide a way for your app users to share content to Facebook, we encourage you to use our Sharing products instead.', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AArKaZfcfINdzwdiw0TNgCT'}}"
+        },
+        {
+          "credential": "ig_access_token_fallback",
+          "result": "rejected",
+          "http_status": 403,
+          "error": "Meta API error HTTP 403: {'error': {'message': '(#200) The permission(s) publish_actions are not available. It has been deprecated. If you want to provide a way for your app users to share content to Facebook, we encourage you to use our Sharing products instead.', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'Avve_HAOrZdG69MxKLdsSHT'}}"
+        }
+      ],
+      "publish_attempted_at": "2026-12-21T13:48:14.990803+00:00",
+      "telegram_publish_notification_status": "pending",
+      "publishing_status": "partial_or_failed"
     },
     {
       "post_id": "ERY2612232",
