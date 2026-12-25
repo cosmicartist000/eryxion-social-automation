@@ -376,8 +376,9 @@
         }
       ],
       "publish_attempted_at": "2026-12-25T13:41:25.591699+00:00",
-      "telegram_publish_notification_status": "pending",
-      "publishing_status": "partial_or_failed"
+      "telegram_publish_notification_status": "sent",
+      "publishing_status": "partial_or_failed",
+      "telegram_publish_notified_at": "2026-12-25T13:41:28.406861+00:00"
     }
   ]
 }
