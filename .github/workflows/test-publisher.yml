@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - fix/facebook-fallback-duplicate-safety
+      - fix/unified-meta-publishing-token
   pull_request:
     branches:
       - main
