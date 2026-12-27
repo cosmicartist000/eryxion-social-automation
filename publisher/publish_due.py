@@ -11,8 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 QUEUE_PATH = ROOT / "content/queue.json"
 API_VERSION = os.environ.get("META_GRAPH_API_VERSION", "v27.0")
 BASE = f"https://graph.facebook.com/{API_VERSION}"
-IG_TOKEN = os.environ.get("META_IG_ACCESS_TOKEN", "").strip()
-PAGE_TOKEN = os.environ.get("META_PAGE_ACCESS_TOKEN", "").strip()
+META_ACCESS_TOKEN = os.environ.get("META_PAGE_ACCESS_TOKEN", "").strip()
+# Facebook Login flow: one Page Access Token serves the Page and linked Instagram account.
+IG_TOKEN = META_ACCESS_TOKEN
+PAGE_TOKEN = META_ACCESS_TOKEN
 PAGE_ID = os.environ.get("META_PAGE_ID", "").strip()
 IG_ID = os.environ.get("META_IG_USER_ID", "").strip()
 
@@ -126,78 +128,16 @@ def publish_facebook_with_token(image_url, caption, token):
 
 
 def publish_facebook(image_url, caption):
-    """Try Page token first; use IG token only after a definite 4xx rejection."""
-    attempts = []
+    """Publish to the Facebook Page using the single Page Access Token."""
     if not PAGE_TOKEN:
         raise MetaPublishError("META_PAGE_ACCESS_TOKEN is not configured.")
-
-    try:
-        post_id = publish_facebook_with_token(image_url, caption, PAGE_TOKEN)
-        attempts.append({"credential": "page_access_token", "result": "published"})
-        return post_id, attempts
-    except MetaPublishUncertain as exc:
-        attempts.append({
-            "credential": "page_access_token",
-            "result": "uncertain",
-            "error": str(exc)[:1200],
-        })
-        raise MetaPublishUncertain(
-            "Facebook Page-token attempt has an uncertain outcome. Fallback suppressed to prevent duplicates. "
-            + str(exc), attempts=attempts
-        ) from exc
-    except MetaPublishError as exc:
-        attempts.append({
-            "credential": "page_access_token",
-            "result": "rejected",
-            "http_status": exc.status_code,
-            "error": str(exc)[:1200],
-        })
-        # An explicit 4xx rejection is a definite refusal. Do not retry rate limits,
-        # request timeouts, or server errors (those are classified as uncertain above).
-        if exc.status_code is None or not (400 <= exc.status_code < 500):
-            raise
-        if not IG_TOKEN or IG_TOKEN == PAGE_TOKEN:
-            raise MetaPublishError(
-                f"Facebook Page-token attempt was rejected and no distinct fallback token is available: {exc}",
-                exc.status_code,
-                exc.payload,
-                attempts,
-            ) from exc
-
-    try:
-        post_id = publish_facebook_with_token(image_url, caption, IG_TOKEN)
-        attempts.append({"credential": "ig_access_token_fallback", "result": "published"})
-        return post_id, attempts
-    except MetaPublishUncertain as exc:
-        attempts.append({
-            "credential": "ig_access_token_fallback",
-            "result": "uncertain",
-            "error": str(exc)[:1200],
-        })
-        raise MetaPublishUncertain(
-            "Both Facebook credential attempts did not produce a safely confirmable result. "
-            + str(exc), attempts=attempts
-        ) from exc
-    except MetaPublishError as exc:
-        attempts.append({
-            "credential": "ig_access_token_fallback",
-            "result": "rejected",
-            "http_status": exc.status_code,
-            "error": str(exc)[:1200],
-        })
-        raise MetaPublishError(
-            f"Facebook Page-token attempt and IG-token fallback both failed. "
-            f"Fallback error: {exc}",
-            exc.status_code,
-            exc.payload,
-            attempts,
-        ) from exc
+    post_id = publish_facebook_with_token(image_url, caption, PAGE_TOKEN)
+    return post_id, [{"credential": "shared_page_access_token", "result": "published"}]
 
 
 def main():
     missing = [k for k, v in {
-        "META_IG_ACCESS_TOKEN": IG_TOKEN,
-        "META_PAGE_ACCESS_TOKEN": PAGE_TOKEN,
+        "META_PAGE_ACCESS_TOKEN": META_ACCESS_TOKEN,
         "META_PAGE_ID": PAGE_ID,
         "META_IG_USER_ID": IG_ID
     }.items() if not v]
