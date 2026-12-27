@@ -366,9 +366,9 @@
           "result": "published"
         }
       ],
-      "telegram_publish_notification_status": "pending",
+      "telegram_publish_notification_status": "sent",
       "publishing_status": "published",
-      "telegram_publish_notified_at": "2026-12-25T13:41:28.406861+00:00",
+      "telegram_publish_notified_at": "2026-12-27T08:46:25.911636+00:00",
       "facebook_attempted_at": "2026-12-27T08:46:20.171155+00:00",
       "publish_attempted_at": "2026-12-27T08:46:23.390838+00:00"
     },
