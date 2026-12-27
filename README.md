@@ -19,13 +19,13 @@ This starter is designed for a **public GitHub repository** so GitHub Pages can 
 
 In **Settings → Secrets and variables → Actions**, create:
 
-- `META_PAGE_ACCESS_TOKEN` — Page access token authorised for the connected Page and Instagram account.
+- `META_PAGE_ACCESS_TOKEN` — the Page Access Token obtained through Facebook Login; the same token is used for Facebook Page publishing and the linked Instagram professional account.
 - `META_PAGE_ID` — Facebook Page ID.
-- `META_IG_USER_ID` — Instagram professional account ID.
+- `META_IG_USER_ID` — Instagram professional account ID returned in `instagram_business_account`.
 - `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account ID used for Workers AI and the existing creative workflow.
 - `CLOUDFLARE_API_TOKEN` — Cloudflare API token with Workers AI Read and Edit permissions for text generation and image-generation access used by the repository.
 
-Do not paste tokens into source files, issues, or chat. Use a Page access token obtained through the Meta app's Facebook Login flow. For Instagram publishing, the app must have `instagram_basic`, `instagram_content_publish`, and `pages_read_engagement`. For Page photo publishing, it also needs `pages_manage_posts` and `pages_show_list`, and the token user must have Page content-creation permission.
+Do not paste tokens into source files, issues, or chat. Use Facebook Login. Generate a User Access Token with `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, and `instagram_content_publish`, then call `/me/accounts?fields=name,id,access_token,tasks,instagram_business_account` and copy the target Page's `access_token` as `META_PAGE_ACCESS_TOKEN`. The returned Page Access Token is used for both Facebook Page photo publishing and Instagram publishing for the linked professional account. Confirm the Page tasks include `CREATE_CONTENT` and that the Instagram account is linked to that Page. Never store the User Access Token in the publishing secret.
 
 ## 3. Meta setup
 
