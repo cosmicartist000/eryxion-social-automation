@@ -433,8 +433,9 @@
       "facebook_error": "Meta API error HTTP 400: {'error': {'message': 'Error validating access token: Session has expired on Sunday, 27-Dec-26 02:00:00 PST. The current time is Monday, 28-Dec-26 05:00:32 PST.', 'type': 'OAuthException', 'code': 190, 'error_subcode': 463, 'fbtrace_id': 'A1kIIL6OVqRUJh5UezphEIs'}}",
       "facebook_attempts": [],
       "publish_attempted_at": "2026-12-28T13:00:32.285096+00:00",
-      "telegram_publish_notification_status": "pending",
-      "publishing_status": "partial_or_failed"
+      "telegram_publish_notification_status": "sent",
+      "publishing_status": "partial_or_failed",
+      "telegram_publish_notified_at": "2026-12-28T13:05:26.190961+00:00"
     },
     {
       "post_id": "ERY2612302",
