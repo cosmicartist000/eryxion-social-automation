@@ -417,10 +417,10 @@
       "qa_issues": [],
       "qa_inspected_at": "2026-12-27T04:23:55.718859+00:00",
       "approval_status": "approved",
-      "instagram_status": "pending",
-      "instagram_media_id": "",
-      "facebook_status": "pending",
-      "facebook_post_id": "",
+      "instagram_status": "published",
+      "instagram_media_id": "18083735399771488",
+      "facebook_status": "published",
+      "facebook_post_id": "1185496004640756_122178088761351099",
       "last_error": "",
       "telegram_notification_status": "sent",
       "telegram_message_id": 56,
@@ -429,12 +429,17 @@
       "approved_or_rejected_by_telegram_user_id": "9296338757",
       "approval_decided_at": "2026-12-27T08:05:17.671542+00:00",
       "instagram_error": "",
-      "facebook_attempted_at": "2026-12-28T13:00:32.138359+00:00",
+      "facebook_attempted_at": "2026-12-30T13:03:45.645727+00:00",
       "facebook_error": "",
-      "facebook_attempts": [],
-      "publish_attempted_at": "2026-12-28T13:00:32.285096+00:00",
-      "telegram_publish_notification_status": "sent",
-      "publishing_status": "scheduled",
+      "facebook_attempts": [
+        {
+          "credential": "shared_page_access_token",
+          "result": "published"
+        }
+      ],
+      "publish_attempted_at": "2026-12-30T13:03:50.914472+00:00",
+      "telegram_publish_notification_status": "pending",
+      "publishing_status": "published",
       "telegram_publish_notified_at": "2026-12-28T13:05:26.190961+00:00"
     },
     {
@@ -482,17 +487,29 @@
       "qa_issues": [],
       "qa_inspected_at": "2026-12-27T04:23:56.035497+00:00",
       "approval_status": "approved",
-      "instagram_status": "pending",
-      "instagram_media_id": "",
-      "facebook_status": "pending",
-      "facebook_post_id": "",
+      "instagram_status": "published",
+      "instagram_media_id": "17990185107067135",
+      "facebook_status": "published",
+      "facebook_post_id": "1185496004640756_122178088995351099",
       "last_error": "",
       "telegram_notification_status": "sent",
       "telegram_message_id": 57,
       "telegram_notified_at": "2026-12-27T04:24:02.148102+00:00",
       "approval_channel": "telegram",
       "approved_or_rejected_by_telegram_user_id": "9296338757",
-      "approval_decided_at": "2026-12-27T08:04:54.642003+00:00"
+      "approval_decided_at": "2026-12-27T08:04:54.642003+00:00",
+      "instagram_error": "",
+      "facebook_attempted_at": "2026-12-30T13:04:04.841963+00:00",
+      "facebook_error": "",
+      "facebook_attempts": [
+        {
+          "credential": "shared_page_access_token",
+          "result": "published"
+        }
+      ],
+      "publish_attempted_at": "2026-12-30T13:04:08.903624+00:00",
+      "telegram_publish_notification_status": "pending",
+      "publishing_status": "published"
     },
     {
       "post_id": "ERY2701013",
