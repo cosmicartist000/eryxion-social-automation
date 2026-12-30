@@ -438,9 +438,9 @@
         }
       ],
       "publish_attempted_at": "2026-12-30T13:03:50.914472+00:00",
-      "telegram_publish_notification_status": "pending",
+      "telegram_publish_notification_status": "sent",
       "publishing_status": "published",
-      "telegram_publish_notified_at": "2026-12-28T13:05:26.190961+00:00"
+      "telegram_publish_notified_at": "2026-12-30T13:04:11.916738+00:00"
     },
     {
       "post_id": "ERY2612302",
@@ -508,8 +508,9 @@
         }
       ],
       "publish_attempted_at": "2026-12-30T13:04:08.903624+00:00",
-      "telegram_publish_notification_status": "pending",
-      "publishing_status": "published"
+      "telegram_publish_notification_status": "sent",
+      "publishing_status": "published",
+      "telegram_publish_notified_at": "2026-12-30T13:04:12.538766+00:00"
     },
     {
       "post_id": "ERY2701013",
