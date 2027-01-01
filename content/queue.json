@@ -578,8 +578,9 @@
         }
       ],
       "publish_attempted_at": "2027-01-01T13:03:36.866417+00:00",
-      "telegram_publish_notification_status": "pending",
-      "publishing_status": "published"
+      "telegram_publish_notification_status": "sent",
+      "publishing_status": "published",
+      "telegram_publish_notified_at": "2027-01-01T13:03:39.613778+00:00"
     }
   ]
 }
